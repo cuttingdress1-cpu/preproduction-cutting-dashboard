@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Preproduction Cutting Dashboard</title>
+<style>
+:root{--bg:#f5f7fb;--panel:#fff;--line:#e4e9f2;--text:#172033;--muted:#667085;--green:#16a34a;--amber:#d97706;--red:#e11d48;--blue:#2563eb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Segoe UI,Arial,sans-serif;color:var(--text);padding:22px}.wrap{max-width:1800px;margin:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}.brand h1{font-size:26px;margin:0 0 6px}.brand p{margin:0;color:var(--muted);font-size:13px}.live{border:1px solid #ccebdc;background:#ecfdf3;color:#067647;border-radius:20px;padding:9px 14px;font-size:12px;letter-spacing:.4px}
+.cards{display:grid;grid-template-columns:repeat(5,minmax(140px,1fr));gap:14px;margin-bottom:20px}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:0 8px 24px rgba(16,24,40,.06)}.label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px}.num{font-size:30px;font-weight:700;margin-top:7px}.card small{color:var(--muted)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}.toolbar{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.toolbar h2{font-size:16px;margin:0}.pill{border:1px solid var(--line);border-radius:9px;padding:7px 10px;color:var(--muted);font-size:12px}.legend{display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}.legend strong{color:var(--text)}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}.green{background:var(--green)}.yellow{background:var(--amber)}.red{background:var(--red)}
+.table-scroll{overflow:auto}table{border-collapse:collapse;width:100%;min-width:1450px;font-size:12px}thead th{background:#f1f5f9;color:#475467;padding:13px 10px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}thead th.left{text-align:left}tbody td{padding:12px 10px;border-bottom:1px solid #edf0f5;text-align:center;white-space:nowrap;color:#344054}tbody tr:hover{background:#f8fafc}tbody td.left{text-align:left}tbody td.line{font-weight:700;color:var(--blue)}tbody td.style{font-weight:600}.status{padding:5px 9px;border-radius:20px;font-size:11px;font-weight:700}.s-on{background:#ecfdf3;color:#067647}.s-att{background:#fffaeb;color:#b54708}.s-delay{background:#fff1f3;color:#be123c}.remark{max-width:190px;overflow:hidden;text-overflow:ellipsis;color:var(--muted);text-align:left}.foot{padding:13px 18px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.check{font-size:13px;font-weight:700;color:#16803d}.blank{color:#98a2b3}.error{padding:14px;color:#b42318;background:#fff1f3}.hidden{display:none}
+@media(max-width:900px){body{padding:12px}.cards{grid-template-columns:repeat(2,minmax(130px,1fr))}.brand h1{font-size:21px}.num{font-size:25px}}
+</style></head><body><div class="wrap">
+<header class="top"><div class="brand"><h1>PREPRODUCTION CUTTING</h1><p>Production readiness monitoring · 18 Lines</p></div><div class="live">● LIVE MONITORING · READ ONLY</div></header>
+<section class="cards">
+<div class="card"><div class="label">Total Line</div><div class="num" id="total">18</div><small>Active monitoring</small></div>
+<div class="card"><div class="label">On Track</div><div class="num" id="ontrack" style="color:var(--green)">0</div><small>Ready / sesuai plan</small></div>
+<div class="card"><div class="label">Attention</div><div class="num" id="attention" style="color:var(--amber)">0</div><small>Perlu follow-up</small></div>
+<div class="card"><div class="label">Delay</div><div class="num" id="delay" style="color:var(--red)">0</div><small>Lewat target plan</small></div>
+<div class="card"><div class="label">Overall Progress</div><div class="num" id="progress">0%</div><small>Milestone completion</small></div></section>
+<section class="panel"><div class="toolbar"><h2>Preproduction Status per Line</h2><div class="pill" id="refresh">Connecting…</div></div>
+<div class="legend"><strong>Status:</strong><span><i class="dot green"></i>On Track</span><span><i class="dot yellow"></i>Attention</span><span><i class="dot red"></i>Delay</span></div><div id="error" class="error hidden"></div>
+<div class="table-scroll"><table><thead><tr><th>LINE</th><th class="left">STYLE</th><th class="left">BUYER</th><th colspan="2">PILOT</th><th colspan="2">PPM</th><th colspan="2">NEST BULK</th><th>TO CUT</th><th>MO RAP</th><th colspan="2">PCD</th><th>STATUS</th><th class="left">REMARK</th></tr><tr><th></th><th></th><th></th><th>PLAN</th><th>ACTUAL</th><th>PLAN</th><th>ACTUAL</th><th>PLAN</th><th>ACTUAL</th><th></th><th></th><th>PLAN</th><th>ACTUAL</th><th></th><th></th></tr></thead><tbody id="tbody"></tbody></table></div>
+<div class="foot"><span>Connected to Google Spreadsheet · Read only</span><span id="updated">Waiting for data…</span></div></section></div>
+<script>
+const ENDPOINT="https://script.google.com/macros/s/AKfycbwJvwmBoVJTkQ0nV1H3wQ1XQ38oUNaJer3kVk_QmUgeHSHb1Ml0u4F102GwNlDm6YvEoQ/exec";
+const LINE_IDS=[1,2,3,4,5,6,8,9,10,11,12,13,14,16,17,18,19,20];
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function val(v){let s=String(v??"").trim();return s||"—"}
+function completed(v){return String(v??"").trim()!==""}
+function dateObj(v){if(!v)return null;let s=String(v).trim();let d=new Date(s);if(!isNaN(d))return d;let m=s.match(/^(\d{1,2})[\/\- ](\d{1,2})[\/\- ](\d{4})$/);if(m)return new Date(+m[3],+m[2]-1,+m[1]);return null}
+function fmt(v){return val(v)}
+function status(row){let milestones=[row.pilotA,row.ppmA,row.nestA,row.pcdA].filter(completed).length;let plans=[row.pilotP,row.ppmP,row.nestP,row.pcdP];let today=new Date();today.setHours(0,0,0,0);let overdue=plans.some((p,i)=>{let d=dateObj(p),a=[row.pilotA,row.ppmA,row.nestA,row.pcdA][i];return d&&!a&&d<today});if(overdue)return ["DELAY","s-delay"];if(milestones===4)return ["ON TRACK","s-on"];if(milestones>=1)return ["ATTENTION","s-att"];if(plans.some(completed))return ["ATTENTION","s-att"];return ["ATTENTION","s-att"]}
+function check(v){return completed(v)?'<span class="check">✓</span>':'<span class="blank">—</span>'}
+function render(rows){rows=rows.filter(r=>LINE_IDS.includes(Number(r.line))).sort((a,b)=>Number(a.line)-Number(b.line));document.getElementById("total").textContent=rows.length;
+let counts={"ON TRACK":0,"ATTENTION":0,"DELAY":0},done=0,total=rows.length*4;
+let body=rows.map(r=>{let st=status(r);counts[st[0]]++;done+=[r.pilotA,r.ppmA,r.nestA,r.pcdA].filter(completed).length;
+return `<tr><td class="line">${esc(r.line)}</td><td class="left style">${esc(val(r.style))}</td><td class="left">${esc(val(r.buyer))}</td><td>${esc(fmt(r.pilotP))}</td><td>${esc(fmt(r.pilotA))}</td><td>${esc(fmt(r.ppmP))}</td><td>${esc(fmt(r.ppmA))}</td><td>${esc(fmt(r.nestP))}</td><td>${esc(fmt(r.nestA))}</td><td>${check(r.cut)}</td><td>${check(r.morap)}</td><td>${esc(fmt(r.pcdP))}</td><td>${esc(fmt(r.pcdA))}</td><td><span class="status ${st[1]}">${st[0]}</span></td><td class="remark" title="${esc(r.remark)}">${esc(val(r.remark))}</td></tr>`}).join("");
+document.getElementById("tbody").innerHTML=body;document.getElementById("ontrack").textContent=counts["ON TRACK"];document.getElementById("attention").textContent=counts["ATTENTION"];document.getElementById("delay").textContent=counts["DELAY"];document.getElementById("progress").textContent=total?Math.round(done/total*100)+"%":"0%"}
+function loadData(){document.getElementById("error").classList.add("hidden");document.getElementById("refresh").textContent="Refreshing…";
+let old=document.getElementById("jsonp");if(old)old.remove();window.dashboardCallback=function(data){try{if(!Array.isArray(data))throw new Error(data.error||"Data tidak berbentuk array");render(data);document.getElementById("refresh").textContent="● Connected · refresh 30s";document.getElementById("updated").textContent="Last update: "+new Date().toLocaleString("id-ID")}catch(e){showError(e.message)}};
+let s=document.createElement("script");s.id="jsonp";s.src=ENDPOINT+"?callback=dashboardCallback&_="+Date.now();s.onerror=()=>showError("Koneksi data gagal. Periksa endpoint Apps Script.");document.body.appendChild(s)}
+function showError(msg){document.getElementById("refresh").textContent="Connection error";let e=document.getElementById("error");e.textContent=msg;e.classList.remove("hidden")}
+loadData();setInterval(loadData,30000);
+</script></body></html>
