@@ -113,7 +113,7 @@ input:focus,select:focus,textarea:focus{border-color:#08a9c4!important;box-shado
 @media(max-width:600px){.wrap{padding:9px}.hero h1{font-size:22px}.kpi{padding:14px}.kpi .value{font-size:26px}.panel{padding:14px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
-/* FINAL REFERENCE MATCH: WHITE / NAVY / TURQUOISE ONLY — no orange */
+\n/* FINAL REFERENCE MATCH: WHITE / NAVY / TURQUOISE ONLY — no orange */
 :root{--ink:#18304b;--muted:#718196;--line:#e5edf4;--accent:#08a9c4;--accent2:#4dd5c2;--accent-soft:#e8f7fb;--green:#48b995;--amber:#d6a45f;--red:#df858c;--navy:#18304b}
 html{scroll-behavior:smooth}
 body{background:radial-gradient(ellipse at 95% 4%,rgba(77,213,194,.12),transparent 30%),radial-gradient(ellipse at 3% 65%,rgba(8,169,196,.06),transparent 35%),linear-gradient(135deg,#f1f4f8,#f9fcfe 50%,#edf8fb)!important;color:#18304b!important}
@@ -135,7 +135,7 @@ input:focus,select:focus,textarea:focus{border-color:#08a9c4!important;box-shado
 @media(max-width:600px){.wrap{padding:9px!important}.hero h1{font-size:22px!important}.kpi{padding:14px!important}.kpi .value{font-size:26px!important}.panel{padding:14px!important}.lines{grid-template-columns:repeat(2,minmax(0,1fr))!important}.linecard{padding:13px!important}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
-</style><style id="premium-enterprise-refresh">
+ .download-modal{display:none;position:fixed;inset:0;background:rgba(22,30,42,.35);z-index:9999;align-items:center;justify-content:center;padding:20px}.download-modal.show{display:flex}.download-dialog{background:#fff;border:1px solid #e5e9ed;border-radius:18px;padding:24px;max-width:360px;width:100%;box-shadow:0 20px 60px rgba(20,30,40,.18);display:flex;flex-direction:column;gap:12px}.download-dialog h2{margin:0;font-size:20px}.download-dialog p{margin:0 0 8px;color:#73808d}.download-dialog .btn{justify-content:center;width:100%;cursor:pointer}.download-dialog .cancel{margin-top:4px}</style><style id="premium-enterprise-refresh">
 :root{--pe-bg:#19232d;--pe-ink:#263442;--pe-muted:#758392;--pe-surface:#f4f6f8;--pe-accent:#b8c99a;--pe-accent-strong:#93ad6a;--pe-gold:#c8b58a}
 body{background:radial-gradient(ellipse at 15% 0%,#334351 0%,#202c38 48%,#18232d 100%)!important;color:#263442!important;font-family:Inter,Manrope,sans-serif!important}
 .wrap{max-width:1900px!important;padding:clamp(10px,1.4vw,20px)!important}
@@ -184,7 +184,7 @@ input:focus,select:focus,textarea:focus{border-color:#08a9c4!important;box-shado
 @media(max-width:600px){.wrap{padding:9px}.hero h1{font-size:22px}.kpi{padding:14px}.kpi .value{font-size:26px}.panel{padding:14px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
-</style>
+</style>\n
 <style id="premium-enterprise-final">
 :root{--ink:#263746;--muted:#71808d;--line:#dce3e8;--bg:#edf1f4;--blue:#344b5b;--green:#728d60;--amber:#b49b6a;--red:#ad7774}
 body{background:linear-gradient(180deg,#e9eef2 0%,#f2f5f7 45%,#e9eef2 100%);color:#273847}
@@ -243,28 +243,29 @@ input:focus,select:focus,textarea:focus{border-color:#08a9c4!important;box-shado
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 </style>
-
-</head><body><div class="wrap"><div class="app-shell"><aside class="sidebar hide"><div class="sidebrand"><div class="side-mark">PC</div><div><strong>Cutting Monitor</strong><small>Preproduction · 20 Lines</small></div></div><div class="navlabel">WORKSPACE</div><a class="navitem active" href="#overviewView"><span class="navico">⌂</span>Overview</a><a class="navitem" href="#linePerformance"><span class="navico">▦</span>Line Performance</a><div class="navlabel">STATUS MONITOR</div><a class="navitem" href="#attentionPanel"><span class="navdot red"></span>Attention</a><a class="navitem" href="#trackPanel"><span class="navdot amber"></span>On Track</a><a class="navitem" href="#okPanel"><span class="navdot green"></span>Completed · OK</a><div class="sidefooter"><span class="live-dot"></span> Live monitoring<br><small>Refresh every 30 seconds</small></div></aside><main class="main-content">
-<header class="hero"><div><div class="brand">PRODUCTION READINESS MONITOR · 17 LINE</div><h1>GARMENT PRE-PRODUCTION TRACKER<span> CUTTING DRESS 1</span></h1><div style="color:var(--muted);font-size:13px">Production Overview · All Lines</div></div><div class="meta"><div id="clock">—</div><div id="updated">Last update: —</div><div>LIVE · AUTO REFRESH 30 SEC</div></div></header>
-<div id="overviewView"><div class="toolbar"><button class="btn primary" onclick="refreshData()">↻ Refresh Data</button><select id="exportType" aria-label="Export format"><option value="excel">Excel · Meeting Report</option><option value="pdf">PDF · Meeting Report</option></select><button class="btn primary" onclick="downloadReport()">↓ Download Report</button><select id="scope" onchange="render()"><option value="all">All Lines</option></select></div>
+</head><body><div class="wrap"><div class="app-shell"><main class="main-content">
+<header class="hero"><div><div class="brand">PRODUCTION READINESS MONITOR · 17 LINE</div><h1>GARMENT PRE-PRODUCTION TRACKER <span>· CUTTING DRESS 1</span></h1><div style="color:var(--muted);font-size:13px">Production Overview · All Lines</div></div><div class="meta"><div id="clock">—</div><div id="updated">Last update: —</div><div>LIVE · AUTO REFRESH 30 SEC</div></div></header><nav class="compact-nav"><a class="navpill active" href="#" onclick="showOverview();setNavActive(this);return false">⌂ <span>Overview</span></a><div class="navdropdown"><button class="navpill" onclick="toggleNavMenu('monitorMenu')">▦ <span>Monitor</span> ▾</button><div class="navmenu" id="monitorMenu"><a href="#" onclick="openFilterView('ALL');closeNavMenus();return false">All Styles</a><a href="#" onclick="refreshData();closeNavMenus();return false">↻ Refresh Data</a><a href="#" onclick="openStatusView('ATTENTION');closeNavMenus();return false">Follow Up Priority</a><a href="#" onclick="openStatusView('ON TRACK');closeNavMenus();return false">On Track</a><a href="#" onclick="openStatusView('OK');closeNavMenus();return false">Completed · OK</a></div></div><div class="navdropdown"><button class="navpill" onclick="downloadReport();closeNavMenus()">⇩ <span>Download</span></button></div></nav>
+<div id="overviewView">
 <div class="kpis premium-status-kpis"><div class="kpi kpi-total"><div class="label">Total Styles</div><div class="value" id="total">0</div><small>Across monitored lines</small></div><div class="kpi kpi-ok"><div class="label">Completed · OK</div><div class="value" id="okCount">0</div><small>Milestones completed</small></div><div class="kpi kpi-track"><div class="label">On Track</div><div class="value" id="trackCount">0</div><small>Plan dates available</small></div><div class="kpi kpi-att"><div class="label">Attention</div><div class="value" id="attCount">0</div><small>Requires follow-up</small></div></div>
 <section class="panel" id="linePerformance"><div class="sectionhead"><h2>LINE PERFORMANCE · TAP A LINE FOR DETAIL</h2><small>All monitored lines</small></div><div class="lines" id="lineCards"></div></section>
-<div class="statuspanels"><section class="panel statuspanel status-tile" id="attentionPanel" role="button" tabindex="0" onclick="openStatusView('ATTENTION')"><div class="sectionhead"><h2>FOLLOW-UP PRIORITY · ATTENTION</h2><span class="pill attention" id="attBadge">0</span></div><div class="status-preview" id="attentionPreview">Styles requiring follow-up</div><div class="tile-cta">View styles <span>→</span></div></section><section class="panel statuspanel status-tile" id="trackPanel" role="button" tabindex="0" onclick="openStatusView('ON TRACK')"><div class="sectionhead"><h2>ON TRACK</h2><span class="pill track" id="trackBadge">0</span></div><div class="status-preview" id="trackPreview">Styles on schedule</div><div class="tile-cta">View styles <span>→</span></div></section><section class="panel statuspanel status-tile" id="okPanel" role="button" tabindex="0" onclick="openStatusView('OK')"><div class="sectionhead"><h2>COMPLETED · OK</h2><span class="pill ok" id="okBadge">0</span></div><div class="status-preview" id="okPreview">Completed styles</div><div class="tile-cta">View styles <span>→</span></div></section></div>
+
 </div><section class="panel detail detail-view" id="detail"><div class="detail-header sectionhead"><div><h2 id="detailTitle">LINE DETAIL</h2><small>Detailed monitoring</small></div><button class="btn" onclick="closeDetail()">← Back to Overview</button></div><div class="tablewrap detail-table"><table><thead><tr><th rowspan="2">Line</th><th rowspan="2">Style</th><th rowspan="2">Buyer</th><th rowspan="2">Nest Pilot Release</th><th class="group" colspan="2">Loading</th><th class="group" colspan="2">Sewing</th><th class="group" colspan="2">Washing</th><th class="group" colspan="2">PPM</th><th class="group" colspan="2">Pilot</th><th class="group" colspan="2">Nest Bulk</th><th rowspan="2">To Cut</th><th class="group" colspan="2">PCD</th><th rowspan="2">Progress</th><th rowspan="2">Status</th><th rowspan="2">Remarks</th></tr><tr><th>Plan</th><th>Actual</th><th>Plan</th><th>Actual</th><th>Plan</th><th>Actual</th><th>Plan</th><th>Actual</th><th>Plan</th><th>Actual</th><th>Plan</th><th>Actual</th><th>Plan</th><th>Actual</th></tr></thead><tbody id="detailRows"></tbody></table></div></section><section class="panel detail detail-view" id="statusDetail"><div class="detail-header sectionhead"><div><h2 id="statusDetailTitle">STATUS DETAIL</h2><small id="statusDetailSubtitle">Style monitoring</small></div><button class="btn" onclick="closeStatusView()">← Back to Overview</button></div><div class="list status-detail-list" id="statusDetailList"></div></section>
-<div class="connection" id="connection">Connecting to data source…</div><div class="foot">PREPRODUCTION CUTTING · AUTO REFRESH 30 SECONDS</div></div>
+<div id="downloadChoice" class="download-modal" onclick="if(event.target===this)closeDownloadChoice()"><div class="download-dialog"><h2>Download Report</h2><p>Select line scope and format</p><label for="downloadScope" style="font-weight:700;font-size:12px">Lines to download</label><select id="downloadScope" class="btn" style="width:100%;padding:12px"><option value="all">All Lines</option><option value="1">Line 1</option><option value="2">Line 2</option><option value="3">Line 3</option><option value="4">Line 4</option><option value="5">Line 5</option><option value="6">Line 6</option><option value="8">Line 8</option><option value="9">Line 9</option><option value="10">Line 10</option><option value="11">Line 11</option><option value="12">Line 12</option><option value="13">Line 13</option><option value="14">Line 14</option><option value="16">Line 16</option><option value="17">Line 17</option><option value="19">Line 19</option><option value="20">Line 20</option></select><button class="btn primary" onclick="closeDownloadChoice();exportExcel()">▤ &nbsp;Download Excel</button><button class="btn" onclick="closeDownloadChoice();exportPDF()">▧ &nbsp;Download PDF</button><button class="btn cancel" onclick="closeDownloadChoice()">Cancel</button></div></div><div class="connection" id="connection">Connecting to data source…</div><div class="foot">PREPRODUCTION CUTTING · AUTO REFRESH 30 SECONDS</div></div>
 <script>
 const WORKER_URL='https://cutting-dashboard-api.cuttingdress1.workers.dev/';let records=[];let selectedLine=null;const lineNames=['1','2','3','4','5','6','8','9','10','11','12','13','14','16','17','19','20'];
 const aliases={line:['line'],style:['style'],buyer:['buyer'],release:['nest pilot release','nestpilotrelease','pilot release','nestpilotrelease actual','nestpilot'],loadP:['loading plan','load plan'],loadA:['loading actual','load actual'],sewP:['sewing plan'],sewA:['sewing actual'],washP:['washing plan'],washA:['washing actual'],ppmP:['ppm plan'],ppmA:['ppm actual'],pilotP:['pilot plan'],pilotA:['pilot actual'],bulkP:['nest bulk plan','nestbulk plan'],bulkA:['nest bulk actual','nestbulk actual'],toCut:['to cut'],pcdP:['pcd plan'],pcdA:['pcd actual'],progress:['progress'],status:['status'],remarks:['remarks','remark']};
-function norm(s){return String(s??'').trim().toLowerCase().replace(/[_\-]/g,' ').replace(/\s+/g,' ')}function get(row,key){if(row[key]!==undefined)return row[key];let keys=Object.keys(row);for(let alias of aliases[key]||[]){let k=keys.find(x=>norm(x)===norm(alias));if(k!==undefined)return row[k]}return ''}function clean(r){let x={};for(let k in aliases)x[k]=get(r,k);x.line=String(x.line||'').replace(/^line\s*/i,'').trim();return x}function filled(v){return v!==''&&v!==null&&v!==undefined&&String(v).toLowerCase()!=='false'}function dateVal(v){if(!v)return null;let d=new Date(v);return isNaN(d)?null:d}function overdue(p,a){let d=dateVal(p);return d&&!filled(a)&&d.setHours(0,0,0,0)<new Date().setHours(0,0,0,0)}function calcStatus(r){let required=[r.loadP,r.sewP,r.washP,r.ppmP,r.pilotP,r.bulkP];let actuals=[r.loadA,r.sewA,r.washA,r.ppmA,r.pilotA,r.bulkA];let release=filled(r.release);if(!release)return 'ATTENTION';let ps=[r.loadP,r.sewP,r.washP,r.ppmP,r.pilotP,r.bulkP],as=[r.loadA,r.sewA,r.washA,r.ppmA,r.pilotA,r.bulkA];if(ps.some((p,i)=>overdue(p,as[i])))return 'ATTENTION';if(ps.some(p=>!filled(p)))return 'ATTENTION';if(ps.every((p,i)=>filled(as[i]))&&(/^(yes|true|1|✓)$/i.test(String(r.toCut).trim())))return 'OK';return 'ON TRACK'}function status(r){let raw=String(r.status||'').trim().toUpperCase();return ['ATTENTION','ON TRACK','OK'].includes(raw)?raw:calcStatus(r)}function progress(r){if(filled(r.progress)){let n=parseFloat(String(r.progress).replace('%',''));return isNaN(n)?0:(String(r.progress).includes('%')||n>1?n:n*100)}let checkpoints=[filled(r.release),filled(r.loadA),filled(r.sewA),filled(r.washA),filled(r.ppmA),filled(r.pilotA),filled(r.bulkA),/^(yes|true|1|✓)$/i.test(String(r.toCut).trim())];return checkpoints.filter(Boolean).length/8*100}function scoped(){let v=document.getElementById('scope').value;return records.filter(r=>v==='all'||r.line===v)}function label(r){return `Line ${r.line} · ${r.style||'—'}`}function makeItem(r){let s=status(r);return `<div class="item"><div><strong>${label(r)}</strong><small>${r.buyer||''}${r.remarks?' · '+r.remarks:''}</small></div><span class="pill ${s==='OK'?'ok':s==='ON TRACK'?'track':'attention'}">${s}</span></div>`}
-function animateNumber(el,target){target=Number(target)||0;let start=Number(el.textContent)||0,duration=420,begin=performance.now();el.closest('.kpi')?.classList.add('pulse-update');setTimeout(()=>el.closest('.kpi')?.classList.remove('pulse-update'),600);function step(now){let t=Math.min(1,(now-begin)/duration),ease=1-Math.pow(1-t,3);el.textContent=Math.round(start+(target-start)*ease);if(t<1)requestAnimationFrame(step)}requestAnimationFrame(step)}
-function render(){let data=scoped();animateNumber(document.getElementById('total'),data.length);let ok=data.filter(r=>status(r)==='OK'),tr=data.filter(r=>status(r)==='ON TRACK'),at=data.filter(r=>status(r)==='ATTENTION');animateNumber(document.getElementById('okCount'),ok.length);animateNumber(document.getElementById('trackCount'),tr.length);animateNumber(document.getElementById('attCount'),at.length);document.getElementById('attBadge').textContent=at.length;document.getElementById('trackBadge').textContent=tr.length;document.getElementById('okBadge').textContent=ok.length;
-document.getElementById('attentionPreview').textContent=at.length?`${at.length} styles require follow-up`:'No styles require follow-up';document.getElementById('trackPreview').textContent=tr.length?`${tr.length} styles currently on track`:'No styles on track';document.getElementById('okPreview').textContent=ok.length?`${ok.length} styles completed`:'No completed styles';
+function norm(s){return String(s??'').trim().toLowerCase().replace(/[_\-]/g,' ').replace(/\s+/g,' ')}function get(row,key){if(row[key]!==undefined)return row[key];let keys=Object.keys(row);for(let alias of aliases[key]||[]){let k=keys.find(x=>norm(x)===norm(alias));if(k!==undefined)return row[k]}return ''}function clean(r){let x={};for(let k in aliases)x[k]=get(r,k);x.line=String(x.line||'').replace(/^line\s*/i,'').trim();return x}function filled(v){return v!==''&&v!==null&&v!==undefined&&String(v).toLowerCase()!=='false'}function dateVal(v){if(!v)return null;let d=new Date(v);return isNaN(d)?null:d}function overdue(p,a){let d=dateVal(p);return d&&!filled(a)&&d.setHours(0,0,0,0)<new Date().setHours(0,0,0,0)}function calcStatus(r){let required=[r.loadP,r.sewP,r.washP,r.ppmP,r.pilotP,r.bulkP];let actuals=[r.loadA,r.sewA,r.washA,r.ppmA,r.pilotA,r.bulkA];let release=filled(r.release);if(!release)return 'ATTENTION';let ps=[r.loadP,r.sewP,r.washP,r.ppmP,r.pilotP,r.bulkP],as=[r.loadA,r.sewA,r.washA,r.ppmA,r.pilotA,r.bulkA];if(ps.some((p,i)=>overdue(p,as[i])))return 'ATTENTION';if(ps.some(p=>!filled(p)))return 'ATTENTION';if(ps.every((p,i)=>filled(as[i]))&&(/^(yes|true|1|✓)$/i.test(String(r.toCut).trim())))return 'OK';return 'ON TRACK'}function status(r){let raw=String(r.status||'').trim().toUpperCase();return ['ATTENTION','ON TRACK','OK'].includes(raw)?raw:calcStatus(r)}function progress(r){if(filled(r.progress)){let n=parseFloat(String(r.progress).replace('%',''));return isNaN(n)?0:(String(r.progress).includes('%')||n>1?n:n*100)}let checkpoints=[filled(r.release),filled(r.loadA),filled(r.sewA),filled(r.washA),filled(r.ppmA),filled(r.pilotA),filled(r.bulkA),/^(yes|true|1|✓)$/i.test(String(r.toCut).trim())];return checkpoints.filter(Boolean).length/8*100}function scoped(){return records.slice()}function label(r){return `Line ${r.line} · ${r.style||'—'}`}function makeItem(r){let s=status(r);return `<div class="item"><div><strong>${label(r)}</strong><small>${r.buyer||''}${r.remarks?' · '+r.remarks:''}</small></div><span class="pill ${s==='OK'?'ok':s==='ON TRACK'?'track':'attention'}">${s}</span></div>`}
+function animateNumber(el,target){if(!el)return;target=Number(target)||0;let start=Number(el.textContent)||0,duration=420,begin=performance.now();el.closest('.kpi')?.classList.add('pulse-update');setTimeout(()=>el.closest('.kpi')?.classList.remove('pulse-update'),600);function step(now){let t=Math.min(1,(now-begin)/duration),ease=1-Math.pow(1-t,3);el.textContent=Math.round(start+(target-start)*ease);if(t<1)requestAnimationFrame(step)}requestAnimationFrame(step)}
+function render(){let data=scoped();animateNumber(document.getElementById('total'),data.length);let ok=data.filter(r=>status(r)==='OK'),tr=data.filter(r=>status(r)==='ON TRACK'),at=data.filter(r=>status(r)==='ATTENTION');animateNumber(document.getElementById('okCount'),ok.length);animateNumber(document.getElementById('trackCount'),tr.length);animateNumber(document.getElementById('attCount'),at.length);['attBadge','trackBadge','okBadge'].forEach((id,i)=>{let el=document.getElementById(id);if(el)el.textContent=[at.length,tr.length,ok.length][i]});
+[['attentionPreview',at.length?`${at.length} styles require follow-up`:'No styles require follow-up'],['trackPreview',tr.length?`${tr.length} styles currently on track`:'No styles on track'],['okPreview',ok.length?`${ok.length} styles completed`:'No completed styles']].forEach(([id,txt])=>{let el=document.getElementById(id);if(el)el.textContent=txt});
 let lineData=lineNames.map(n=>{let d=records.filter(r=>r.line===n);return {line:n,d,ok:d.filter(r=>status(r)==='OK').length,tr:d.filter(r=>status(r)==='ON TRACK').length,at:d.filter(r=>status(r)==='ATTENTION').length,avg:d.length?Math.round(d.reduce((a,r)=>a+progress(r),0)/d.length):0}});document.getElementById('lineCards').innerHTML=lineData.map(x=>`<div class="linecard" tabindex="0" role="button" aria-label="Open detail Line" onclick="openLine('${x.line}')"><h3>LINE ${x.line}</h3><div class="count">${x.d.length} <span style="font-size:13px;color:#73839b">Styles</span></div><div class="sub">${x.ok} OK · ${x.tr} On Track · ${x.at} Attention</div><div class="pbar"><div style="width:${x.avg}%"></div></div><div class="sub">Average progress ${x.avg}%</div></div>`).join('');document.querySelectorAll('.linecard').forEach(c=>c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();c.click()}}));if(selectedLine)drawDetail(selectedLine)}
-function openStatusView(st){selectedLine=null;let ov=document.getElementById('overviewView'),lineDetail=document.getElementById('detail'),view=document.getElementById('statusDetail');ov.classList.add('hide');lineDetail.classList.remove('show');view.classList.add('show');let arr=records.filter(r=>status(r)===st);document.getElementById('statusDetailTitle').textContent=st==='ATTENTION'?'FOLLOW-UP PRIORITY · ATTENTION':st==='ON TRACK'?'ON TRACK':'COMPLETED · OK';document.getElementById('statusDetailSubtitle').textContent=`${arr.length} styles `;document.getElementById('statusDetailList').innerHTML=arr.length?arr.map(makeItem).join(''):'<div class="empty">No styles in this status</div>';window.scrollTo({top:0,behavior:'smooth'});}
+function openStatusView(st){selectedLine=null;let ov=document.getElementById('overviewView'),lineDetail=document.getElementById('detail'),view=document.getElementById('statusDetail');ov.classList.add('hide');lineDetail.classList.remove('show');view.classList.add('show');let arr=records.filter(r=>status(r)===st);document.getElementById('statusDetailTitle').textContent=st==='ATTENTION'?'FOLLOW-UP PRIORITY · ATTENTION':st==='ON TRACK'?'ON TRACK':'COMPLETED · OK';document.getElementById('statusDetailSubtitle').textContent=`${arr.length} styles · Click a style's line card for line-level monitoring`;document.getElementById('statusDetailList').innerHTML=arr.length?arr.map(makeItem).join(''):'<div class="empty">No styles in this status</div>';window.scrollTo({top:0,behavior:'smooth'});}
+function openFilterView(kind){selectedLine=null;let ov=document.getElementById('overviewView'),lineDetail=document.getElementById('detail'),view=document.getElementById('statusDetail');ov.classList.add('hide');lineDetail.classList.remove('show');view.classList.add('show');let arr=records.slice();document.getElementById('statusDetailTitle').textContent='ALL STYLES';document.getElementById('statusDetailSubtitle').textContent=`${arr.length} styles · Full monitoring list`;document.getElementById('statusDetailList').innerHTML=arr.length?arr.map(makeItem).join(''):'<div class="empty">No styles</div>';window.scrollTo({top:0,behavior:'smooth'});}function setAllLines(){showOverview();render();window.scrollTo({top:0,behavior:'smooth'});}
+function showOverview(){closeStatusView();closeDetail();document.getElementById('overviewView').classList.remove('hide');document.getElementById('detail').classList.remove('show');document.getElementById('statusDetail').classList.remove('show');window.scrollTo({top:0,behavior:'smooth'});}
 function closeStatusView(){let ov=document.getElementById('overviewView'),view=document.getElementById('statusDetail');view.classList.remove('show');ov.classList.remove('hide');window.scrollTo({top:0,behavior:'smooth'});}
 function openLine(n){selectedLine=n;let ov=document.getElementById('overviewView'),dt=document.getElementById('detail'),sv=document.getElementById('statusDetail');ov.classList.add('hide');sv.classList.remove('show');dt.classList.remove('closing');dt.classList.add('show');document.getElementById('detailTitle').textContent=`LINE ${n} · STYLE MONITORING`;drawDetail(n);window.scrollTo({top:0,behavior:'smooth'})}function closeDetail(){let dt=document.getElementById('detail'),ov=document.getElementById('overviewView');dt.classList.add('closing');setTimeout(()=>{selectedLine=null;dt.classList.remove('show','closing');ov.classList.remove('hide');ov.classList.add('overview-enter');setTimeout(()=>ov.classList.remove('overview-enter'),400)},220);window.scrollTo({top:0,behavior:'smooth'})}function drawDetail(n){let d=records.filter(r=>r.line===n);const planKeys=['loadP','sewP','washP','ppmP','pilotP','bulkP','pcdP'],actualKeys=['loadA','sewA','washA','ppmA','pilotA','bulkA','pcdA'];document.querySelectorAll('#detail thead tr:nth-child(2) th').forEach((th,i)=>th.classList.add(i%2===0?'plan-head':'actual-head'));document.getElementById('detailRows').innerHTML=d.length?d.map(r=>`<tr>${['line','style','buyer','release','loadP','loadA','sewP','sewA','washP','washA','ppmP','ppmA','pilotP','pilotA','bulkP','bulkA','toCut','pcdP','pcdA'].map((k,i)=>`<td class="${planKeys.includes(k)?'plan-cell':actualKeys.includes(k)?'actual-cell':''}">${r[k]??''}</td>`).join('')}<td>${Math.round(progress(r))}%</td><td class="statuscell"><span class="pill ${status(r)==='OK'?'ok':status(r)==='ON TRACK'?'track':'attention'}">${status(r)}</span></td><td class="remarks-cell">${r.remarks||''}</td></tr>`).join(''):'<tr><td colspan="22" class="empty">No data for this line</td></tr>'}
-async function refreshData(){let box=document.getElementById('connection');box.className='connection loading';box.textContent='Loading data…';document.getElementById('lineCards').classList.add('loading-lines');try{let res=await fetch(WORKER_URL+'?t='+Date.now(),{cache:'no-store'});if(!res.ok)throw new Error('HTTP '+res.status);let json=await res.json();let arr=Array.isArray(json)?json:(json.data||json.rows||json.records);if(!Array.isArray(arr))throw new Error('Invalid data format: response must contain data array');records=arr.map(clean).filter(r=>r.line&&r.style&&lineNames.includes(r.line));let select=document.getElementById('scope');let old=select.value;select.innerHTML='<option value="all">All Lines</option>'+lineNames.map(n=>`<option value="${n}">Line ${n}</option>`).join('');select.value=lineNames.includes(old)?old:'all';document.getElementById('lineCards').classList.remove('loading-lines');box.className='connection good';box.textContent=`Connected · ${records.length} styles loaded · Updated ${new Date().toLocaleTimeString()}`;document.getElementById('updated').textContent='Last update: '+new Date().toLocaleTimeString();render()}catch(e){document.getElementById('lineCards').classList.remove('loading-lines');box.className='connection error';box.textContent='CONNECTION ERROR · '+e.message;render()}}
-function exportRows(data){return data.map(r=>({'Line':r.line,'Style':r.style,'Buyer':r.buyer,'Nest Pilot Release':r.release,'Loading Plan':r.loadP,'Loading Actual':r.loadA,'Sewing Plan':r.sewP,'Sewing Actual':r.sewA,'Washing Plan':r.washP,'Washing Actual':r.washA,'PPM Plan':r.ppmP,'PPM Actual':r.ppmA,'Pilot Plan':r.pilotP,'Pilot Actual':r.pilotA,'Nest Bulk Plan':r.bulkP,'Nest Bulk Actual':r.bulkA,'To Cut':r.toCut,'PCD Plan':r.pcdP,'PCD Actual':r.pcdA,'Progress':Math.round(progress(r))+'%','Status':status(r),'Remarks':r.remarks}))}async function exportExcel(){if(!records.length)return alert('Belum ada data untuk diekspor.');let data=scoped(),scopeText=document.getElementById('scope').value==='all'?'All Lines':'Line '+document.getElementById('scope').value,stamp=new Date().toLocaleString(),wb=new ExcelJS.Workbook();wb.creator='Preproduction Cutting Monitor';wb.created=new Date();wb.modified=new Date();wb.subject='Preproduction Cutting Monitoring';wb.title='Preproduction Cutting Monitoring Report';
+async function refreshData(){let box=document.getElementById('connection'),cards=document.getElementById('lineCards');if(box){box.className='connection loading';box.textContent='Loading data…';}if(cards)cards.classList.add('loading-lines');try{let res=await fetch(WORKER_URL+'?t='+Date.now(),{cache:'no-store'});if(!res.ok)throw new Error('HTTP '+res.status);let json=await res.json();let arr=Array.isArray(json)?json:(json.data||json.rows||json.records);if(!Array.isArray(arr))throw new Error('Invalid data format: response must contain data array');records=arr.map(clean).filter(r=>r.line&&r.style&&lineNames.includes(r.line));let select=document.getElementById('downloadScope');if(select){let old=select.value;select.innerHTML='<option value="all">All Lines</option>'+lineNames.map(n=>`<option value="${n}">Line ${n}</option>`).join('');select.value=lineNames.includes(old)?old:'all';}if(cards)cards.classList.remove('loading-lines');if(box){box.className='connection good';box.textContent=`Connected · ${records.length} styles loaded · Updated ${new Date().toLocaleTimeString()}`;}const upd=document.getElementById('updated');if(upd)upd.textContent='Last update: '+new Date().toLocaleTimeString();render()}catch(e){if(cards)cards.classList.remove('loading-lines');if(box){box.className='connection error';box.textContent='CONNECTION ERROR · '+e.message;}try{render()}catch(re){console.error('Render fallback error',re)}}}
+function exportRows(data){return data.map(r=>({'Line':r.line,'Style':r.style,'Buyer':r.buyer,'Nest Pilot Release':r.release,'Loading Plan':r.loadP,'Loading Actual':r.loadA,'Sewing Plan':r.sewP,'Sewing Actual':r.sewA,'Washing Plan':r.washP,'Washing Actual':r.washA,'PPM Plan':r.ppmP,'PPM Actual':r.ppmA,'Pilot Plan':r.pilotP,'Pilot Actual':r.pilotA,'Nest Bulk Plan':r.bulkP,'Nest Bulk Actual':r.bulkA,'To Cut':r.toCut,'PCD Plan':r.pcdP,'PCD Actual':r.pcdA,'Progress':Math.round(progress(r))+'%','Status':status(r),'Remarks':r.remarks}))}async function exportExcel(){if(!records.length)return alert('Belum ada data untuk diekspor.');let data=downloadScoped(),scopeText=downloadScopeLabel(),stamp=new Date().toLocaleString(),wb=new ExcelJS.Workbook();wb.creator='Preproduction Cutting Monitor';wb.created=new Date();wb.modified=new Date();wb.subject='Preproduction Cutting Monitoring';wb.title='Preproduction Cutting Monitoring Report';
 const orange='000000',dark='000000',grey='F2F2F2',muted='666666',green='000000',amber='000000',red='000000';
 let sm=wb.addWorksheet('Executive Summary');sm.views=[{state:'frozen',ySplit:4}];sm.columns=[{width:24},{width:18},{width:18},{width:18},{width:18},{width:18},{width:20}];sm.mergeCells('A1:G1');sm.getCell('A1').value='PREPRODUCTION CUTTING';sm.getCell('A1').font={name:'Times New Roman',bold:true,size:18,color:{argb:'FFFFFFFF'}};sm.getCell('A1').alignment={horizontal:'center',vertical:'middle'};sm.getCell('A1').fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF'+dark}};sm.getRow(1).height=30;sm.mergeCells('A2:G2');sm.getCell('A2').value='Scope: '+scopeText+'   |   Generated: '+stamp;sm.getCell('A2').font={name:'Times New Roman',italic:true,color:{argb:'FF'+muted}};sm.getCell('A2').alignment={horizontal:'center',vertical:'middle'};
 let total=data.length,ok=data.filter(r=>status(r)==='OK').length,tr=data.filter(r=>status(r)==='ON TRACK').length,at=data.filter(r=>status(r)==='ATTENTION').length;sm.addRow([]);sm.addRow(['KPI','VALUE']);let krow=sm.lastRow;krow.eachCell(c=>{c.font={name:'Times New Roman',bold:true,color:{argb:'FFFFFFFF'}};c.alignment={horizontal:'center',vertical:'middle'};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF'+dark}}});[['Total Styles',total],['Completed · OK',ok],['On Track',tr],['Attention',at]].forEach(a=>sm.addRow(a));sm.addRow([]);sm.addRow(['LINE PERFORMANCE SUMMARY']);sm.getRow(sm.lastRow.number).getCell(1).font={name:'Times New Roman',bold:true,size:12,color:{argb:'FF'+orange}};sm.getRow(sm.lastRow.number).getCell(1).alignment={horizontal:'center'};sm.addRow(['Line','Styles','OK','On Track','Attention','Avg. Progress']);let hr=sm.lastRow;hr.eachCell(c=>{c.font={name:'Times New Roman',bold:true,color:{argb:'FFFFFFFF'}};c.alignment={horizontal:'center',vertical:'middle'};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF'+dark}}});
@@ -277,7 +278,7 @@ header('PREPRODUCTION CUTTING','Scope: '+scopeText+'   |   Generated: '+stamp);l
 doc.setTextColor(...dark);doc.setFontSize(11);doc.setFont('times','bold');doc.text('LINE PERFORMANCE SUMMARY',148.5,58,{align:'center'});let lineSummary=linesFor(data);doc.autoTable({startY:61,head:[['Line','Styles','OK','On Track','Attention','Average Progress']],body:lineSummary,styles:{font:'times',fontSize:9,cellPadding:3,halign:'center',textColor:dark,lineColor:[225,228,232],lineWidth:.2},headStyles:{fillColor:dark,textColor:[255,255,255],font:'times',halign:'center'},alternateRowStyles:{fillColor:grey},margin:{left:12,right:12},didDrawPage:d=>{doc.setFontSize(8);doc.setTextColor(125,130,137);doc.text('Preproduction Cutting Monitor | Page '+d.pageNumber,doc.internal.pageSize.getWidth()-65,doc.internal.pageSize.getHeight()-6)}});
 doc.addPage('a4','landscape');header('DETAILED MONITORING','Scope: '+scopeText+'   |   Styles: '+data.length);let head=[['Line','Style','Buyer','Nest Pilot\nRelease','Loading\nPlan','Loading\nActual','Sewing\nPlan','Sewing\nActual','Washing\nPlan','Washing\nActual','PPM\nPlan','PPM\nActual','Pilot\nPlan','Pilot\nActual','Nest Bulk\nPlan','Nest Bulk\nActual','To Cut','PCD\nPlan','PCD\nActual','Progress','Status','Remarks']];doc.autoTable({startY:29,head,body:data.map(r=>[r.line,r.style,r.buyer,r.release,r.loadP,r.loadA,r.sewP,r.sewA,r.washP,r.washA,r.ppmP,r.ppmA,r.pilotP,r.pilotA,r.bulkP,r.bulkA,r.toCut,r.pcdP,r.pcdA,Math.round(progress(r))+'%',status(r),r.remarks]),styles:{font:'times',fontSize:5.7,cellPadding:1.35,halign:'center',overflow:'linebreak',textColor:dark,lineColor:[225,228,232],lineWidth:.15},headStyles:{fillColor:dark,textColor:[255,255,255],fontStyle:'bold',font:'times',fontSize:6,halign:'center'},alternateRowStyles:{fillColor:grey},rowPageBreak:'avoid',margin:{left:6,right:6,bottom:12},columnStyles:{0:{cellWidth:11},1:{cellWidth:20},2:{cellWidth:17},3:{cellWidth:15},19:{cellWidth:11},20:{cellWidth:15},21:{cellWidth:24}},didDrawPage:d=>{doc.setFontSize(8);doc.setTextColor(125,130,137);doc.text('Preproduction Cutting Monitor | Page '+d.pageNumber,doc.internal.pageSize.getWidth()-65,doc.internal.pageSize.getHeight()-6)}});doc.save('Preproduction_Cutting_Report_A4_Landscape.pdf')}
 function linesFor(data){let ls=[...new Set(data.map(r=>String(r.line)))].sort((a,b)=>Number(a)-Number(b));return ls.map(l=>{let d=data.filter(r=>String(r.line)===l);return ['Line '+l,d.length,d.filter(r=>status(r)==='OK').length,d.filter(r=>status(r)==='ON TRACK').length,d.filter(r=>status(r)==='ATTENTION').length,d.length?Math.round(d.reduce((x,r)=>x+progress(r),0)/d.length)+'%':'0%']})}
-function downloadReport(){let t=document.getElementById('exportType').value;if(t==='pdf')exportPDF();else exportExcel()}
+function downloadScoped(){let v=(document.getElementById('downloadScope')||{}).value||'all';return records.filter(r=>v==='all'||r.line===v)}function downloadScopeLabel(){let v=(document.getElementById('downloadScope')||{}).value||'all';return v==='all'?'All Lines':'Line '+v}function downloadReport(){let m=document.getElementById('downloadChoice');if(m)m.classList.add('show')}function closeDownloadChoice(){let m=document.getElementById('downloadChoice');if(m)m.classList.remove('show')}
 function tick(){document.getElementById('clock').textContent=new Date().toLocaleString()}tick();setInterval(tick,1000);refreshData();setInterval(refreshData,30000);
 </script></main></div></div><script>
 /* Executive Dashboard Premium V2 enhancements */
@@ -357,7 +358,6 @@ input:focus,select:focus,textarea:focus{border-color:#08a9c4!important;box-shado
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 </style>
-
 <style id="line-performance-central-layout">
 /* Line Performance Control Tower - visual priority */
 #linePerformance{position:relative!important;margin:22px 0 24px!important;padding:24px 25px 28px!important;border:1px solid rgba(197,243,106,.32)!important;border-radius:24px!important;background:linear-gradient(145deg,rgba(34,40,49,.98),rgba(43,51,61,.96))!important;box-shadow:0 18px 42px rgba(9,14,20,.19),inset 0 1px rgba(255,255,255,.05)!important;overflow:hidden!important}
@@ -415,7 +415,6 @@ input:focus,select:focus,textarea:focus{border-color:#08a9c4!important;box-shado
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 </style>
-
 
 <style>
 /* EXECUTIVE PREMIUM refinement: hierarchy, compact density, accessible motion */
@@ -476,7 +475,6 @@ input:focus,select:focus,textarea:focus{border-color:#08a9c4!important;box-shado
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 </style>
-
 <style>
 /* Compact status accordions and softened refresh */
 .statuspanel{cursor:pointer;overflow:hidden;transition:box-shadow .32s ease,border-color .32s ease,transform .32s ease}
@@ -527,8 +525,7 @@ input:focus,select:focus,textarea:focus{border-color:#08a9c4!important;box-shado
 @media(max-width:600px){.wrap{padding:9px}.hero h1{font-size:22px}.kpi{padding:14px}.kpi .value{font-size:26px}.panel{padding:14px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
-</style>
-<script>
+</style><script>
 (()=>{
   document.querySelectorAll('.statuspanel').forEach(panel=>{
     const head=panel.querySelector('.sectionhead'); if(!head)return;
@@ -603,7 +600,6 @@ input:focus,select:focus,textarea:focus{border-color:#08a9c4!important;box-shado
 
 </style>
 
-
 <style id="pearl-aurora-enterprise-final">
 :root{--aurora-orange:#C96A32;--aurora-orange-soft:#E58B52;--aurora-apricot:#FCEBDD;--aurora-slate:#293647;--aurora-pearl:#F7F8FA;--aurora-mist:#E8EDF2;--aurora-sage:#56816A;--aurora-amber:#C28A4A}
 body{background:radial-gradient(ellipse at 92% 3%,rgba(252,235,221,.62),transparent 31%),radial-gradient(ellipse at 2% 72%,rgba(232,237,242,.78),transparent 39%),#F7F8FA!important;color:var(--aurora-slate)!important}
@@ -655,7 +651,6 @@ input:focus,select:focus,textarea:focus{border-color:#08a9c4!important;box-shado
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 </style>
-
 
 <style id="modern-clean-premium-responsive">
 :root{--ui-radius:18px;--ui-shadow:0 8px 28px rgba(41,54,71,.055);--ui-motion:cubic-bezier(.22,.61,.36,1)}
@@ -711,7 +706,6 @@ input:focus,select:focus,textarea:focus{border-color:#08a9c4!important;box-shado
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 </style>
-
 <style id="executive-luxe-visual-upgrade">
 :root{--lux-navy:#102A43;--lux-blue:#2563EB;--lux-cyan:#06B6D4;--lux-teal:#14B8A6;--lux-pale:#F3F8FC;--lux-line:#E4EDF5;--lux-text:#142B43;--lux-muted:#71849A;--lux-shadow:0 14px 38px rgba(16,42,67,.075);--lux-softshadow:0 5px 18px rgba(16,42,67,.045)}
 html{scroll-behavior:smooth}body{background:radial-gradient(ellipse at 88% 3%,rgba(6,182,212,.075),transparent 30%),radial-gradient(ellipse at 4% 75%,rgba(37,99,235,.045),transparent 32%),#F5F8FC!important;color:var(--lux-text)!important;font-family:Manrope,Inter,system-ui,sans-serif!important}
@@ -734,7 +728,6 @@ input:focus,select:focus,textarea:focus{border-color:#06B6D4!important;box-shado
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 
-
 <style id="control-tower-v3-refinement">
 /* Executive Control Tower V3: refined hierarchy and restrained luxury */
 :root{--ct-navy:#102A43;--ct-blue:#2563EB;--ct-cyan:#06B6D4;--ct-teal:#14B8A6;--ct-bg:#F5F8FC;--ct-border:#E4EDF5}
@@ -756,8 +749,7 @@ body{background:radial-gradient(ellipse at 92% 0%,rgba(6,182,212,.08),transparen
 @media(min-width:1200px){.lines{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))!important}}
 @media(max-width:900px){.toolbar select{min-width:min(220px,100%)}.premium-status-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:560px){.premium-status-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}.toolbar>*{flex:1 1 auto}.linecard{min-height:125px!important}}
-</style>
-
+</style>\n
 <style id="remove-orange-final-navy-cyan">
 /* Final palette lock: Navy, Sapphire, Cyan, Teal, White. No orange accents. */
 :root{--orange:#06B6D4!important;--orange-soft:#EAF8FC!important;--amber:#2563EB!important;--premium-orange:#06B6D4!important;--premium-orange-soft:#4DD5C2!important}
@@ -767,14 +759,12 @@ body{background:radial-gradient(ellipse at 92% 0%,rgba(6,182,212,.08),transparen
 .statuspanel.attention,.attention,.status-attention{color:#DF858C!important}
 .btn.primary,button.primary,.toolbar .btn.primary{background:linear-gradient(120deg,#2563EB,#06B6D4)!important;border-color:#06B6D4!important;box-shadow:0 8px 20px rgba(6,182,212,.16)!important}
 </style>
-
 <!-- Motion libraries: GSAP + Lenis -->
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
 <style id="motion-library-support">
 html.lenis,html.lenis body{height:auto} .lenis.lenis-smooth{scroll-behavior:auto!important} .lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain} @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
-</style>
-<script id="gsap-lenis-integration">
+</style><script id="gsap-lenis-integration">
 (()=>{
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  const init=()=>{
@@ -814,7 +804,6 @@ input:focus,select:focus,textarea:focus{border-color:#9aaee0!important;box-shado
 @media(max-width:600px){.hero{border-radius:36px!important}.kpi{border-radius:28px!important;padding:18px!important}.kpi:after{width:120px;height:120px;right:-34px;top:-36px}.panel{border-radius:28px!important}.linecard{border-radius:22px!important}}
 </style>
 
-
 <style id="enterprise-premium-audit-v1">
 /* Enterprise Premium design system refinement */
 :root{--ep-cyan:#06B6D4;--ep-cyan-soft:#DDF8FC;--ep-blue:#2563EB;--ep-teal:#14B8A6;--ep-navy:#102A43;--ep-ink:#183247;--ep-muted:#64788A;--ep-bg:#F3F8FB;--ep-surface:#FFFFFF;--ep-border:#DCE7EF;--ep-shadow:0 4px 16px rgba(16,42,67,.045);--ep-shadow-hover:0 8px 22px rgba(6,182,212,.11);--ep-radius:18px;--ep-radius-sm:12px;--ep-space:16px;--ep-transition:220ms cubic-bezier(.2,.8,.2,1)}
@@ -836,7 +825,6 @@ html{scroll-behavior:smooth} body{font-family:Inter,Manrope,Arial,sans-serif!imp
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 
-
 <!-- View-switch and report refinements -->
 <style id="view-switch-and-report-refinement">
 #overviewView.hide{display:none!important;visibility:hidden!important}
@@ -849,8 +837,7 @@ html{scroll-behavior:smooth} body{font-family:Inter,Manrope,Arial,sans-serif!imp
 .detail-header h2{color:#596e83!important}
 .detail .tablewrap{max-height:calc(100vh - 180px);overflow:auto}
 @media(max-width:620px){.detail .tablewrap{max-height:calc(100vh - 220px)}}
-</style>
-<script id="view-switch-fix">
+</style><script id="view-switch-fix">
 (function(){
   const originalOpen=window.openLine;
   window.openLine=function(n){
@@ -872,7 +859,7 @@ html{scroll-behavior:smooth} body{font-family:Inter,Manrope,Arial,sans-serif!imp
 })();
 </script>
 
-<script>document.querySelectorAll('.status-tile').forEach(tile=>tile.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tile.click()}}));</script></body>
+<script>document.querySelectorAll('.status-tile').forEach(tile=>tile.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tile.click()}}));</script><style id="compact-nav-premium">.compact-nav{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;padding:9px 12px;margin:12px 0 16px;border:1px solid #e4edf3;border-radius:16px;background:linear-gradient(135deg,#fff,#f7fbfd);box-shadow:0 4px 14px rgba(40,60,80,.045)}.navpill{display:inline-flex;align-items:center;gap:7px;border:1px solid transparent;background:transparent;color:#536779;text-decoration:none;font:600 13px inherit;padding:10px 14px;border-radius:12px;cursor:pointer}.navpill:hover,.navpill.active{background:#e8f7fb;color:#079db9;border-color:#d9edf3}.navdropdown{position:relative}.navmenu{display:none;position:absolute;top:calc(100% + 6px);left:0;min-width:205px;background:#fff;border:1px solid #e4edf3;border-radius:14px;box-shadow:0 12px 28px rgba(30,50,70,.12);padding:7px;z-index:100}.navmenu.show{display:block}.navmenu a{display:block;padding:10px 12px;color:#536779;text-decoration:none;border-radius:9px;font-size:13px}.navmenu a:hover{background:#eef8fb;color:#079db9}.app-shell{display:flex!important;flex-direction:column!important}.sidebar{display:none!important}@media(max-width:520px){.compact-nav{justify-content:center;gap:6px;padding:7px}.navpill{padding:9px 10px;font-size:12px}.navpill span{display:inline!important}}</style><script>function toggleNavMenu(id){closeNavMenus();let m=document.getElementById(id);if(m)m.classList.toggle('show')}function closeNavMenus(){document.querySelectorAll('.navmenu').forEach(m=>m.classList.remove('show'))}function setNavActive(el){document.querySelectorAll('.navpill').forEach(x=>x.classList.remove('active'));if(el)el.classList.add('active')}document.addEventListener('click',function(e){if(!e.target.closest('.navdropdown'))closeNavMenus()});</script></body>
 <style id="luxury-navy-champagne-theme">
 :root{
  --lux-navy:#102334;--lux-deep:#091725;--lux-blue:#244B67;--lux-cyan:#56B9C8;
@@ -910,23 +897,20 @@ input:focus,select:focus,textarea:focus{border-color:var(--lux-cyan)!important;b
 *{scrollbar-color:#B7C9D2 #F1F5F7}
 @media(min-width:1400px){.hero h1{letter-spacing:.025em}.kpi,.linecard{box-shadow:0 8px 22px rgba(16,35,52,.08)!important}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
-</style>
-</html>
+</style></html>
 <!-- Line number accent: match Refresh Data sapphire-to-cyan palette -->
 <style id="line-number-blue-accent">
 #linePerformance .linecard h3{color:#2563eb!important;letter-spacing:.35px!important;font-weight:800!important}
 #linePerformance .linecard h3::first-line{color:#2563eb!important}
 #linePerformance .linecard:hover h3{color:#06b6d4!important}
 </style>
-
 <style id="restore-detail-table-scroll">
 /* Restore touch and mouse scrolling for wide line-detail tables */
 .detail-table.tablewrap,.tablewrap.detail-table{display:block!important;max-width:100%!important;width:100%!important;overflow-x:auto!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch!important;touch-action:pan-x pan-y!important;overscroll-behavior:contain!important;cursor:grab!important;scrollbar-width:thin!important}
 .detail-table.tablewrap:active,.tablewrap.detail-table:active{cursor:grabbing!important}
 .detail-table table{min-width:1450px!important;width:max-content!important}
 @media(max-width:800px){.detail-table.tablewrap,.tablewrap.detail-table{overflow-x:auto!important;touch-action:pan-x pan-y!important}}
-</style>
-<script id="restore-detail-table-scroll-helper">
+</style><script id="restore-detail-table-scroll-helper">
 (()=>{document.addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('.tablewrap').forEach(el=>{el.setAttribute('data-lenis-prevent','');el.style.overflowX='auto';el.style.webkitOverflowScrolling='touch';});});})();
 </script>
 
@@ -942,7 +926,6 @@ input:focus,select:focus,textarea:focus{border-color:var(--lux-cyan)!important;b
 .track{background:#E6F9FC!important;color:#087EAD!important}
 [class*="orange"],[class*="amber"],[class*="peach"]{border-color:#BDEFF5!important}
 </style>
-
 <style id="style-count-cyan-final">
 /* Style-count numbers: explicitly replace any warm/orange tone with cyan */
 #linePerformance .linecard .count,
@@ -952,7 +935,6 @@ input:focus,select:focus,textarea:focus{border-color:var(--lux-cyan)!important;b
 .linecard .count { color:#06B6D4!important; }
 #linePerformance .linecard .count { text-shadow:0 1px 8px rgba(6,182,212,.10)!important; }
 </style>
-
 <!-- Premium Cyan Aurora Design System -->
 <style id="premium-cyan-aurora-final">
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
@@ -974,8 +956,7 @@ body{background:radial-gradient(ellipse at 10% 0%,rgba(6,182,212,.13),transparen
 input:focus,select:focus,textarea:focus{border-color:#06B6D4!important;box-shadow:0 0 0 3px rgba(6,182,212,.15)!important}
 .toolbar .btn:not(.primary):hover,.btn:not(.primary):hover{border-color:#9DE5EF!important;color:#087EAD!important;box-shadow:0 6px 18px rgba(6,182,212,.10)!important}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-</style>
-<script id="premium-cyan-motion">
+</style><script id="premium-cyan-motion">
 (()=>{const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;document.addEventListener('DOMContentLoaded',()=>{if(reduced||!window.gsap)return;const g=window.gsap;try{g.fromTo('.hero',{opacity:0,y:14},{opacity:1,y:0,duration:.65,ease:'power2.out'});g.fromTo('.kpi',{opacity:0,y:16},{opacity:1,y:0,duration:.5,stagger:.09,ease:'power2.out',delay:.12});g.fromTo('.linecard',{opacity:0,y:12},{opacity:1,y:0,duration:.4,stagger:.035,ease:'power2.out',delay:.18});document.querySelectorAll('.btn.primary').forEach(b=>b.addEventListener('mouseenter',()=>g.to(b,{scale:1.015,duration:.18,ease:'power2.out'})));document.querySelectorAll('.btn.primary').forEach(b=>b.addEventListener('mouseleave',()=>g.to(b,{scale:1,duration:.18,ease:'power2.out'})));}catch(e){console.warn('Cyan motion enhancement skipped',e)}})})();
 </script>
 
@@ -996,7 +977,6 @@ input:focus,select:focus,textarea:focus{border-color:#06B6D4!important;box-shado
 #linePerformance .linecard{animation:linePerformanceCyanPulse 4.5s ease-in-out infinite!important}
 @media(prefers-reduced-motion:reduce){#linePerformance .linecard{animation:none!important;transition:none!important}}
 </style>
-
 <style id="luxury-executive-control-tower-v2">
 :root{--lux-navy:#102334;--lux-navy2:#18374c;--lux-blue:#244b67;--lux-gold:#c5ad7b;--lux-gold-soft:#eee5d2;--lux-cyan:#56b9c8;--lux-pearl:#f4f6f8;--lux-white:#fff;--lux-ink:#203446;--lux-muted:#718292;--lux-border:#dce3e8;--lux-shadow:0 8px 24px rgba(16,35,52,.055);--lux-radius:18px}
 body{background:radial-gradient(ellipse at 12% 0%,rgba(197,173,123,.10),transparent 36%),radial-gradient(ellipse at 100% 8%,rgba(86,185,200,.09),transparent 34%),linear-gradient(145deg,#f4f6f8,#f8fafb 58%,#edf2f5)!important;color:var(--lux-ink)!important}
@@ -1021,7 +1001,6 @@ input:focus,select:focus,textarea:focus{border-color:var(--lux-cyan)!important;b
 @media(max-width:800px){.hero{background:linear-gradient(120deg,var(--lux-navy),var(--lux-blue))!important}.panel{padding:14px!important}.kpi{padding:14px!important}}
 @media(prefers-reduced-motion:reduce){.linecard,.kpi,.btn{transition:none!important;animation:none!important}}
 </style>
-
 <style id="pastel-calm-premium-theme">
 :root{--pastel-ink:#38495b;--pastel-muted:#78899a;--pastel-lav:#e9e6f5;--pastel-blue:#dceaf5;--pastel-sage:#dceee5;--pastel-cyan:#d9eff1;--pastel-rose:#f3e3e8;--pastel-peach:#f5eadc;--pastel-bg:#f5f7fa;--pastel-white:#fff;--pastel-border:#e1e7ed;--pastel-shadow:0 5px 18px rgba(69,89,112,.055)}
 body{background:radial-gradient(ellipse at 10% 0%,rgba(220,234,245,.75),transparent 38%),radial-gradient(ellipse at 100% 10%,rgba(233,230,245,.55),transparent 36%),linear-gradient(145deg,#f5f7fa,#f7f9fb 58%,#f1f6f5)!important;color:var(--pastel-ink)!important}
@@ -1034,7 +1013,6 @@ body{background:radial-gradient(ellipse at 10% 0%,rgba(220,234,245,.75),transpar
 .item{background:#f7f9fb!important;border-color:#e5eaf0!important}.item:hover{background:#fff!important;border-color:#d2e2eb!important}.detail-table th,th{background:#e8eef5!important;color:#52677d!important}.detail-table th.group{background:#e9e6f5!important;color:#59637a!important}.detail-table td.plan-cell{background:#f4f7fa!important}.detail-table td.actual-cell{background:#f1f8f5!important}tr:hover td{background:#f8fafc!important}input:focus,select:focus,textarea:focus{border-color:#b8d7df!important;box-shadow:0 0 0 3px rgba(185,214,222,.25)!important}
 @media(prefers-reduced-motion:reduce){.linecard,.kpi,.btn{transition:none!important;animation:none!important}}
 </style>
-
 <style id="pastel-enterprise-color-system-v2">
 :root{--pastel-bg:#f5f7fb;--pastel-surface:#ffffff;--pastel-border:#e2e8f0;--pastel-ink:#45566b;--pastel-muted:#8291a3;--pastel-blue:#cfe2f3;--pastel-lav:#e3def2;--pastel-mint:#d9eee5;--pastel-cyan:#d7edf1;--pastel-rose:#f2dfe5;--pastel-peach:#f5e7dc;--pastel-blue-ink:#58738e;--pastel-lav-ink:#726889;--pastel-mint-ink:#587a6c;--pastel-rose-ink:#946c7b;--pastel-shadow:0 5px 18px rgba(79,100,124,.055);--pastel-radius:16px}
 body{background:linear-gradient(145deg,#f5f7fb 0%,#f3f7f9 48%,#f6f4fa 100%)!important;color:var(--pastel-ink)!important}
@@ -1051,7 +1029,6 @@ body{background:linear-gradient(145deg,#f5f7fb 0%,#f3f7f9 48%,#f6f4fa 100%)!impo
 .connection{background:#f1f6f9!important;border-color:#e2eaf0!important;color:#60778d!important}.connection.error{background:#f8e9ed!important;color:#956d7b!important}.connection.good{background:#e9f4ee!important;color:#628675!important}.foot{color:#98a4b2!important}
 @media(prefers-reduced-motion:reduce){.linecard,.kpi,.btn{transition:none!important;animation:none!important}}
 </style>
-
 <style id="final-pastel-meeting-optimized-v3">
 /* Final refinement: calm pastel hierarchy, widescreen legibility, restrained motion */
 :root{--ui-ink:#43566b;--ui-muted:#8291a3;--ui-border:#e3e9f0;--ui-shadow:0 4px 15px rgba(75,96,119,.045);--ui-blue:#cfe2f3;--ui-lav:#e3def2;--ui-mint:#d9eee5;--ui-cyan:#d7edf1;--ui-rose:#f2dfe5}
@@ -1088,7 +1065,6 @@ html{scroll-behavior:smooth} body{background:linear-gradient(145deg,#f5f7fb 0%,#
 @media(max-width:620px){#linePerformance .lines{grid-template-columns:repeat(2,minmax(0,1fr))!important}.wrap{padding:9px!important}.hero{padding:15px!important}.toolbar{gap:6px!important}.premium-status-kpis .kpi{min-height:88px!important}.premium-status-kpis .value{font-size:25px!important}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
-
 <style id="status-drilldown-responsive-v1">
 .status-tile{cursor:pointer;min-height:155px!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease!important}.status-tile:hover{transform:translateY(-2px)!important;border-color:#b7d6e7!important;box-shadow:0 10px 24px rgba(80,110,140,.11)!important}.status-preview{font-size:clamp(13px,1vw,16px);color:#71849a;margin:8px 0 12px}.tile-cta{display:flex;justify-content:space-between;align-items:center;color:#58738e;font-weight:700;font-size:13px}.status-detail-list{max-height:calc(100vh - 180px);overflow:auto}.statuspanels .list{display:none!important}
 .status-tile:focus-visible{outline:3px solid #a9d9e8;outline-offset:2px}.statuspanels{grid-template-columns:repeat(3,minmax(0,1fr))!important}
@@ -1096,3 +1072,5 @@ html{scroll-behavior:smooth} body{background:linear-gradient(145deg,#f5f7fb 0%,#
 @media(max-width:800px){.statuspanels{grid-template-columns:1fr!important}.status-tile{min-height:110px!important}.status-detail-list{max-height:none}}
 @media(prefers-reduced-motion:reduce){.status-tile{transition:none!important}}
 </style>
+<style id="sidebar-final-integration">.app-shell{grid-template-columns:245px minmax(0,1fr)!important;gap:16px!important}.sidebar{display:flex!important;position:sticky!important;top:12px!important;min-height:calc(100vh - 24px)!important;flex-direction:column!important;overflow:auto!important;background:linear-gradient(180deg,#fff,#f7fbfd)!important;border:1px solid #e4edf3!important;border-radius:20px!important;padding:16px 12px!important}.sidebrand{margin-bottom:10px!important}.navitem{font-size:12px!important;padding:10px 11px!important;white-space:normal!important}.navitem.active{background:#e8f7fb!important;color:#079db9!important;box-shadow:inset 3px 0 #08a9c4!important}.navitem:hover{background:#f2fafc!important}.navlabel{padding-top:14px!important}@media(max-width:800px){.app-shell{grid-template-columns:1fr!important}.sidebar{position:relative!important;min-height:auto!important;flex-direction:row!important;align-items:center!important;gap:4px!important;overflow-x:auto!important;overflow-y:hidden!important;padding:8px!important}.sidebrand{min-width:max-content!important;padding:3px 8px!important;border:0!important;margin:0!important}.sidebrand small,.navlabel,.sidefooter{display:none!important}.navitem{white-space:nowrap!important;padding:9px 10px!important;font-size:11px!important}.navico{display:inline!important}.main-content{min-width:0!important}}@media(max-width:520px){.sidebar{gap:0!important}.navitem{font-size:10px!important;padding:8px!important}.navico{display:none!important}}</style>
+<style id="sidebar-below-title-and-download-scope">.app-shell{display:flex!important;flex-direction:column!important;gap:12px!important}.sidebar{position:relative!important;top:auto!important;min-height:auto!important;width:100%!important;flex-direction:row!important;align-items:center!important;flex-wrap:wrap!important;overflow:visible!important;padding:10px 12px!important}.sidebrand,.sidefooter{display:none!important}.navlabel{display:none!important}.navitem{white-space:nowrap!important}@media(max-width:800px){.sidebar{flex-direction:row!important;overflow-x:auto!important;flex-wrap:nowrap!important}.navitem{white-space:nowrap!important}} </style>
