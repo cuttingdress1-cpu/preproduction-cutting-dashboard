@@ -4,9 +4,15 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - "package.json"
-      - "capacitor.config.json"
-      - ".github/workflows/build-apk.yml"
+  - "package.json"
+  - "capacitor.config.json"
+  - ".github/workflows/build-apk.yml"
+  - "index.html"
+  - "sw.js"
+  - "manifest.json"
+  - "icon-192.png"
+  - "icon-512.png"
+  - "icon.svg"
 
 jobs:
   build:
