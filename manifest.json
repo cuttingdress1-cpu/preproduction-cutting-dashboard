@@ -1,0 +1,11 @@
+{
+  "name": "Preproduction Cutting Monitor",
+  "short_name": "Cutting Monitor",
+  "description": "Read-only monitoring Preproduction Cutting untuk Leader",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f7f7f8",
+  "theme_color": "#e87924",
+  "icons": [{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
