@@ -1,0 +1,16 @@
+{
+  "name": "preproduction-cutting-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Preproduction Cutting Monitoring Dashboard Android App",
+  "scripts": {
+    "build": "echo Web assets ready"
+  },
+  "dependencies": {
+    "@capacitor/core": "latest",
+    "@capacitor/android": "latest"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "latest"
+  }
+}
