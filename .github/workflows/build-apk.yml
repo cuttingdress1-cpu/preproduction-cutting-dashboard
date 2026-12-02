@@ -1,4 +1,5 @@
-name: Build Android APK
+
+name: Build Cutting Dress 1 APK
 
 on:
   workflow_dispatch:
@@ -13,6 +14,8 @@ on:
       - "icon-192.png"
       - "icon-512.png"
       - "icon.svg"
+      - "logo-header.png"
+      - "splash.png"
 
 jobs:
   build:
@@ -42,9 +45,11 @@ jobs:
           cp icon-192.png www/
           cp icon-512.png www/
           cp icon.svg www/
+          cp logo-header.png www/
+          cp splash.png www/
 
       - name: Install dependencies
-        run: npm install
+        run: npm install --no-audit --no-fund
 
       - name: Add Android platform
         run: npx cap add android
@@ -61,5 +66,7 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Preproduction-Cutting-APK
+          name: Cutting-Dress-1-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
