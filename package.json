@@ -1,16 +1,17 @@
+
 {
-  "name": "preproduction-cutting-dashboard",
+  "name": "cutting-dress-1",
   "version": "1.0.0",
   "private": true,
-  "description": "Preproduction Cutting Monitoring Dashboard Android App",
+  "description": "Cutting Dress 1 - Production Monitoring Preproduction Cutting",
   "scripts": {
     "build": "echo Web assets ready"
   },
   "dependencies": {
-    "@capacitor/core": "latest",
-    "@capacitor/android": "latest"
+    "@capacitor/core": "8.6.3",
+    "@capacitor/android": "8.6.3"
   },
   "devDependencies": {
-    "@capacitor/cli": "latest"
+    "@capacitor/cli": "8.6.3"
   }
 }
