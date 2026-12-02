@@ -1,7 +1,8 @@
+
 {
-  "name": "Preproduction Cutting Monitor",
-  "short_name": "Cutting Monitor",
-  "description": "Read-only monitoring Preproduction Cutting untuk Leader",
+  "name": "Cutting Dress 1",
+  "short_name": "Cutting Dress 1",
+  "description": "Production Monitoring Preproduction Cutting",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -10,8 +11,8 @@
     "minimal-ui"
   ],
   "orientation": "any",
-  "background_color": "#f7f7f8",
-  "theme_color": "#e87924",
+  "background_color": "#E8F4FF",
+  "theme_color": "#0B2D6B",
   "icons": [
     {
       "src": "./icon-192.png",
@@ -23,7 +24,7 @@
       "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }
