@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Preproduction Cutting Monitor</title>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Preproduction Cutting Monitor · Updated Excel Schema Test Copy</title>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script><script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script><script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script><script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.5.31/dist/jspdf.plugin.autotable.min.js"></script>
 <style>
@@ -135,7 +135,42 @@ input:focus,select:focus,textarea:focus{border-color:#08a9c4!important;box-shado
 @media(max-width:600px){.wrap{padding:9px!important}.hero h1{font-size:22px!important}.kpi{padding:14px!important}.kpi .value{font-size:26px!important}.panel{padding:14px!important}.lines{grid-template-columns:repeat(2,minmax(0,1fr))!important}.linecard{padding:13px!important}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
- .download-modal{display:none;position:fixed;inset:0;background:rgba(22,30,42,.35);z-index:9999;align-items:center;justify-content:center;padding:20px}.download-modal.show{display:flex}.download-dialog{background:#fff;border:1px solid #e5e9ed;border-radius:18px;padding:24px;max-width:360px;width:100%;box-shadow:0 20px 60px rgba(20,30,40,.18);display:flex;flex-direction:column;gap:12px}.download-dialog h2{margin:0;font-size:20px}.download-dialog p{margin:0 0 8px;color:#73808d}.download-dialog .btn{justify-content:center;width:100%;cursor:pointer}.download-dialog .cancel{margin-top:4px}</style><style id="premium-enterprise-refresh">
+ .download-modal{display:none;position:fixed;inset:0;background:rgba(22,30,42,.35);z-index:9999;align-items:center;justify-content:center;padding:20px}.download-modal.show{display:flex}.download-dialog{background:#fff;border:1px solid #e5e9ed;border-radius:18px;padding:24px;max-width:360px;width:100%;box-shadow:0 20px 60px rgba(20,30,40,.18);display:flex;flex-direction:column;gap:12px}.download-dialog h2{margin:0;font-size:20px}.download-dialog p{margin:0 0 8px;color:#73808d}.download-dialog .btn{justify-content:center;width:100%;cursor:pointer}.download-dialog .cancel{margin-top:4px}
+/* Compact style monitoring cards inspired by the supplied mobile reference */
+.detail-cards{display:grid;grid-template-columns:1fr;gap:18px;min-width:0}
+.style-monitor-card{background:#fff;border:1px solid #e3e9ed;border-radius:24px;overflow:hidden;box-shadow:0 8px 24px rgba(39,55,68,.055);color:#526575}
+.style-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:19px 20px 12px}
+.style-card-heading{min-width:0}
+.style-card-heading h3{font-size:19px;line-height:1.25;font-weight:850;color:#294257;margin:0 0 5px;overflow-wrap:anywhere}
+.style-card-meta{font-size:13px;color:#71818e;line-height:1.4}
+.style-card-release{font-size:12px;color:#83919b;margin-top:2px}
+.style-card-top .pill{flex-shrink:0;margin-top:2px}
+.style-progress{display:flex;align-items:center;gap:12px;padding:0 20px 15px}
+.style-progress-track{height:7px;background:#e9eef1;border-radius:20px;overflow:hidden;flex:1}
+.style-progress-track span{height:100%;display:block;background:linear-gradient(90deg,#4b9bad,#83c6b7);border-radius:20px}
+.style-progress strong{font-size:12px;color:#536879;min-width:30px;text-align:right}
+.style-milestones{padding:5px 20px 11px;border-top:1px solid #edf1f3}
+.milestone-row{display:grid;grid-template-columns:minmax(105px, .8fr) minmax(0,1.7fr);align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid #edf0f2;min-height:42px}
+.milestone-row>b{font-size:13px;font-weight:800;color:#526675}
+.monitor-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;min-width:0}
+.monitor-value{display:flex;align-items:center;justify-content:center;min-height:32px;padding:5px 7px;border-radius:11px;background:#f4f6f9;color:#8a96a0;font-size:10px;font-weight:800;text-align:center;overflow-wrap:anywhere}
+.monitor-value.actual{background:#edf8f5;color:#648e87}
+.monitor-value:not(:empty){line-height:1.2}
+.milestone-row.single{grid-template-columns:minmax(105px,.8fr) minmax(0,1.7fr)}
+.single-value{display:flex;align-items:center;justify-content:center;min-height:32px;padding:5px 9px;background:#f5f7f9;border-radius:11px;color:#526575;font-size:12px;font-weight:800;text-align:center;overflow-wrap:anywhere}
+.style-card-extra{display:flex;flex-wrap:wrap;gap:8px 18px;padding:10px 20px;background:#fbfcfd;border-top:1px solid #edf1f3;font-size:11px;color:#83909a}
+.style-card-extra b{color:#526575}
+.style-card-remarks{display:flex;flex-direction:column;gap:2px;padding:12px 20px 16px;background:#f7f9fb;font-size:12px;color:#788894}
+.style-card-remarks b{font-size:13px;color:#526b7b}
+@media(min-width:900px){.detail-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.style-monitor-card{border-radius:20px}.style-card-top{padding:16px 16px 10px}.style-progress{padding:0 16px 13px}.style-milestones{padding:5px 16px 9px}.milestone-row{grid-template-columns:minmax(88px,.72fr) minmax(0,1.5fr);gap:7px}.milestone-row>b{font-size:12px}.monitor-pair{gap:6px}.monitor-value{font-size:9px;min-height:30px}.style-card-extra,.style-card-remarks{padding-left:16px;padding-right:16px}}
+
+
+/* Hide the overview navigation while viewing an individual line.
+   The Back to Overview button remains available in the detail header. */
+body.detail-open .compact-nav{display:none!important}
+
+</style><style id="premium-enterprise-refresh">
 :root{--pe-bg:#19232d;--pe-ink:#263442;--pe-muted:#758392;--pe-surface:#f4f6f8;--pe-accent:#b8c99a;--pe-accent-strong:#93ad6a;--pe-gold:#c8b58a}
 body{background:radial-gradient(ellipse at 15% 0%,#334351 0%,#202c38 48%,#18232d 100%)!important;color:#263442!important;font-family:Inter,Manrope,sans-serif!important}
 .wrap{max-width:1900px!important;padding:clamp(10px,1.4vw,20px)!important}
@@ -243,44 +278,329 @@ input:focus,select:focus,textarea:focus{border-color:#08a9c4!important;box-shado
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 </style>
-<link rel="manifest" href="./manifest.json"><meta name="theme-color" content="#e87924"><link rel="apple-touch-icon" href="./icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
+
+<style id="detail-navigation-visibility-fix">
+body.detail-open nav.compact-nav,
+body.detail-open .compact-nav { display: none !important; }
+</style>
+
+
+<style id="detail-nav-final-fix">
+html body.detail-open nav.compact-nav,
+html body:has(#detail.show) nav.compact-nav {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+html body.detail-open .hero,
+html body:has(#detail.show) .hero { display:none !important; }
+</style>
+
+
+<style id="status-detail-navigation-fix">
+html body:has(#statusDetail.show) nav.compact-nav {
+  display:none !important;
+  visibility:hidden !important;
+  height:0 !important;
+  min-height:0 !important;
+  margin:0 !important;
+  padding:0 !important;
+  overflow:hidden !important;
+}
+</style>
+
+
+<style id="date-priority-styles">
+.priority-item{align-items:center;gap:12px}
+.priority-item-main{min-width:0;flex:1}
+.priority-item-main strong{display:block}
+.priority-dates{display:block!important;margin-top:4px;color:#718394!important;font-size:11px}
+.priority-item-tags{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0}
+.priority-chip{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:5px 9px;font-size:10px;font-weight:850;letter-spacing:.35px;white-space:nowrap}
+.priority-overdue{background:#fde8e7;color:#b42318}
+.priority-urgent{background:#fff0e0;color:#b45309}
+.priority-high{background:#fff7d6;color:#946200}
+.priority-medium{background:#eaf1ff;color:#315da8}
+.priority-low{background:#e8f5ed;color:#28734b}
+.priority-none{background:#eef1f4;color:#687684}
+@media(max-width:520px){.priority-item{align-items:flex-start}.priority-item-tags{gap:5px}.priority-chip{font-size:9px;padding:5px 7px}.priority-item-main strong{font-size:13px}}
+</style>
+
 </head><body><div class="wrap"><div class="app-shell"><main class="main-content">
-<header class="hero"><div><div class="brand">PRODUCTION READINESS MONITOR · 17 LINE</div><h1>GARMENT PRE-PRODUCTION TRACKER <span>· CUTTING DRESS 1</span></h1><div style="color:var(--muted);font-size:13px">Production Overview · All Lines</div></div><div class="meta"><div id="clock">—</div><div id="updated">Last update: —</div><div>LIVE · AUTO REFRESH 30 SEC</div></div></header><nav class="compact-nav"><a class="navpill active" href="#" onclick="showOverview();setNavActive(this);return false">⌂ <span>Overview</span></a><div class="navdropdown"><button class="navpill" onclick="toggleNavMenu('monitorMenu')">▦ <span>Monitor</span> ▾</button><div class="navmenu" id="monitorMenu"><a href="#" onclick="openFilterView('ALL');closeNavMenus();return false">All Styles</a><a href="#" onclick="refreshData();closeNavMenus();return false">↻ Refresh Data</a><a href="#" onclick="openStatusView('ATTENTION');closeNavMenus();return false">Follow Up Priority</a><a href="#" onclick="openStatusView('ON TRACK');closeNavMenus();return false">On Track</a><a href="#" onclick="openStatusView('OK');closeNavMenus();return false">Completed · OK</a></div></div><div class="navdropdown"><button class="navpill" onclick="downloadReport();closeNavMenus()">⇩ <span>Download</span></button></div></nav>
+<header class="hero"><div><div class="brand">PRODUCTION READINESS MONITOR</div><h1>GARMENT PRODUCTION TRACKER <span>· CUTTING DRESS 1</span></h1><div style="color:var(--muted);font-size:13px">Production Overview · All Lines</div></div><div class="meta"><div id="clock">—</div><div id="updated">Last update: —</div><div>LIVE · AUTO REFRESH 30 SEC</div></div></header><nav class="compact-nav"><a class="navpill active" href="#" onclick="showOverview();setNavActive(this);return false">⌂ <span>Overview</span></a><div class="navdropdown"><button class="navpill" onclick="toggleNavMenu('monitorMenu')">▦ <span>Monitor</span> ▾</button><div class="navmenu" id="monitorMenu"><a href="#" onclick="openFilterView('ALL');closeNavMenus();return false">All Styles</a><a href="#" onclick="refreshData();closeNavMenus();return false">↻ Refresh Data</a><a href="#" onclick="openStatusView('ATTENTION');closeNavMenus();return false">Follow Up Priority</a><a href="#" onclick="openStatusView('ON TRACK');closeNavMenus();return false">On Track</a><a href="#" onclick="openStatusView('OK');closeNavMenus();return false">Completed · OK</a></div></div><div class="navdropdown"><button class="navpill" onclick="downloadReport();closeNavMenus()">⇩ <span>Download</span></button></div></nav>
 <div id="overviewView">
-<div class="kpis premium-status-kpis"><div class="kpi kpi-total"><div class="label">Total Styles</div><div class="value" id="total">0</div><small>Across monitored lines</small></div><div class="kpi kpi-ok"><div class="label">Completed · OK</div><div class="value" id="okCount">0</div><small>Milestones completed</small></div><div class="kpi kpi-track"><div class="label">On Track</div><div class="value" id="trackCount">0</div><small>Plan dates available</small></div><div class="kpi kpi-att"><div class="label">Attention</div><div class="value" id="attCount">0</div><small>Requires follow-up</small></div></div>
+<div class="kpis premium-status-kpis"><div class="kpi kpi-total"><div class="label">Total Lines</div><div class="value" id="total">0</div><small>Active production lines</small></div><div class="kpi kpi-ok"><div class="label">Completed · OK</div><div class="value" id="okCount">0</div><small>Milestones completed</small></div><div class="kpi kpi-track"><div class="label">On Track</div><div class="value" id="trackCount">0</div><small>Plan dates available</small></div><div class="kpi kpi-att"><div class="label">Attention</div><div class="value" id="attCount">0</div><small>Requires follow-up</small></div></div>
+
+<div class="global-search-wrap" id="globalSearchWrap">
+  <div class="global-search-box">
+    <span class="global-search-icon" aria-hidden="true">⌕</span>
+    <input id="globalSearchInput" type="search" autocomplete="off"
+      placeholder="Cari Style, Buyer, atau Line..."
+      aria-label="Cari Style, Buyer, atau Line"
+      oninput="searchDashboard(this.value)"
+      onkeydown="if(event.key==='Escape'){this.value='';searchDashboard('');this.blur();}">
+    <button type="button" id="globalSearchClear" onclick="clearDashboardSearch()" aria-label="Hapus pencarian">×</button>
+  </div>
+  <div id="globalSearchResults" class="global-search-results" role="listbox" aria-label="Hasil pencarian" hidden></div>
+  <div class="global-search-hint">Pencarian hanya mencakup Style, Buyer, dan Line</div>
+</div>
+
 <section class="panel" id="linePerformance"><div class="sectionhead"><h2>LINE PERFORMANCE · TAP A LINE FOR DETAIL</h2><small>All monitored lines</small></div><div class="lines" id="lineCards"></div></section>
 
-</div><section class="panel detail detail-view" id="detail"><div class="detail-header sectionhead"><div><h2 id="detailTitle">LINE DETAIL</h2><small>Detailed monitoring</small></div><button class="btn" onclick="closeDetail()">← Back to Overview</button></div><div class="tablewrap detail-table"><table><thead><tr><th rowspan="2">Line</th><th rowspan="2">Style</th><th rowspan="2">Buyer</th><th rowspan="2">Nest Pilot Release</th><th class="group" colspan="2">Loading</th><th class="group" colspan="2">Sewing</th><th class="group" colspan="2">Washing</th><th class="group" colspan="2">PPM</th><th class="group" colspan="2">Pilot</th><th class="group" colspan="2">Nest Bulk</th><th rowspan="2">To Cut</th><th class="group" colspan="2">PCD</th><th rowspan="2">Progress</th><th rowspan="2">Status</th><th rowspan="2">Remarks</th></tr><tr><th>Plan</th><th>Actual</th><th>Plan</th><th>Actual</th><th>Plan</th><th>Actual</th><th>Plan</th><th>Actual</th><th>Plan</th><th>Actual</th><th>Plan</th><th>Actual</th><th>Plan</th><th>Actual</th></tr></thead><tbody id="detailRows"></tbody></table></div></section><section class="panel detail detail-view" id="statusDetail"><div class="detail-header sectionhead"><div><h2 id="statusDetailTitle">STATUS DETAIL</h2><small id="statusDetailSubtitle">Style monitoring</small></div><button class="btn" onclick="closeStatusView()">← Back to Overview</button></div><div class="list status-detail-list" id="statusDetailList"></div></section>
-<div id="downloadChoice" class="download-modal" onclick="if(event.target===this)closeDownloadChoice()"><div class="download-dialog"><h2>Download Report</h2><p>Select line scope and format</p><label for="downloadScope" style="font-weight:700;font-size:12px">Lines to download</label><select id="downloadScope" class="btn" style="width:100%;padding:12px"><option value="all">All Lines</option><option value="1">Line 1</option><option value="2">Line 2</option><option value="3">Line 3</option><option value="4">Line 4</option><option value="5">Line 5</option><option value="6">Line 6</option><option value="8">Line 8</option><option value="9">Line 9</option><option value="10">Line 10</option><option value="11">Line 11</option><option value="12">Line 12</option><option value="13">Line 13</option><option value="14">Line 14</option><option value="16">Line 16</option><option value="17">Line 17</option><option value="19">Line 19</option><option value="20">Line 20</option></select><button class="btn primary" onclick="closeDownloadChoice();exportExcel()">▤ &nbsp;Download Excel</button><button class="btn" onclick="closeDownloadChoice();exportPDF()">▧ &nbsp;Download PDF</button><button class="btn cancel" onclick="closeDownloadChoice()">Cancel</button></div></div><div class="connection" id="connection">Connecting to data source…</div><div class="foot">PREPRODUCTION CUTTING · AUTO REFRESH 30 SECONDS</div></div>
+</div><section class="panel detail detail-view" id="detail"><div class="detail-header sectionhead"><div><h2 id="detailTitle">LINE DETAIL</h2><small>Detailed monitoring</small></div><button class="btn" onclick="closeDetail()">← Back to Overview</button></div><div class="detail-cards" id="detailRows"></div></section><section class="panel detail detail-view" id="statusDetail"><div class="detail-header sectionhead"><div><h2 id="statusDetailTitle">STATUS DETAIL</h2><small id="statusDetailSubtitle">Style monitoring</small></div><button class="btn" onclick="closeStatusView()">← Back to Overview</button></div><div class="list status-detail-list" id="statusDetailList"></div></section>
+<div id="downloadChoice" class="download-modal" onclick="if(event.target===this)closeDownloadChoice()"><div class="download-dialog"><h2>Download Report</h2><p>Select line scope and format</p><label for="downloadScope" style="font-weight:700;font-size:12px">Lines to download</label><select id="downloadScope" class="btn" style="width:100%;padding:12px"><option value="all">All Lines</option><option value="1">Line 1</option><option value="2">Line 2</option><option value="3">Line 3</option><option value="4">Line 4</option><option value="5">Line 5</option><option value="6">Line 6</option><option value="8">Line 8</option><option value="9">Line 9</option><option value="10">Line 10</option><option value="11">Line 11</option><option value="12">Line 12</option><option value="13">Line 13</option><option value="14">Line 14</option><option value="16">Line 16</option><option value="17">Line 17</option><option value="19">Line 19</option><option value="20">Line 20</option></select><button class="btn primary" onclick="exportExcel()">▤ &nbsp;Download Excel</button><button class="btn" onclick="exportPDF()">▧ &nbsp;Download PDF</button><button class="btn cancel" onclick="closeDownloadChoice()">Cancel</button></div></div><div class="connection" id="connection">Connecting to data source…</div><div class="foot">PREPRODUCTION CUTTING · AUTO REFRESH 30 SECONDS</div></div>
 <script>
-const WORKER_URL='https://cutting-dashboard-api.cuttingdress1.workers.dev/';let records=[];let selectedLine=null;const lineNames=['1','2','3','4','5','6','8','9','10','11','12','13','14','16','17','19','20'];
-const aliases={line:['line'],style:['style'],buyer:['buyer'],release:['nest pilot release','nestpilotrelease','pilot release','nestpilotrelease actual','nestpilot'],loadP:['loading plan','load plan'],loadA:['loading actual','load actual'],sewP:['sewing plan'],sewA:['sewing actual'],washP:['washing plan'],washA:['washing actual'],ppmP:['ppm plan'],ppmA:['ppm actual'],pilotP:['pilot plan'],pilotA:['pilot actual'],bulkP:['nest bulk plan','nestbulk plan'],bulkA:['nest bulk actual','nestbulk actual'],toCut:['to cut'],pcdP:['pcd plan'],pcdA:['pcd actual'],progress:['progress'],status:['status'],remarks:['remarks','remark']};
-function norm(s){return String(s??'').trim().toLowerCase().replace(/[_\-]/g,' ').replace(/\s+/g,' ')}function get(row,key){if(row[key]!==undefined)return row[key];let keys=Object.keys(row);for(let alias of aliases[key]||[]){let k=keys.find(x=>norm(x)===norm(alias));if(k!==undefined)return row[k]}return ''}function clean(r){let x={};for(let k in aliases)x[k]=get(r,k);x.line=String(x.line||'').replace(/^line\s*/i,'').trim();return x}function filled(v){return v!==''&&v!==null&&v!==undefined&&String(v).toLowerCase()!=='false'}function dateVal(v){if(!v)return null;let d=new Date(v);return isNaN(d)?null:d}function overdue(p,a){let d=dateVal(p);return d&&!filled(a)&&d.setHours(0,0,0,0)<new Date().setHours(0,0,0,0)}function calcStatus(r){let required=[r.loadP,r.sewP,r.washP,r.ppmP,r.pilotP,r.bulkP];let actuals=[r.loadA,r.sewA,r.washA,r.ppmA,r.pilotA,r.bulkA];let release=filled(r.release);if(!release)return 'ATTENTION';let ps=[r.loadP,r.sewP,r.washP,r.ppmP,r.pilotP,r.bulkP],as=[r.loadA,r.sewA,r.washA,r.ppmA,r.pilotA,r.bulkA];if(ps.some((p,i)=>overdue(p,as[i])))return 'ATTENTION';if(ps.some(p=>!filled(p)))return 'ATTENTION';if(ps.every((p,i)=>filled(as[i]))&&(/^(yes|true|1|✓)$/i.test(String(r.toCut).trim())))return 'OK';return 'ON TRACK'}function status(r){let raw=String(r.status||'').trim().toUpperCase();return ['ATTENTION','ON TRACK','OK'].includes(raw)?raw:calcStatus(r)}function progress(r){if(filled(r.progress)){let n=parseFloat(String(r.progress).replace('%',''));return isNaN(n)?0:(String(r.progress).includes('%')||n>1?n:n*100)}let checkpoints=[filled(r.release),filled(r.loadA),filled(r.sewA),filled(r.washA),filled(r.ppmA),filled(r.pilotA),filled(r.bulkA),/^(yes|true|1|✓)$/i.test(String(r.toCut).trim())];return checkpoints.filter(Boolean).length/8*100}function scoped(){return records.slice()}function label(r){return `Line ${r.line} · ${r.style||'—'}`}function makeItem(r){let s=status(r);return `<div class="item"><div><strong>${label(r)}</strong><small>${r.buyer||''}${r.remarks?' · '+r.remarks:''}</small></div><span class="pill ${s==='OK'?'ok':s==='ON TRACK'?'track':'attention'}">${s}</span></div>`}
+const WORKER_URL='https://cutting-dashboard-api.cuttingdress1.workers.dev/';let records=[];let selectedLine=null;const lineNames=['1','2','3','3A','3B','4','5','6','8','8A','8B','9','10','11','12','11/12','13','13A','13B','14','14A','14B','16','17','19','20','20A','20B'];
+const aliases={
+line:['line'],style:['style'],buyer:['buyer'],qtyOrder:['qty order','qtyorder','quantity order'],
+release:['nest pilot','nest pilot release','nestpilotrelease','pilot release','nestpilot'],
+loadP:['loading plan','load plan'],loadA:['loading actual','load actual'],
+sewP:['sewing plan'],sewA:['sewing actual'],washP:['washing plan'],washA:['washing actual'],
+ppmP:['ppm plan'],ppmA:['ppm actual'],pilotP:['pilot plan'],pilotA:['pilot actual'],
+bulkP:['nest bulk plan','nestbulk plan'],bulkA:['nest bulk actual','nestbulk actual'],
+toCut:['to cut'],pcdDate:['pcd date'],psdDate:['psd date'],
+productionStatus:['status produksi','statusproduksi'],remarks:['remarks','remark']
+};
+function norm(s){return String(s??'').trim().toLowerCase().replace(/[_\-]/g,' ').replace(/\s+/g,' ')}
+function get(row,key){if(row[key]!==undefined)return row[key];let keys=Object.keys(row);for(let alias of aliases[key]||[]){let k=keys.find(x=>norm(x)===norm(alias));if(k!==undefined)return row[k]}return ''}
+function clean(r){let x={};for(let k in aliases)x[k]=get(r,k);x.line=String(x.line||'').replace(/^line\s*/i,'').trim();return x}
+function filled(v){return v!==''&&v!==null&&v!==undefined&&String(v).trim()!==''&&String(v).trim().toLowerCase()!=='false'}
+function isYes(v){return /^(yes|true|1|✓)$/i.test(String(v??'').trim())}
+function dateVal(v){if(!v)return null;if(v instanceof Date&&!isNaN(v))return new Date(v.getFullYear(),v.getMonth(),v.getDate());let d=new Date(v);if(isNaN(d))return null;return new Date(d.getFullYear(),d.getMonth(),d.getDate())}
+function overdueByTolerance(p,a){let d=dateVal(p);if(!d||filled(a))return false;let today=new Date();today=new Date(today.getFullYear(),today.getMonth(),today.getDate());return Math.floor((today-d)/86400000)>2}
+function calcStatus(r){
+  const plans=[r.loadP,r.sewP,r.washP,r.ppmP,r.pilotP,r.bulkP];
+  const actuals=[r.loadA,r.sewA,r.washA,r.ppmA,r.pilotA,r.bulkA];
+  if(!filled(r.release))return 'ATTENTION';
+  if(plans.some(p=>!filled(p)))return 'ATTENTION';
+  if(plans.some((p,i)=>overdueByTolerance(p,actuals[i])))return 'ATTENTION';
+  if(actuals.every(filled)&&isYes(r.toCut))return 'OK';
+  return 'ON TRACK';
+}
+function status(r){return calcStatus(r)}
+function progress(r){
+  const checkpoints=[filled(r.release),filled(r.loadA),filled(r.sewA),filled(r.washA),filled(r.ppmA),filled(r.pilotA),filled(r.bulkA),isYes(r.toCut)];
+  return checkpoints.filter(Boolean).length/8*100;
+}
+function scoped(){return records.slice()}function label(r){return `Line ${r.line} · ${r.style||'—'}`}
+function priorityDateValue(v){
+  if(v===null||v===undefined||String(v).trim()==='')return null;
+  if(typeof v==='number'&&v>20000&&v<80000){
+    const d=new Date(Date.UTC(1899,11,30)+v*86400000);
+    return new Date(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate());
+  }
+  const s=String(v).trim();
+  let m=s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/);
+  if(m){const d=new Date(+m[3],+m[2]-1,+m[1]);return isNaN(d)?null:d;}
+  m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if(m){const d=new Date(+m[1],+m[2]-1,+m[3]);return isNaN(d)?null:d;}
+  const d=new Date(s);return isNaN(d)?null:new Date(d.getFullYear(),d.getMonth(),d.getDate());
+}
+function formatPriorityDate(d){
+  if(!d)return '';
+  return new Intl.DateTimeFormat('id-ID',{day:'2-digit',month:'short'}).format(d).replace(/\./g,'').toUpperCase();
+}
+function getDatePriority(r){
+  const pcd=priorityDateValue(r.pcdDate);
+  if(!pcd)return {rank:6,label:'NO PCD',cls:'priority-none',date:null,days:null};
+  const today=new Date();today.setHours(0,0,0,0);
+  const days=Math.round((pcd-today)/86400000);
+  const dateLabel=formatPriorityDate(pcd);
+  if(days<0)return {rank:1,label:`OVERDUE · ${dateLabel}`,cls:'priority-overdue',date:pcd,days};
+  if(days===0)return {rank:2,label:`URGENT · ${dateLabel}`,cls:'priority-urgent',date:pcd,days};
+  if(days<=2)return {rank:3,label:`HIGH · ${dateLabel}`,cls:'priority-high',date:pcd,days};
+  if(days<=5)return {rank:4,label:`MEDIUM · ${dateLabel}`,cls:'priority-medium',date:pcd,days};
+  return {rank:5,label:`LOW · ${dateLabel}`,cls:'priority-low',date:pcd,days};
+}
+function sortByDatePriority(arr){
+  return arr.slice().sort((a,b)=>{
+    const pa=getDatePriority(a),pb=getDatePriority(b);
+    if(pa.rank!==pb.rank)return pa.rank-pb.rank;
+    if(pa.date&&pb.date)return pa.date-pb.date;
+    if(pa.date)return -1;if(pb.date)return 1;
+    return String(a.style||'').localeCompare(String(b.style||''));
+  });
+}
+function makeItem(r){
+  let s=status(r),p=getDatePriority(r);
+  const dateText=`PCD: ${r.pcdDate||'—'} · PSD: ${r.psdDate||'—'}`;
+  return `<div class="item priority-item"><div class="priority-item-main"><strong>${label(r)}</strong><small>${r.buyer||''}${r.remarks?' · '+r.remarks:''}</small><small class="priority-dates">${dateText}</small></div><div class="priority-item-tags"><span class="priority-chip ${p.cls}">${p.label}</span><span class="pill ${s==='OK'?'ok':s==='ON TRACK'?'track':'attention'}">${s}</span></div></div>`;
+}
+
 function animateNumber(el,target){if(!el)return;target=Number(target)||0;let start=Number(el.textContent)||0,duration=420,begin=performance.now();el.closest('.kpi')?.classList.add('pulse-update');setTimeout(()=>el.closest('.kpi')?.classList.remove('pulse-update'),600);function step(now){let t=Math.min(1,(now-begin)/duration),ease=1-Math.pow(1-t,3);el.textContent=Math.round(start+(target-start)*ease);if(t<1)requestAnimationFrame(step)}requestAnimationFrame(step)}
-function render(){let data=scoped();animateNumber(document.getElementById('total'),data.length);let ok=data.filter(r=>status(r)==='OK'),tr=data.filter(r=>status(r)==='ON TRACK'),at=data.filter(r=>status(r)==='ATTENTION');animateNumber(document.getElementById('okCount'),ok.length);animateNumber(document.getElementById('trackCount'),tr.length);animateNumber(document.getElementById('attCount'),at.length);['attBadge','trackBadge','okBadge'].forEach((id,i)=>{let el=document.getElementById(id);if(el)el.textContent=[at.length,tr.length,ok.length][i]});
-[['attentionPreview',at.length?`${at.length} styles require follow-up`:'No styles require follow-up'],['trackPreview',tr.length?`${tr.length} styles currently on track`:'No styles on track'],['okPreview',ok.length?`${ok.length} styles completed`:'No completed styles']].forEach(([id,txt])=>{let el=document.getElementById(id);if(el)el.textContent=txt});
-let lineData=lineNames.map(n=>{let d=records.filter(r=>r.line===n);return {line:n,d,ok:d.filter(r=>status(r)==='OK').length,tr:d.filter(r=>status(r)==='ON TRACK').length,at:d.filter(r=>status(r)==='ATTENTION').length,avg:d.length?Math.round(d.reduce((a,r)=>a+progress(r),0)/d.length):0}});document.getElementById('lineCards').innerHTML=lineData.map(x=>`<div class="linecard" tabindex="0" role="button" aria-label="Open detail Line" onclick="openLine('${x.line}')"><h3>LINE ${x.line}</h3><div class="count">${x.d.length} <span style="font-size:13px;color:#73839b">Styles</span></div><div class="sub">${x.ok} OK · ${x.tr} On Track · ${x.at} Attention</div><div class="pbar"><div style="width:${x.avg}%"></div></div><div class="sub">Average progress ${x.avg}%</div></div>`).join('');document.querySelectorAll('.linecard').forEach(c=>c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();c.click()}}));if(selectedLine)drawDetail(selectedLine)}
-function openStatusView(st){selectedLine=null;let ov=document.getElementById('overviewView'),lineDetail=document.getElementById('detail'),view=document.getElementById('statusDetail');ov.classList.add('hide');lineDetail.classList.remove('show');view.classList.add('show');let arr=records.filter(r=>status(r)===st);document.getElementById('statusDetailTitle').textContent=st==='ATTENTION'?'FOLLOW-UP PRIORITY · ATTENTION':st==='ON TRACK'?'ON TRACK':'COMPLETED · OK';document.getElementById('statusDetailSubtitle').textContent=`${arr.length} styles · Click a style's line card for line-level monitoring`;document.getElementById('statusDetailList').innerHTML=arr.length?arr.map(makeItem).join(''):'<div class="empty">No styles in this status</div>';window.scrollTo({top:0,behavior:'smooth'});}
-function openFilterView(kind){selectedLine=null;let ov=document.getElementById('overviewView'),lineDetail=document.getElementById('detail'),view=document.getElementById('statusDetail');ov.classList.add('hide');lineDetail.classList.remove('show');view.classList.add('show');let arr=records.slice();document.getElementById('statusDetailTitle').textContent='ALL STYLES';document.getElementById('statusDetailSubtitle').textContent=`${arr.length} styles · Full monitoring list`;document.getElementById('statusDetailList').innerHTML=arr.length?arr.map(makeItem).join(''):'<div class="empty">No styles</div>';window.scrollTo({top:0,behavior:'smooth'});}function setAllLines(){showOverview();render();window.scrollTo({top:0,behavior:'smooth'});}
+function render(){
+  const lineData=lineNames.map(n=>{
+    const d=records.filter(r=>String(r.line).trim()===String(n).trim());
+    return {line:n,d,ok:d.filter(r=>status(r)==='OK').length,tr:d.filter(r=>status(r)==='ON TRACK').length,at:d.filter(r=>status(r)==='ATTENTION').length,avg:d.length?Math.round(d.reduce((a,r)=>a+progress(r),0)/d.length):0};
+  }).filter(x=>x.d.length>0);
+  // KPI totals are calculated only from styles belonging to lines actually shown in Line Performance.
+  const displayedStyles=lineData.flatMap(x=>x.d);
+  animateNumber(document.getElementById('total'),lineData.length);
+  const ok=displayedStyles.filter(r=>status(r)==='OK');
+  const tr=displayedStyles.filter(r=>status(r)==='ON TRACK');
+  const at=displayedStyles.filter(r=>status(r)==='ATTENTION');
+  animateNumber(document.getElementById('okCount'),ok.length);
+  animateNumber(document.getElementById('trackCount'),tr.length);
+  animateNumber(document.getElementById('attCount'),at.length);
+  ['attBadge','trackBadge','okBadge'].forEach((id,i)=>{let el=document.getElementById(id);if(el)el.textContent=[at.length,tr.length,ok.length][i]});
+  [['attentionPreview',at.length?`${at.length} styles require follow-up`:'No styles require follow-up'],['trackPreview',tr.length?`${tr.length} styles currently on track`:'No styles on track'],['okPreview',ok.length?`${ok.length} styles completed`:'No completed styles']].forEach(([id,txt])=>{let el=document.getElementById(id);if(el)el.textContent=txt});
+  document.getElementById('lineCards').innerHTML=lineData.map(x=>`<div class="linecard" tabindex="0" role="button" aria-label="Open detail Line" onclick="openLine('${x.line}')"><h3>LINE ${x.line}</h3><div class="count">${x.d.length} <span style="font-size:13px;color:#73839b">Styles</span></div><div class="sub">${x.ok} OK · ${x.tr} On Track · ${x.at} Attention</div><div class="pbar"><div style="width:${x.avg}%"></div></div><div class="sub">Average progress ${x.avg}%</div></div>`).join('');
+  document.querySelectorAll('.linecard').forEach(c=>c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();c.click()}}));
+  if(selectedLine)drawDetail(selectedLine);
+}
+function setOverviewNavigationVisible(visible){
+  const nav=document.querySelector('nav.compact-nav');
+  if(!nav)return;
+  if(visible){nav.hidden=false;nav.style.removeProperty('display');}
+  else{nav.hidden=true;nav.style.setProperty('display','none','important');}
+}
+function openStatusView(st){setOverviewNavigationVisible(false);selectedLine=null;let ov=document.getElementById('overviewView'),lineDetail=document.getElementById('detail'),view=document.getElementById('statusDetail');ov.classList.add('hide');lineDetail.classList.remove('show');view.classList.add('show');let arr=sortByDatePriority(records.filter(r=>status(r)===st));document.getElementById('statusDetailTitle').textContent=st==='ATTENTION'?'FOLLOW-UP PRIORITY · ATTENTION':st==='ON TRACK'?'ON TRACK':'COMPLETED · OK';document.getElementById('statusDetailSubtitle').textContent=`${arr.length} styles · Click a style's line card for line-level monitoring`;document.getElementById('statusDetailList').innerHTML=arr.length?arr.map(makeItem).join(''):'<div class="empty">No styles in this status</div>';window.scrollTo({top:0,behavior:'smooth'});}
+function openFilterView(kind){setOverviewNavigationVisible(false);selectedLine=null;let ov=document.getElementById('overviewView'),lineDetail=document.getElementById('detail'),view=document.getElementById('statusDetail');ov.classList.add('hide');lineDetail.classList.remove('show');view.classList.add('show');let arr=records.slice();document.getElementById('statusDetailTitle').textContent='ALL STYLES';document.getElementById('statusDetailSubtitle').textContent=`${arr.length} styles · Full monitoring list`;document.getElementById('statusDetailList').innerHTML=arr.length?arr.map(makeItem).join(''):'<div class="empty">No styles</div>';window.scrollTo({top:0,behavior:'smooth'});}function setAllLines(){showOverview();render();window.scrollTo({top:0,behavior:'smooth'});}
 function showOverview(){closeStatusView();closeDetail();document.getElementById('overviewView').classList.remove('hide');document.getElementById('detail').classList.remove('show');document.getElementById('statusDetail').classList.remove('show');window.scrollTo({top:0,behavior:'smooth'});}
-function closeStatusView(){let ov=document.getElementById('overviewView'),view=document.getElementById('statusDetail');view.classList.remove('show');ov.classList.remove('hide');window.scrollTo({top:0,behavior:'smooth'});}
-function openLine(n){selectedLine=n;let ov=document.getElementById('overviewView'),dt=document.getElementById('detail'),sv=document.getElementById('statusDetail');ov.classList.add('hide');sv.classList.remove('show');dt.classList.remove('closing');dt.classList.add('show');document.getElementById('detailTitle').textContent=`LINE ${n} · STYLE MONITORING`;drawDetail(n);window.scrollTo({top:0,behavior:'smooth'})}function closeDetail(){let dt=document.getElementById('detail'),ov=document.getElementById('overviewView');dt.classList.add('closing');setTimeout(()=>{selectedLine=null;dt.classList.remove('show','closing');ov.classList.remove('hide');ov.classList.add('overview-enter');setTimeout(()=>ov.classList.remove('overview-enter'),400)},220);window.scrollTo({top:0,behavior:'smooth'})}function drawDetail(n){let d=records.filter(r=>r.line===n);const planKeys=['loadP','sewP','washP','ppmP','pilotP','bulkP','pcdP'],actualKeys=['loadA','sewA','washA','ppmA','pilotA','bulkA','pcdA'];document.querySelectorAll('#detail thead tr:nth-child(2) th').forEach((th,i)=>th.classList.add(i%2===0?'plan-head':'actual-head'));document.getElementById('detailRows').innerHTML=d.length?d.map(r=>`<tr>${['line','style','buyer','release','loadP','loadA','sewP','sewA','washP','washA','ppmP','ppmA','pilotP','pilotA','bulkP','bulkA','toCut','pcdP','pcdA'].map((k,i)=>`<td class="${planKeys.includes(k)?'plan-cell':actualKeys.includes(k)?'actual-cell':''}">${r[k]??''}</td>`).join('')}<td>${Math.round(progress(r))}%</td><td class="statuscell"><span class="pill ${status(r)==='OK'?'ok':status(r)==='ON TRACK'?'track':'attention'}">${status(r)}</span></td><td class="remarks-cell">${r.remarks||''}</td></tr>`).join(''):'<tr><td colspan="22" class="empty">No data for this line</td></tr>'}
+function closeStatusView(){setOverviewNavigationVisible(true);let ov=document.getElementById('overviewView'),view=document.getElementById('statusDetail');view.classList.remove('show');ov.classList.remove('hide');window.scrollTo({top:0,behavior:'smooth'});}
+function openLine(n){
+  selectedLine=n;
+  const ov=document.getElementById('overviewView');
+  const dt=document.getElementById('detail');
+  const sv=document.getElementById('statusDetail');
+  const nav=document.querySelector('nav.compact-nav');
+  const hero=document.querySelector('.hero');
+  if(nav){nav.hidden=true;nav.style.setProperty('display','none','important');}
+  if(hero){hero.hidden=true;hero.style.setProperty('display','none','important');}
+  document.body.classList.add('detail-open');
+  ov.classList.add('hide');sv.classList.remove('show');
+  dt.classList.remove('closing');dt.classList.add('show');
+  document.getElementById('detailTitle').textContent=`LINE ${n} · STYLE MONITORING`;
+  drawDetail(n);window.scrollTo({top:0,behavior:'smooth'});
+}
+function closeDetail(){
+  const nav=document.querySelector('nav.compact-nav');
+  const hero=document.querySelector('.hero');
+  if(nav){nav.hidden=false;nav.style.removeProperty('display');}
+  if(hero){hero.hidden=false;hero.style.removeProperty('display');}
+  document.body.classList.remove('detail-open');
+  let dt=document.getElementById('detail'),ov=document.getElementById('overviewView');
+  dt.classList.add('closing');
+  setTimeout(()=>{selectedLine=null;dt.classList.remove('show','closing');ov.classList.remove('hide');ov.classList.add('overview-enter');setTimeout(()=>ov.classList.remove('overview-enter'),400)},220);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function toggleStyleDetail(button){
+  const card=button.closest('.style-monitor-card');
+  if(!card)return;
+  const panel=card.querySelector('.style-detail-collapse');
+  if(!panel)return;
+  const opening=panel.hidden;
+  panel.hidden=!opening;
+  button.setAttribute('aria-expanded',String(opening));
+  button.querySelector('span:first-child').textContent=opening?'Tutup detail monitoring':'Lihat detail monitoring';
+  const chevron=button.querySelector('.style-expand-chevron');
+  if(chevron)chevron.textContent=opening?'⌃':'⌄';
+  card.classList.toggle('is-expanded',opening);
+}
+function drawDetail(n){
+  let d=records.filter(r=>r.line===n);
+  const val=v=>(v!==undefined&&v!==null&&String(v).trim()!=='')?String(v):'—';
+  const pair=(p,a)=>`<div class="monitor-pair"><span class="monitor-value plan">${val(p)==='—'?'PLAN':val(p)}</span><span class="monitor-value actual">${val(a)==='—'?'ACTUAL':val(a)}</span></div>`;
+  document.getElementById('detailRows').innerHTML=d.length?d.map(r=>{
+    const st=status(r),pct=Math.round(progress(r));
+    const completedMilestones=Math.round(progress(r)/100*8);
+    return `<article class="style-monitor-card">
+      <div class="style-card-top">
+        <div class="style-card-heading"><h3>${val(r.style)}</h3><div class="style-card-meta">LINE ${val(r.line)} · ${val(r.buyer)}</div><div class="style-card-release">Status Produksi: ${val(r.productionStatus)}</div></div>
+        <span class="pill ${st==='OK'?'ok':st==='ON TRACK'?'track':'attention'}">${st}</span>
+      </div>
+      <div class="style-progress"><div class="style-progress-track"><span style="width:${pct}%"></span></div><strong>${pct}%</strong><span class="style-milestone-count">${completedMilestones} dari 8</span></div>
+      <div class="style-summary-strip">
+        <div class="style-summary-item"><span>PCD</span><b>${val(r.pcdDate)}</b></div>
+        <div class="style-summary-item"><span>PSD</span><b>${val(r.psdDate)}</b></div>
+        <div class="style-summary-item"><span>QTY ORDER</span><b>${val(r.qtyOrder)}</b></div>
+      </div>
+      <button type="button" class="style-expand-toggle" aria-expanded="false" onclick="toggleStyleDetail(this)">
+        <span>Lihat detail monitoring</span><span class="style-expand-chevron">⌄</span>
+      </button>
+      <div class="style-detail-collapse" hidden>
+      <div class="style-milestones">
+        <div class="milestone-row single"><b>Nest Pilot</b><span class="single-value">${val(r.release)}</span></div>
+        <div class="milestone-row"><b>Loading</b>${pair(r.loadP,r.loadA)}</div>
+        <div class="milestone-row"><b>Sewing</b>${pair(r.sewP,r.sewA)}</div>
+        <div class="milestone-row"><b>Washing</b>${pair(r.washP,r.washA)}</div>
+        <div class="milestone-row"><b>PPM</b>${pair(r.ppmP,r.ppmA)}</div>
+        <div class="milestone-row"><b>Pilot</b>${pair(r.pilotP,r.pilotA)}</div>
+        <div class="milestone-row"><b>Nest Bulk</b>${pair(r.bulkP,r.bulkA)}</div>
+        <div class="milestone-row single"><b>To Cut</b><span class="single-value">${val(r.toCut)}</span></div>
+        <div class="milestone-row single"><b>PCD Date</b><span class="single-value">${val(r.pcdDate)}</span></div>
+        <div class="milestone-row single"><b>PSD Date</b><span class="single-value">${val(r.psdDate)}</span></div>
+      </div>
+      <div class="style-card-extra"><span>Qty Order: <b>${val(r.qtyOrder)}</b></span></div>
+      <div class="style-card-remarks"><b>Remarks</b><span>${val(r.remarks)}</span></div>
+      </div>
+    </article>`;
+  }).join(''):'<div class="empty">No data for this line</div>';
+}
 async function refreshData(){let box=document.getElementById('connection'),cards=document.getElementById('lineCards');if(box){box.className='connection loading';box.textContent='Loading data…';}if(cards)cards.classList.add('loading-lines');try{let res=await fetch(WORKER_URL+'?t='+Date.now(),{cache:'no-store'});if(!res.ok)throw new Error('HTTP '+res.status);let json=await res.json();let arr=Array.isArray(json)?json:(json.data||json.rows||json.records);if(!Array.isArray(arr))throw new Error('Invalid data format: response must contain data array');records=arr.map(clean).filter(r=>r.line&&r.style&&lineNames.includes(r.line));let select=document.getElementById('downloadScope');if(select){let old=select.value;select.innerHTML='<option value="all">All Lines</option>'+lineNames.map(n=>`<option value="${n}">Line ${n}</option>`).join('');select.value=lineNames.includes(old)?old:'all';}if(cards)cards.classList.remove('loading-lines');if(box){box.className='connection good';box.textContent=`Connected · ${records.length} styles loaded · Updated ${new Date().toLocaleTimeString()}`;}const upd=document.getElementById('updated');if(upd)upd.textContent='Last update: '+new Date().toLocaleTimeString();render()}catch(e){if(cards)cards.classList.remove('loading-lines');if(box){box.className='connection error';box.textContent='CONNECTION ERROR · '+e.message;}try{render()}catch(re){console.error('Render fallback error',re)}}}
-function exportRows(data){return data.map(r=>({'Line':r.line,'Style':r.style,'Buyer':r.buyer,'Nest Pilot Release':r.release,'Loading Plan':r.loadP,'Loading Actual':r.loadA,'Sewing Plan':r.sewP,'Sewing Actual':r.sewA,'Washing Plan':r.washP,'Washing Actual':r.washA,'PPM Plan':r.ppmP,'PPM Actual':r.ppmA,'Pilot Plan':r.pilotP,'Pilot Actual':r.pilotA,'Nest Bulk Plan':r.bulkP,'Nest Bulk Actual':r.bulkA,'To Cut':r.toCut,'PCD Plan':r.pcdP,'PCD Actual':r.pcdA,'Progress':Math.round(progress(r))+'%','Status':status(r),'Remarks':r.remarks}))}async function exportExcel(){if(!records.length)return alert('Belum ada data untuk diekspor.');let data=downloadScoped(),scopeText=downloadScopeLabel(),stamp=new Date().toLocaleString(),wb=new ExcelJS.Workbook();wb.creator='Preproduction Cutting Monitor';wb.created=new Date();wb.modified=new Date();wb.subject='Preproduction Cutting Monitoring';wb.title='Preproduction Cutting Monitoring Report';
-const orange='000000',dark='000000',grey='F2F2F2',muted='666666',green='000000',amber='000000',red='000000';
-let sm=wb.addWorksheet('Executive Summary');sm.views=[{state:'frozen',ySplit:4}];sm.columns=[{width:24},{width:18},{width:18},{width:18},{width:18},{width:18},{width:20}];sm.mergeCells('A1:G1');sm.getCell('A1').value='PREPRODUCTION CUTTING';sm.getCell('A1').font={name:'Times New Roman',bold:true,size:18,color:{argb:'FFFFFFFF'}};sm.getCell('A1').alignment={horizontal:'center',vertical:'middle'};sm.getCell('A1').fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF'+dark}};sm.getRow(1).height=30;sm.mergeCells('A2:G2');sm.getCell('A2').value='Scope: '+scopeText+'   |   Generated: '+stamp;sm.getCell('A2').font={name:'Times New Roman',italic:true,color:{argb:'FF'+muted}};sm.getCell('A2').alignment={horizontal:'center',vertical:'middle'};
-let total=data.length,ok=data.filter(r=>status(r)==='OK').length,tr=data.filter(r=>status(r)==='ON TRACK').length,at=data.filter(r=>status(r)==='ATTENTION').length;sm.addRow([]);sm.addRow(['KPI','VALUE']);let krow=sm.lastRow;krow.eachCell(c=>{c.font={name:'Times New Roman',bold:true,color:{argb:'FFFFFFFF'}};c.alignment={horizontal:'center',vertical:'middle'};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF'+dark}}});[['Total Styles',total],['Completed · OK',ok],['On Track',tr],['Attention',at]].forEach(a=>sm.addRow(a));sm.addRow([]);sm.addRow(['LINE PERFORMANCE SUMMARY']);sm.getRow(sm.lastRow.number).getCell(1).font={name:'Times New Roman',bold:true,size:12,color:{argb:'FF'+orange}};sm.getRow(sm.lastRow.number).getCell(1).alignment={horizontal:'center'};sm.addRow(['Line','Styles','OK','On Track','Attention','Avg. Progress']);let hr=sm.lastRow;hr.eachCell(c=>{c.font={name:'Times New Roman',bold:true,color:{argb:'FFFFFFFF'}};c.alignment={horizontal:'center',vertical:'middle'};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF'+dark}}});
-let lines=[...new Set(data.map(r=>String(r.line)))].sort((a,b)=>Number(a)-Number(b));lines.forEach(l=>{let d=data.filter(r=>String(r.line)===l);sm.addRow(['Line '+l,d.length,d.filter(r=>status(r)==='OK').length,d.filter(r=>status(r)==='ON TRACK').length,d.filter(r=>status(r)==='ATTENTION').length,d.length?Math.round(d.reduce((x,r)=>x+progress(r),0)/d.length)+'%':'0%'])});
-let ws=wb.addWorksheet('Detailed Monitoring');ws.views=[{state:'frozen',xSplit:3,ySplit:1}];let rows=exportRows(data),keys=Object.keys(rows[0]||{});ws.columns=keys.map(k=>({header:k,key:k,width:k==='Remarks'?38:k==='Buyer'?20:k==='Style'?22:k.includes('Actual')||k.includes('Plan')?16:14}));rows.forEach(r=>ws.addRow(r));ws.autoFilter={from:{row:1,column:1},to:{row:1,column:keys.length}};ws.getRow(1).height=28;ws.getRow(1).eachCell(c=>{c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF'+orange}};c.font={name:'Times New Roman',bold:true,color:{argb:'FFFFFFFF'}};c.alignment={vertical:'middle',horizontal:'center',wrapText:true}});ws.eachRow((row,i)=>{row.eachCell(c=>{c.font={name:'Times New Roman',...(c.font||{})};});if(i>1){row.height=22;row.eachCell(c=>{c.alignment={vertical:'middle',horizontal:c.column===keys.length?'left':'center',wrapText:true};if(i%2===0)c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF'+grey}}})}});ws.getColumn('Status').eachCell((c,i)=>{if(i>1){let v=c.value;if(v==='OK')c.font={bold:true,color:{argb:'FF000000'}};else if(v==='ON TRACK')c.font={bold:true,color:{argb:'FF000000'}};else c.font={bold:true,color:{argb:'FF000000'}}}});let buf=await wb.xlsx.writeBuffer();let blob=new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Preproduction_Cutting_Report.xlsx';a.click();URL.revokeObjectURL(url)}
-function exportPDF(){if(!records.length)return alert('Belum ada data untuk diekspor.');let data=scoped(),{jsPDF}=window.jspdf,doc=new jsPDF({orientation:'landscape',unit:'mm',format:'a4'}),scopeText=document.getElementById('scope').value==='all'?'All Lines':'Line '+document.getElementById('scope').value,stamp=new Date().toLocaleString(),total=data.length,ok=data.filter(r=>status(r)==='OK').length,tr=data.filter(r=>status(r)==='ON TRACK').length,at=data.filter(r=>status(r)==='ATTENTION').length;
-const orange=[0,0,0],dark=[0,0,0],grey=[242,242,242],green=[0,0,0],amber=[0,0,0],red=[0,0,0];
-function header(title,subtitle){doc.setFillColor(...dark);doc.rect(0,0,297,19,'F');doc.setFillColor(...orange);doc.rect(0,18,297,1.4,'F');doc.setTextColor(255,255,255);doc.setFont('times','bold');doc.setFontSize(15);doc.text(title,148.5,12,{align:'center'});doc.setTextColor(...dark);doc.setFont('times','normal');doc.setFontSize(9);doc.text(subtitle,148.5,25,{align:'center'})}
-header('PREPRODUCTION CUTTING','Scope: '+scopeText+'   |   Generated: '+stamp);let kpis=[['TOTAL STYLES',total,dark],['COMPLETED · OK',ok,green],['ON TRACK',tr,amber],['ATTENTION',at,red]],x=12;kpis.forEach(([lab,val,col])=>{doc.setFillColor(...grey);doc.roundedRect(x,31,64,18,2,2,'F');doc.setFillColor(...orange);doc.roundedRect(x,31,2,18,1,1,'F');doc.setTextColor(110,118,128);doc.setFontSize(8);doc.setFont('helvetica','bold');doc.text(lab,x+4,37);doc.setTextColor(...col);doc.setFontSize(16);doc.text(String(val),x+4,44);x+=68});
-doc.setTextColor(...dark);doc.setFontSize(11);doc.setFont('times','bold');doc.text('LINE PERFORMANCE SUMMARY',148.5,58,{align:'center'});let lineSummary=linesFor(data);doc.autoTable({startY:61,head:[['Line','Styles','OK','On Track','Attention','Average Progress']],body:lineSummary,styles:{font:'times',fontSize:9,cellPadding:3,halign:'center',textColor:dark,lineColor:[225,228,232],lineWidth:.2},headStyles:{fillColor:dark,textColor:[255,255,255],font:'times',halign:'center'},alternateRowStyles:{fillColor:grey},margin:{left:12,right:12},didDrawPage:d=>{doc.setFontSize(8);doc.setTextColor(125,130,137);doc.text('Preproduction Cutting Monitor | Page '+d.pageNumber,doc.internal.pageSize.getWidth()-65,doc.internal.pageSize.getHeight()-6)}});
-doc.addPage('a4','landscape');header('DETAILED MONITORING','Scope: '+scopeText+'   |   Styles: '+data.length);let head=[['Line','Style','Buyer','Nest Pilot\nRelease','Loading\nPlan','Loading\nActual','Sewing\nPlan','Sewing\nActual','Washing\nPlan','Washing\nActual','PPM\nPlan','PPM\nActual','Pilot\nPlan','Pilot\nActual','Nest Bulk\nPlan','Nest Bulk\nActual','To Cut','PCD\nPlan','PCD\nActual','Progress','Status','Remarks']];doc.autoTable({startY:29,head,body:data.map(r=>[r.line,r.style,r.buyer,r.release,r.loadP,r.loadA,r.sewP,r.sewA,r.washP,r.washA,r.ppmP,r.ppmA,r.pilotP,r.pilotA,r.bulkP,r.bulkA,r.toCut,r.pcdP,r.pcdA,Math.round(progress(r))+'%',status(r),r.remarks]),styles:{font:'times',fontSize:5.7,cellPadding:1.35,halign:'center',overflow:'linebreak',textColor:dark,lineColor:[225,228,232],lineWidth:.15},headStyles:{fillColor:dark,textColor:[255,255,255],fontStyle:'bold',font:'times',fontSize:6,halign:'center'},alternateRowStyles:{fillColor:grey},rowPageBreak:'avoid',margin:{left:6,right:6,bottom:12},columnStyles:{0:{cellWidth:11},1:{cellWidth:20},2:{cellWidth:17},3:{cellWidth:15},19:{cellWidth:11},20:{cellWidth:15},21:{cellWidth:24}},didDrawPage:d=>{doc.setFontSize(8);doc.setTextColor(125,130,137);doc.text('Preproduction Cutting Monitor | Page '+d.pageNumber,doc.internal.pageSize.getWidth()-65,doc.internal.pageSize.getHeight()-6)}});doc.save('Preproduction_Cutting_Report_A4_Landscape.pdf')}
+function exportRows(data){return data.map(r=>({
+'Line':r.line,'Style':r.style,'Buyer':r.buyer,'Qty Order':r.qtyOrder,'Nest Pilot':r.release,
+'Loading Plan':r.loadP,'Loading Actual':r.loadA,'Sewing Plan':r.sewP,'Sewing Actual':r.sewA,
+'Washing Plan':r.washP,'Washing Actual':r.washA,'PPM Plan':r.ppmP,'PPM Actual':r.ppmA,
+'Pilot Plan':r.pilotP,'Pilot Actual':r.pilotA,'Nest Bulk Plan':r.bulkP,'Nest Bulk Actual':r.bulkA,
+'To Cut':r.toCut,'PCD Date':r.pcdDate,'PSD Date':r.psdDate,'Status Produksi':r.productionStatus,
+'Remarks':r.remarks
+}))}
+
+async function exportExcel(){
+  const data=downloadScoped();
+  if(!data.length){alert('Tidak ada data pada pilihan Line yang akan diunduh.');return;}
+  if(!window.ExcelJS||!window.ExcelJS.Workbook){alert('Komponen Excel belum berhasil dimuat. Periksa koneksi internet, lalu buka kembali dashboard dan coba lagi.');return;}
+  try{
+    const wb=new ExcelJS.Workbook(),now=new Date(),scopeText=downloadScopeLabel();
+    wb.creator='Preproduction Cutting Monitor';wb.created=now;wb.modified=now;wb.subject='Preproduction Cutting Monitoring';wb.title='Preproduction Cutting Monitoring Report';
+    const dark='263442',accent='4F7892',grey='F2F5F7',muted='687784';
+    const sm=wb.addWorksheet('Executive Summary');sm.views=[{state:'frozen',ySplit:4}];sm.columns=[{width:25},{width:18},{width:18},{width:18},{width:18},{width:20}];
+    sm.mergeCells('A1:F1');sm.getCell('A1').value='PREPRODUCTION CUTTING';sm.getCell('A1').font={name:'Arial',bold:true,size:18,color:{argb:'FFFFFFFF'}};sm.getCell('A1').alignment={horizontal:'center',vertical:'middle'};sm.getCell('A1').fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF'+dark}};sm.getRow(1).height=32;
+    sm.mergeCells('A2:F2');sm.getCell('A2').value='Scope: '+scopeText+' | Generated: '+now.toLocaleString('id-ID');sm.getCell('A2').font={name:'Arial',italic:true,color:{argb:'FF'+muted}};sm.getCell('A2').alignment={horizontal:'center'};
+    const ok=data.filter(r=>status(r)==='OK').length,tr=data.filter(r=>status(r)==='ON TRACK').length,at=data.filter(r=>status(r)==='ATTENTION').length;
+    sm.addRow([]);sm.addRow(['KPI','VALUE']);sm.lastRow.eachCell(c=>{c.font={bold:true,color:{argb:'FFFFFFFF'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF'+accent}};c.alignment={horizontal:'center'}});
+    [['Total Styles',data.length],['Completed · OK',ok],['On Track',tr],['Attention',at]].forEach(x=>sm.addRow(x));
+    sm.addRow([]);sm.addRow(['LINE PERFORMANCE SUMMARY']);sm.lastRow.getCell(1).font={bold:true,size:12,color:{argb:'FF'+accent}};
+    sm.addRow(['Line','Styles','OK','On Track','Attention','Avg. Progress']);sm.lastRow.eachCell(c=>{c.font={bold:true,color:{argb:'FFFFFFFF'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF'+accent}};c.alignment={horizontal:'center'}});
+    linesFor(data).forEach(row=>sm.addRow(row));
+    sm.eachRow((row,n)=>{if(n>2)row.eachCell(c=>{c.alignment={vertical:'middle',wrapText:true};if(n%2===0)c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF'+grey}}})});
+    const ws=wb.addWorksheet('Detailed Monitoring'),rows=exportRows(data),keys=Object.keys(rows[0]||{});
+    ws.columns=keys.map(k=>({header:k,key:k,width:k==='Remarks'?34:k==='Buyer'?20:k==='Style'?22:(k.includes('Actual')||k.includes('Plan'))?15:14}));
+    ws.views=[{state:'frozen',xSplit:3,ySplit:1}];rows.forEach(r=>ws.addRow(r));
+    if(keys.length)ws.autoFilter={from:{row:1,column:1},to:{row:1,column:keys.length}};
+    ws.getRow(1).height=30;ws.getRow(1).eachCell(c=>{c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF'+dark}};c.font={name:'Arial',bold:true,color:{argb:'FFFFFFFF'}};c.alignment={vertical:'middle',horizontal:'center',wrapText:true}});
+    ws.eachRow((row,n)=>{if(n>1){row.height=22;row.eachCell(c=>{c.font={name:'Arial',size:10};c.alignment={vertical:'middle',horizontal:'center',wrapText:true};if(n%2===0)c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF'+grey}}})}});
+    const buffer=await wb.xlsx.writeBuffer(),blob=new Blob([buffer],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=url;a.download='Preproduction_Cutting_'+scopeText.replace(/\s+/g,'_')+'_'+now.toISOString().slice(0,10)+'.xlsx';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);closeDownloadChoice();
+  }catch(err){console.error('Excel export error:',err);alert('Download Excel gagal: '+(err&&err.message?err.message:'Terjadi kesalahan. Silakan coba kembali.'));}
+}
+function exportPDF(){
+  const data=downloadScoped();
+  if(!data.length){alert('Tidak ada data pada pilihan Line yang akan diunduh.');return;}
+  if(!window.jspdf||!window.jspdf.jsPDF){alert('Komponen PDF belum berhasil dimuat. Periksa koneksi internet, lalu buka kembali dashboard dan coba lagi.');return;}
+  try{
+    const doc=new window.jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'a4'});
+    if(typeof doc.autoTable!=='function'){alert('Komponen tabel PDF belum berhasil dimuat. Periksa koneksi internet, lalu coba kembali.');return;}
+    const now=new Date(),scopeText=downloadScopeLabel(),dark=[38,52,66],accent=[79,120,146],grey=[242,245,247];
+    const ok=data.filter(r=>status(r)==='OK').length,tr=data.filter(r=>status(r)==='ON TRACK').length,at=data.filter(r=>status(r)==='ATTENTION').length;
+    function header(title,subtitle){doc.setFillColor(...dark);doc.rect(0,0,297,19,'F');doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(14);doc.text(title,148.5,12,{align:'center'});doc.setTextColor(...dark);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.text(subtitle,148.5,25,{align:'center'});}
+    header('PREPRODUCTION CUTTING','Scope: '+scopeText+' | Generated: '+now.toLocaleString('id-ID'));
+    let x=12;[['TOTAL STYLES',data.length],['COMPLETED · OK',ok],['ON TRACK',tr],['ATTENTION',at]].forEach(([lab,val])=>{doc.setFillColor(...grey);doc.roundedRect(x,31,64,18,2,2,'F');doc.setTextColor(...accent);doc.setFont('helvetica','bold');doc.setFontSize(7);doc.text(lab,x+4,37);doc.setTextColor(...dark);doc.setFontSize(15);doc.text(String(val),x+4,44);x+=68;});
+    doc.setTextColor(...dark);doc.setFontSize(10);doc.setFont('helvetica','bold');doc.text('LINE PERFORMANCE SUMMARY',148.5,58,{align:'center'});
+    doc.autoTable({startY:61,head:[['Line','Styles','OK','On Track','Attention','Average Progress']],body:linesFor(data),styles:{font:'helvetica',fontSize:8,cellPadding:2.5,halign:'center'},headStyles:{fillColor:dark,textColor:[255,255,255]},alternateRowStyles:{fillColor:grey},margin:{left:12,right:12}});
+    doc.addPage('a4','landscape');header('DETAILED MONITORING','Scope: '+scopeText+' | Styles: '+data.length);
+    const headers=['Line','Style','Buyer','Qty Order','Nest Pilot','Loading Plan','Loading Actual','Sewing Plan','Sewing Actual','Washing Plan','Washing Actual','PPM Plan','PPM Actual','Pilot Plan','Pilot Actual','Nest Bulk Plan','Nest Bulk Actual','To Cut','PCD Date','PSD Date','Status Produksi','Remarks'];
+    doc.autoTable({startY:29,head:[headers],body:data.map(r=>[r.line,r.style,r.buyer,r.qtyOrder,r.release,r.loadP,r.loadA,r.sewP,r.sewA,r.washP,r.washA,r.ppmP,r.ppmA,r.pilotP,r.pilotA,r.bulkP,r.bulkA,r.toCut,r.pcdDate,r.psdDate,r.productionStatus,r.remarks]),styles:{font:'helvetica',fontSize:5.5,cellPadding:1.2,halign:'center',overflow:'linebreak'},headStyles:{fillColor:dark,textColor:[255,255,255],fontSize:5.5},alternateRowStyles:{fillColor:grey},rowPageBreak:'avoid',margin:{left:5,right:5,bottom:12}});
+    doc.save('Preproduction_Cutting_'+scopeText.replace(/\s+/g,'_')+'_'+now.toISOString().slice(0,10)+'.pdf');closeDownloadChoice();
+  }catch(err){console.error('PDF export error:',err);alert('Download PDF gagal: '+(err&&err.message?err.message:'Terjadi kesalahan. Silakan coba kembali.'));}
+}
 function linesFor(data){let ls=[...new Set(data.map(r=>String(r.line)))].sort((a,b)=>Number(a)-Number(b));return ls.map(l=>{let d=data.filter(r=>String(r.line)===l);return ['Line '+l,d.length,d.filter(r=>status(r)==='OK').length,d.filter(r=>status(r)==='ON TRACK').length,d.filter(r=>status(r)==='ATTENTION').length,d.length?Math.round(d.reduce((x,r)=>x+progress(r),0)/d.length)+'%':'0%']})}
-function downloadScoped(){let v=(document.getElementById('downloadScope')||{}).value||'all';return records.filter(r=>v==='all'||r.line===v)}function downloadScopeLabel(){let v=(document.getElementById('downloadScope')||{}).value||'all';return v==='all'?'All Lines':'Line '+v}function downloadReport(){let m=document.getElementById('downloadChoice');if(m)m.classList.add('show')}function closeDownloadChoice(){let m=document.getElementById('downloadChoice');if(m)m.classList.remove('show')}
+function downloadScoped(){let v=(document.getElementById('downloadScope')||{}).value||'all';return records.filter(r=>v==='all'||String(r.line).trim()===String(v).trim())}function downloadScopeLabel(){let v=(document.getElementById('downloadScope')||{}).value||'all';return v==='all'?'All Lines':'Line '+v}function downloadReport(){let m=document.getElementById('downloadChoice');if(m)m.classList.add('show')}function closeDownloadChoice(){let m=document.getElementById('downloadChoice');if(m)m.classList.remove('show')}
 function tick(){document.getElementById('clock').textContent=new Date().toLocaleString()}tick();setInterval(tick,1000);refreshData();setInterval(refreshData,30000);
 </script></main></div></div><script>
 /* Executive Dashboard Premium V2 enhancements */
@@ -861,7 +1181,208 @@ html{scroll-behavior:smooth} body{font-family:Inter,Manrope,Arial,sans-serif!imp
 })();
 </script>
 
-<script>document.querySelectorAll('.status-tile').forEach(tile=>tile.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tile.click()}}));</script><style id="compact-nav-premium">.compact-nav{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;padding:9px 12px;margin:12px 0 16px;border:1px solid #e4edf3;border-radius:16px;background:linear-gradient(135deg,#fff,#f7fbfd);box-shadow:0 4px 14px rgba(40,60,80,.045)}.navpill{display:inline-flex;align-items:center;gap:7px;border:1px solid transparent;background:transparent;color:#536779;text-decoration:none;font:600 13px inherit;padding:10px 14px;border-radius:12px;cursor:pointer}.navpill:hover,.navpill.active{background:#e8f7fb;color:#079db9;border-color:#d9edf3}.navdropdown{position:relative}.navmenu{display:none;position:absolute;top:calc(100% + 6px);left:0;min-width:205px;background:#fff;border:1px solid #e4edf3;border-radius:14px;box-shadow:0 12px 28px rgba(30,50,70,.12);padding:7px;z-index:100}.navmenu.show{display:block}.navmenu a{display:block;padding:10px 12px;color:#536779;text-decoration:none;border-radius:9px;font-size:13px}.navmenu a:hover{background:#eef8fb;color:#079db9}.app-shell{display:flex!important;flex-direction:column!important}.sidebar{display:none!important}@media(max-width:520px){.compact-nav{justify-content:center;gap:6px;padding:7px}.navpill{padding:9px 10px;font-size:12px}.navpill span{display:inline!important}}</style><script>function toggleNavMenu(id){closeNavMenus();let m=document.getElementById(id);if(m)m.classList.toggle('show')}function closeNavMenus(){document.querySelectorAll('.navmenu').forEach(m=>m.classList.remove('show'))}function setNavActive(el){document.querySelectorAll('.navpill').forEach(x=>x.classList.remove('active'));if(el)el.classList.add('active')}document.addEventListener('click',function(e){if(!e.target.closest('.navdropdown'))closeNavMenus()});</script></body>
+<script>document.querySelectorAll('.status-tile').forEach(tile=>tile.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tile.click()}}));</script><style id="compact-nav-premium">.compact-nav{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;padding:9px 12px;margin:12px 0 16px;border:1px solid #e4edf3;border-radius:16px;background:linear-gradient(135deg,#fff,#f7fbfd);box-shadow:0 4px 14px rgba(40,60,80,.045)}.navpill{display:inline-flex;align-items:center;gap:7px;border:1px solid transparent;background:transparent;color:#536779;text-decoration:none;font:600 13px inherit;padding:10px 14px;border-radius:12px;cursor:pointer}.navpill:hover,.navpill.active{background:#e8f7fb;color:#079db9;border-color:#d9edf3}.navdropdown{position:relative}.navmenu{display:none;position:absolute;top:calc(100% + 6px);left:0;min-width:205px;background:#fff;border:1px solid #e4edf3;border-radius:14px;box-shadow:0 12px 28px rgba(30,50,70,.12);padding:7px;z-index:100}.navmenu.show{display:block}.navmenu a{display:block;padding:10px 12px;color:#536779;text-decoration:none;border-radius:9px;font-size:13px}.navmenu a:hover{background:#eef8fb;color:#079db9}.app-shell{display:flex!important;flex-direction:column!important}.sidebar{display:none!important}@media(max-width:520px){.compact-nav{justify-content:center;gap:6px;padding:7px}.navpill{padding:9px 10px;font-size:12px}.navpill span{display:inline!important}}</style><script>function toggleNavMenu(id){closeNavMenus();let m=document.getElementById(id);if(m)m.classList.toggle('show')}function closeNavMenus(){document.querySelectorAll('.navmenu').forEach(m=>m.classList.remove('show'))}function setNavActive(el){document.querySelectorAll('.navpill').forEach(x=>x.classList.remove('active'));if(el)el.classList.add('active')}document.addEventListener('click',function(e){if(!e.target.closest('.navdropdown'))closeNavMenus()});</script>
+<style id="detail-only-view-fix">
+html body.detail-open .app-shell > main > .hero,
+html body.detail-open .app-shell > main > nav.compact-nav,
+html body.detail-open .hero,
+html body.detail-open nav.compact-nav {
+  display: none !important;
+}
+</style>
+<style id="premium-industrial-v14">
+:root{
+ --exec-navy:#202A35;--exec-steel:#344B5E;--exec-teal:#DCECEB;
+ --exec-green:#E7F0E8;--exec-amber:#F7EBD8;--exec-red:#F6E3E4;
+ --exec-bg:#F3F6F7;--exec-card:#FFFFFF;--exec-text:#293744;--exec-muted:#71808C;
+ --exec-border:#E1E8EB;--exec-accent:#5E9295;
+}
+html,body{background:var(--exec-bg)!important;color:var(--exec-text)!important}
+body{font-family:Inter,Manrope,Arial,sans-serif!important}
+.wrap{max-width:1760px!important;margin:0 auto!important;padding:clamp(12px,2vw,26px)!important}
+.hero{
+ background:linear-gradient(118deg,var(--exec-navy),var(--exec-steel))!important;
+ border:1px solid rgba(255,255,255,.12)!important;border-left:0!important;
+ border-radius:22px!important;padding:clamp(20px,2.5vw,32px)!important;
+ box-shadow:0 14px 32px rgba(24,39,52,.14)!important;color:#fff!important
+}
+.hero h1,.hero h1 span{color:#fff!important}
+.hero h1 span{color:#B9D9D5!important}
+.brand,.meta{color:#D4E0E5!important}
+.toolbar{align-items:center;gap:9px!important;margin:16px 0!important}
+.toolbar .btn,.toolbar select,.btn,select{
+ border-radius:12px!important;border:1px solid var(--exec-border)!important;
+ box-shadow:none!important;font-weight:700!important;min-height:42px
+}
+.toolbar .btn.primary,.btn.primary{
+ background:var(--exec-steel)!important;border-color:var(--exec-steel)!important;color:#fff!important
+}
+.panel,.kpi,.linecard,.download-dialog{
+ background:var(--exec-card)!important;border:1px solid var(--exec-border)!important;
+ border-radius:18px!important;box-shadow:0 7px 22px rgba(36,55,68,.055)!important
+}
+.panel{padding:clamp(16px,2vw,23px)!important}
+.sectionhead h2{color:var(--exec-navy)!important;font-size:clamp(15px,1.3vw,18px)!important}
+.sectionhead small{color:var(--exec-muted)!important}
+.kpis{gap:12px!important;margin:16px 0 20px!important}
+.kpi{padding:clamp(15px,1.6vw,21px)!important;min-width:0}
+.kpi:before{width:4px!important;background:var(--exec-accent)!important}
+.kpi .label{color:var(--exec-muted)!important;font-size:11px!important;letter-spacing:.7px!important}
+.kpi .value{font-size:clamp(27px,3vw,36px)!important;color:var(--exec-navy)!important}
+.kpi:nth-child(2) .value{color:#568575!important}
+.kpi:nth-child(3) .value{color:#A77C3E!important}
+.kpi:nth-child(4) .value{color:#B66B70!important}
+.lines{gap:12px!important}
+.linecard{
+ border-radius:16px!important;padding:17px!important;background:#fff!important;
+ border-color:var(--exec-border)!important;box-shadow:0 5px 16px rgba(36,55,68,.045)!important
+}
+.linecard:hover{border-color:#9DBDBB!important;box-shadow:0 9px 22px rgba(36,55,68,.09)!important;transform:translateY(-2px)}
+.linecard h3{color:var(--exec-steel)!important;letter-spacing:.35px}
+.linecard .count{color:var(--exec-steel)!important}
+.linecard .sub{color:var(--exec-muted)!important;line-height:1.5}
+.pbar{background:#E9EFF0!important;border-radius:20px!important;overflow:hidden}
+.pbar>div{background:linear-gradient(90deg,#6D9D9C,#A7C9BD)!important;border-radius:20px!important}
+.detail-header{align-items:center}
+.detail-header .btn{background:#fff!important;color:var(--exec-steel)!important}
+.style-monitor-card{border-color:var(--exec-border)!important;box-shadow:0 7px 22px rgba(36,55,68,.055)!important}
+.connection{border-radius:12px!important}
+.foot{color:var(--exec-muted)!important}
+@media(max-width:760px){
+ .wrap{padding:11px!important}
+ .hero{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:8px!important;padding:19px!important;border-radius:18px!important}
+ .hero h1{font-size:clamp(21px,6vw,27px)!important}
+ .meta{text-align:left!important}
+ .toolbar{display:flex!important;gap:8px!important}
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ .kpi{padding:13px!important;border-radius:15px!important}
+ .kpi .value{margin:6px 0!important;font-size:29px!important}
+ .lines{grid-template-columns:1fr!important;gap:10px!important}
+ .linecard{padding:15px!important}
+ .panel{margin:12px 0!important;padding:15px!important}
+ .sectionhead{align-items:flex-start!important;flex-wrap:wrap!important}
+ .download-dialog{padding:19px!important}
+}
+@media(min-width:761px) and (max-width:1100px){
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .lines{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+</style>
+
+
+<style id="global-search-feature-v1">
+.global-search-wrap{position:relative;margin:12px 0 14px;z-index:12}
+.global-search-box{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 13px;background:rgba(255,255,255,.94);border:1px solid #dfe7ed;border-radius:15px;box-shadow:0 5px 18px rgba(75,96,119,.045);transition:border-color .18s,box-shadow .18s}
+.global-search-box:focus-within{border-color:#9bbbd2;box-shadow:0 0 0 3px rgba(155,187,210,.18),0 7px 20px rgba(75,96,119,.06)}
+.global-search-icon{font-size:24px;line-height:1;color:#829db5;transform:rotate(-20deg)}
+#globalSearchInput{flex:1;min-width:0;border:0!important;outline:0!important;background:transparent!important;box-shadow:none!important;padding:12px 0!important;color:#43566b!important;font:600 13px/1.3 inherit!important}
+#globalSearchInput::placeholder{color:#9aa7b3;font-weight:500}
+#globalSearchClear{display:none;border:0;background:#edf2f6;color:#71869a;width:27px;height:27px;border-radius:50%;font-size:19px;line-height:1}
+.global-search-results{position:absolute;left:0;right:0;top:calc(100% - 1px);max-height:min(55vh,420px);overflow:auto;background:#fff;border:1px solid #dfe7ed;border-radius:0 0 15px 15px;box-shadow:0 14px 30px rgba(52,72,91,.13);padding:6px}
+.global-search-results[hidden]{display:none!important}
+.global-search-result{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:11px 12px;border:0;border-radius:10px;background:#fff;text-align:left;color:#43566b;cursor:pointer}
+.global-search-result:hover,.global-search-result:focus{background:#f0f5f8;outline:0}
+.global-search-result strong{display:block;font-size:12px;color:#536a80}
+.global-search-result small{display:block;margin-top:3px;color:#8796a4;font-size:10px}
+.global-search-result .search-status{flex:none;font-size:9px;font-weight:800;padding:5px 8px;border-radius:20px;background:#eaf0f5;color:#617c94}
+.global-search-empty{padding:17px 12px;color:#8796a4;text-align:center;font-size:11px}
+.global-search-hint{margin:6px 4px 0;color:#91a0ad;font-size:10px}
+@media(max-width:620px){.global-search-wrap{margin:10px 0 12px}.global-search-box{min-height:45px;border-radius:13px}.global-search-results{max-height:55vh}.global-search-result{padding:12px 10px}}
+</style>
+<script id="global-search-feature-v1-js">
+(function(){
+  const input=document.getElementById('globalSearchInput');
+  const results=document.getElementById('globalSearchResults');
+  const clear=document.getElementById('globalSearchClear');
+  if(!input||!results)return;
+  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  window.searchDashboard=function(value){
+    const q=String(value||'').trim().toLocaleLowerCase('id-ID');
+    clear.style.display=q?'block':'none';
+    if(!q){results.hidden=true;results.innerHTML='';return;}
+    const matches=(Array.isArray(window.records)?window.records:records).filter(r=>{
+      const hay=[r.style,r.buyer,r.line].join(' ').toLocaleLowerCase('id-ID');
+      return hay.includes(q);
+    }).slice(0,30);
+    if(!matches.length){
+      results.innerHTML='<div class="global-search-empty">Tidak ditemukan data untuk “'+esc(value)+'”. Periksa kembali kata kunci.</div>';
+    }else{
+      results.innerHTML=matches.map((r,i)=>{
+        const st=status(r),tag=st==='OK'?'#e4f1eb':st==='ATTENTION'?'#f6e7e8':'#e8f0f6';
+        const color=st==='OK'?'#477b68':st==='ATTENTION'?'#a96670':'#58748c';
+        return `<button type="button" class="global-search-result" data-index="${i}">
+          <span><strong>${esc(r.style||'Style tanpa nama')}</strong><small>LINE ${esc(r.line)} · ${esc(r.buyer||'Buyer —')} · PCD ${esc(r.pcdDate||'—')}</small></span>
+          <span class="search-status" style="background:${tag};color:${color}">${esc(st)}</span>
+        </button>`;
+      }).join('');
+      results.querySelectorAll('.global-search-result').forEach((el,i)=>el.addEventListener('click',()=>{
+        const r=matches[i];
+        results.hidden=true;
+        input.value='';
+        clear.style.display='none';
+        if(typeof openLine==='function')openLine(String(r.line));
+        setTimeout(()=>{
+          const cards=[...document.querySelectorAll('#detailRows .style-card,#detailRows .item,#detailRows article')];
+          const target=cards.find(c=>c.textContent.includes(String(r.style)));
+          if(target){target.scrollIntoView({behavior:'smooth',block:'center'});target.classList.add('search-highlight');setTimeout(()=>target.classList.remove('search-highlight'),1700);}
+        },100);
+      }));
+    }
+    results.hidden=false;
+  };
+  window.clearDashboardSearch=function(){input.value='';window.searchDashboard('');input.focus();};
+  document.addEventListener('click',e=>{if(!e.target.closest('#globalSearchWrap'))results.hidden=true;});
+  input.addEventListener('focus',()=>{if(input.value.trim())results.hidden=false;});
+})();
+</script>
+<style id="global-search-highlight">
+#detailRows .search-highlight{outline:3px solid #a9c6dc!important;box-shadow:0 0 0 6px rgba(169,198,220,.2)!important;transition:box-shadow .2s,outline .2s}
+</style>
+
+
+<style id="style-detail-expand-v1">
+.style-expand-toggle{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  width:calc(100% - 40px);margin:0 20px 15px;padding:10px 13px;
+  border:1px solid #e2eaf0;border-radius:12px;background:#f5f8fa;
+  color:#60798e;font-size:11px;font-weight:800;text-align:left;cursor:pointer;
+  transition:background .18s,border-color .18s;
+}
+.style-expand-toggle:hover{background:#edf3f7;border-color:#c9d9e5}
+.style-expand-chevron{font-size:17px;line-height:1;color:#829db5}
+.style-detail-collapse[hidden]{display:none!important}
+.style-detail-collapse{border-top:1px solid #edf1f3}
+.style-monitor-card.is-expanded{border-color:#cbd9e3;box-shadow:0 10px 28px rgba(39,55,68,.075)}
+@media(max-width:480px){.style-expand-toggle{width:calc(100% - 32px);margin:0 16px 13px;padding:10px 12px}}
+</style>
+<style id="style-card-informative-v1">
+.style-progress{flex-wrap:wrap}
+.style-milestone-count{
+  flex:none;padding:5px 9px;border:1px solid #dce7ef;border-radius:20px;
+  background:#f2f6f9;color:#607b91;font-size:10px;font-weight:800;
+  white-space:nowrap
+}
+.style-summary-strip{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;
+  margin:0 20px 13px;padding:9px 10px;
+  border:1px solid #e7edf1;border-radius:13px;background:#f8fafb
+}
+.style-summary-item{display:flex;flex-direction:column;gap:3px;min-width:0}
+.style-summary-item:not(:last-child){border-right:1px solid #e1e8ed}
+.style-summary-item span{font-size:9px;letter-spacing:.5px;font-weight:800;color:#91a0ac}
+.style-summary-item b{font-size:11px;color:#536b80;overflow-wrap:anywhere}
+@media(max-width:480px){
+  .style-summary-strip{margin:0 16px 12px;padding:8px 7px;gap:5px}
+  .style-summary-item span{font-size:8px}
+  .style-summary-item b{font-size:10px}
+  .style-milestone-count{font-size:9px;padding:4px 7px}
+}
+</style>
+
+</body>
 <style id="luxury-navy-champagne-theme">
 :root{
  --lux-navy:#102334;--lux-deep:#091725;--lux-blue:#244B67;--lux-cyan:#56B9C8;
