@@ -330,7 +330,17 @@ html body:has(#statusDetail.show) nav.compact-nav {
 @media(max-width:520px){.priority-item{align-items:flex-start}.priority-item-tags{gap:5px}.priority-chip{font-size:9px;padding:5px 7px}.priority-item-main strong{font-size:13px}}
 </style>
 
-</head><body><div class="wrap"><div class="app-shell"><main class="main-content">
+<style id="app-splash-css">
+#appSplash{position:fixed;inset:0;z-index:2147483000;background:#EAF5FD url(splash-screen.jpg) center/cover no-repeat;display:flex;align-items:flex-end;justify-content:center;transition:opacity .45s ease,visibility .45s ease}
+#appSplash.hide{opacity:0;visibility:hidden;pointer-events:none}
+#appSplash .bar{width:min(62vw,360px);height:7px;border-radius:7px;background:rgba(11,45,107,.14);overflow:hidden;margin-bottom:max(9vh,48px)}
+#appSplash .bar i{display:block;height:100%;width:40%;border-radius:7px;background:#1E73E8;animation:splashbar 1.2s ease-in-out infinite}
+@keyframes splashbar{0%{margin-left:-40%}100%{margin-left:100%}}
+@media (orientation:landscape){#appSplash{background-size:contain}}
+</style>
+</head><body>
+<div id="appSplash" aria-hidden="true"><div class="bar"><i></i></div></div>
+<div class="wrap"><div class="app-shell"><main class="main-content">
 <header class="hero"><div><div class="brand">PRODUCTION READINESS MONITOR</div><h1>GARMENT PRODUCTION TRACKER <span>· CUTTING DRESS 1</span></h1><div style="color:var(--muted);font-size:13px">Production Overview · All Lines</div></div><div class="meta"><div id="clock">—</div><div id="updated">Last update: —</div><div>LIVE · AUTO REFRESH 30 SEC</div></div></header><nav class="compact-nav"><a class="navpill active" href="#" onclick="showOverview();setNavActive(this);return false">⌂ <span>Overview</span></a><div class="navdropdown"><button class="navpill" onclick="toggleNavMenu('monitorMenu')">▦ <span>Monitor</span> ▾</button><div class="navmenu" id="monitorMenu"><a href="#" onclick="openFilterView('ALL');closeNavMenus();return false">All Styles</a><a href="#" onclick="refreshData();closeNavMenus();return false">↻ Refresh Data</a><a href="#" onclick="openStatusView('ATTENTION');closeNavMenus();return false">Follow Up Priority</a><a href="#" onclick="openStatusView('ON TRACK');closeNavMenus();return false">On Track</a><a href="#" onclick="openStatusView('OK');closeNavMenus();return false">Completed · OK</a></div></div><div class="navdropdown"><button class="navpill" onclick="downloadReport();closeNavMenus()">⇩ <span>Download</span></button></div></nav>
 <div id="overviewView">
 <div class="kpis premium-status-kpis"><div class="kpi kpi-total"><div class="label">Total Lines</div><div class="value" id="total">0</div><small>Active production lines</small></div><div class="kpi kpi-ok"><div class="label">Completed · OK</div><div class="value" id="okCount">0</div><small>Milestones completed</small></div><div class="kpi kpi-track"><div class="label">On Track</div><div class="value" id="trackCount">0</div><small>Plan dates available</small></div><div class="kpi kpi-att"><div class="label">Attention</div><div class="value" id="attCount">0</div><small>Requires follow-up</small></div></div>
@@ -551,6 +561,25 @@ function exportRows(data){return data.map(r=>({
 'Remarks':r.remarks
 }))}
 
+
+/* ===== Simpan file laporan: aman untuk APK Android (Capacitor) maupun browser ===== */
+function blobToBase64(blob){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=()=>rej(r.error||new Error('Gagal membaca file'));r.readAsDataURL(blob)})}
+async function saveReportFile(filename,blob){
+  const cap=window.Capacitor;
+  const native=!!(cap&&typeof cap.isNativePlatform==='function'&&cap.isNativePlatform());
+  if(native){
+    const FS=cap.Plugins&&cap.Plugins.Filesystem,SH=cap.Plugins&&cap.Plugins.Share;
+    if(!FS||!SH)throw new Error('Plugin Filesystem/Share belum terpasang di aplikasi. Build ulang APK.');
+    const data=await blobToBase64(blob);
+    const saved=await FS.writeFile({path:filename,data:data,directory:'CACHE'});
+    try{await SH.share({title:filename,text:filename,url:saved.uri,dialogTitle:'Simpan atau bagikan laporan'});}
+    catch(e){if(!/cancel/i.test(String(e&&e.message||e)))throw e;}
+    return;
+  }
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
 async function exportExcel(){
   const data=downloadScoped();
   if(!data.length){alert('Tidak ada data pada pilihan Line yang akan diunduh.');return;}
@@ -575,11 +604,11 @@ async function exportExcel(){
     if(keys.length)ws.autoFilter={from:{row:1,column:1},to:{row:1,column:keys.length}};
     ws.getRow(1).height=30;ws.getRow(1).eachCell(c=>{c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF'+dark}};c.font={name:'Arial',bold:true,color:{argb:'FFFFFFFF'}};c.alignment={vertical:'middle',horizontal:'center',wrapText:true}});
     ws.eachRow((row,n)=>{if(n>1){row.height=22;row.eachCell(c=>{c.font={name:'Arial',size:10};c.alignment={vertical:'middle',horizontal:'center',wrapText:true};if(n%2===0)c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF'+grey}}})}});
-    const buffer=await wb.xlsx.writeBuffer(),blob=new Blob([buffer],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),url=URL.createObjectURL(blob),a=document.createElement('a');
-    a.href=url;a.download='Preproduction_Cutting_'+scopeText.replace(/\s+/g,'_')+'_'+now.toISOString().slice(0,10)+'.xlsx';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);closeDownloadChoice();
+    const buffer=await wb.xlsx.writeBuffer(),blob=new Blob([buffer],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+    await saveReportFile('Preproduction_Cutting_'+scopeText.replace(/\s+/g,'_')+'_'+now.toISOString().slice(0,10)+'.xlsx',blob);closeDownloadChoice();
   }catch(err){console.error('Excel export error:',err);alert('Download Excel gagal: '+(err&&err.message?err.message:'Terjadi kesalahan. Silakan coba kembali.'));}
 }
-function exportPDF(){
+async function exportPDF(){
   const data=downloadScoped();
   if(!data.length){alert('Tidak ada data pada pilihan Line yang akan diunduh.');return;}
   if(!window.jspdf||!window.jspdf.jsPDF){alert('Komponen PDF belum berhasil dimuat. Periksa koneksi internet, lalu buka kembali dashboard dan coba lagi.');return;}
@@ -596,7 +625,7 @@ function exportPDF(){
     doc.addPage('a4','landscape');header('DETAILED MONITORING','Scope: '+scopeText+' | Styles: '+data.length);
     const headers=['Line','Style','Buyer','Qty Order','Nest Pilot','Loading Plan','Loading Actual','Sewing Plan','Sewing Actual','Washing Plan','Washing Actual','PPM Plan','PPM Actual','Pilot Plan','Pilot Actual','Nest Bulk Plan','Nest Bulk Actual','To Cut','PCD Date','PSD Date','Status Produksi','Remarks'];
     doc.autoTable({startY:29,head:[headers],body:data.map(r=>[r.line,r.style,r.buyer,r.qtyOrder,r.release,r.loadP,r.loadA,r.sewP,r.sewA,r.washP,r.washA,r.ppmP,r.ppmA,r.pilotP,r.pilotA,r.bulkP,r.bulkA,r.toCut,r.pcdDate,r.psdDate,r.productionStatus,r.remarks]),styles:{font:'helvetica',fontSize:5.5,cellPadding:1.2,halign:'center',overflow:'linebreak'},headStyles:{fillColor:dark,textColor:[255,255,255],fontSize:5.5},alternateRowStyles:{fillColor:grey},rowPageBreak:'avoid',margin:{left:5,right:5,bottom:12}});
-    doc.save('Preproduction_Cutting_'+scopeText.replace(/\s+/g,'_')+'_'+now.toISOString().slice(0,10)+'.pdf');closeDownloadChoice();
+    await saveReportFile('Preproduction_Cutting_'+scopeText.replace(/\s+/g,'_')+'_'+now.toISOString().slice(0,10)+'.pdf',doc.output('blob'));closeDownloadChoice();
   }catch(err){console.error('PDF export error:',err);alert('Download PDF gagal: '+(err&&err.message?err.message:'Terjadi kesalahan. Silakan coba kembali.'));}
 }
 function linesFor(data){let ls=[...new Set(data.map(r=>String(r.line)))].sort((a,b)=>Number(a)-Number(b));return ls.map(l=>{let d=data.filter(r=>String(r.line)===l);return ['Line '+l,d.length,d.filter(r=>status(r)==='OK').length,d.filter(r=>status(r)==='ON TRACK').length,d.filter(r=>status(r)==='ATTENTION').length,d.length?Math.round(d.reduce((x,r)=>x+progress(r),0)/d.length)+'%':'0%']})}
@@ -1382,6 +1411,18 @@ body{font-family:Inter,Manrope,Arial,sans-serif!important}
 }
 </style>
 
+<script id="app-splash-js">
+(function(){
+  var el=document.getElementById('appSplash');if(!el)return;
+  var t0=Date.now(),done=false;
+  function hide(){if(done)return;done=true;el.classList.add('hide');setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el)},700)}
+  var iv=setInterval(function(){
+    var box=document.getElementById('connection'),loading=!box||/loading/.test(box.className);
+    var age=Date.now()-t0;
+    if((!loading&&age>1500)||age>8000){clearInterval(iv);hide()}
+  },250);
+})();
+</script>
 </body>
 <style id="luxury-navy-champagne-theme">
 :root{
