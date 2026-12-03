@@ -1,4 +1,3 @@
-
 name: Build Cutting Dress 1 APK
 
 on:
@@ -8,6 +7,7 @@ on:
       - "package.json"
       - "capacitor.config.json"
       - ".github/workflows/build-apk.yml"
+      - "scripts/make_android_assets.py"
       - "index.html"
       - "sw.js"
       - "manifest.json"
@@ -16,6 +16,7 @@ on:
       - "icon.svg"
       - "logo-header.png"
       - "splash.png"
+      - "splash-screen.jpg"
 
 jobs:
   build:
@@ -36,6 +37,14 @@ jobs:
           distribution: temurin
           java-version: 21
 
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python packages (untuk ikon & splash)
+        run: pip install pillow numpy
+
       - name: Prepare web files
         run: |
           mkdir -p www
@@ -46,13 +55,16 @@ jobs:
           cp icon-512.png www/
           cp icon.svg www/
           cp logo-header.png www/
-          cp splash.png www/
+          cp splash-screen.jpg www/
 
       - name: Install dependencies
         run: npm install --no-audit --no-fund
 
       - name: Add Android platform
         run: npx cap add android
+
+      - name: Generate app icon and splash screen
+        run: python3 scripts/make_android_assets.py --android-res android/app/src/main/res
 
       - name: Sync Capacitor
         run: npx cap sync android
