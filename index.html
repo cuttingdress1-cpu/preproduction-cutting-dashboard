@@ -27,7 +27,7 @@
 <section class="panel" id="linePerformance"><div class="sectionhead"><h2>Line performance</h2><small>Ketuk line untuk melihat detail</small></div><div class="lines" id="lineCards"></div></section>
 
 </div><section class="panel detail detail-view" id="detail"><div class="detail-header sectionhead"><div><h2 id="detailTitle">Line detail</h2><small>Detailed monitoring</small></div><button class="btn" onclick="closeDetail()">← Overview</button></div><div class="detail-cards" id="detailRows"></div></section><section class="panel detail detail-view" id="statusDetail"><div class="detail-header sectionhead"><div><h2 id="statusDetailTitle">Status detail</h2><small id="statusDetailSubtitle">Style monitoring</small></div><button class="btn" onclick="closeStatusView()">← Overview</button></div><div class="list status-detail-list" id="statusDetailList"></div></section><section class="panel detail detail-view" id="sewingView"><div class="detail-header sectionhead"><div><h2>Run in Sewing</h2><small id="sewSubtitle">Monitoring cutting → sewing</small></div><button class="btn" onclick="showOverview();setNavActive(document.querySelector('.compact-nav .navpill'))">← Overview</button></div>
-<div class="sew-tools"><div class="sew-seg" role="group" aria-label="Filter data"><button type="button" data-m="run" aria-pressed="true">Running</button><button type="button" data-m="all" aria-pressed="false">Semua style</button></div><select id="sewLine" aria-label="Filter line"><option value="all">Semua line</option></select></div>
+<div class="sew-tools"><select id="sewLine" aria-label="Filter line"><option value="all">Semua line</option></select></div>
 <div class="sew-wrap"><table class="sew-table"><thead><tr><th class="stk">Line</th><th>Buyer</th><th>Style</th><th>TIS</th><th class="n">Order</th><th class="n">To Cut</th><th class="n">Cumm Cut</th><th class="n">Blc Cut</th><th class="n">Act Stock Cutting</th><th class="n">Cumm Loading</th><th class="n">Act Stock Sewing</th><th class="n">Cumm Produksi</th></tr></thead><tbody id="sewBody"></tbody><tfoot id="sewFoot"></tfoot></table></div>
 <div class="sew-note" id="sewNote" hidden></div></section>
 <div id="downloadChoice" class="download-modal" onclick="if(event.target===this)closeDownloadChoice()"><div class="download-dialog"><h2>Download Report</h2><p>Select line scope and format</p><label for="downloadScope" style="font-weight:700;font-size:12px">Lines to download</label><select id="downloadScope" class="btn" style="width:100%;padding:12px"><option value="all">All Lines</option><option value="1">Line 1</option><option value="2">Line 2</option><option value="3">Line 3</option><option value="4">Line 4</option><option value="5">Line 5</option><option value="6">Line 6</option><option value="8">Line 8</option><option value="9">Line 9</option><option value="10">Line 10</option><option value="11">Line 11</option><option value="12">Line 12</option><option value="13">Line 13</option><option value="14">Line 14</option><option value="16">Line 16</option><option value="17">Line 17</option><option value="19">Line 19</option><option value="20">Line 20</option></select><button class="btn primary" onclick="exportExcel()">▤ &nbsp;Download Excel</button><button class="btn" onclick="exportPDF()">▧ &nbsp;Download PDF</button><button class="btn cancel" onclick="closeDownloadChoice()">Cancel</button></div></div><div class="connection" id="connection">Connecting to data source…</div><div class="foot">Preproduction Cutting · refresh otomatis 5 menit</div></div>
@@ -844,48 +844,58 @@ box-shadow:inset 0 0 0 1px rgba(255,255,255,.85),0 1px 2px rgba(14,27,51,.05),0 
 .sew-empty{padding:28px 16px!important;text-align:center;color:var(--muted);white-space:normal!important}
 .sew-note{margin:10px 4px 0;font-size:12px;color:var(--muted);line-height:1.45}
 </style>
-<script id="sewing-js">(function(){
- let mode='run';const $=id=>document.getElementById(id);
- const num=v=>{if(v===''||v===null||v===undefined)return null;const t=String(v).replace(/\s/g,'').replace(/\.(?=\d{3}(\D|$))/g,'').replace(',', '.');const n=Number(t);return isFinite(n)?n:null};
+<script id="sewing-js">
+/* ===== LINK FILE 2 (Run in Sewing) =====
+   Tempel link CSV hasil "Publikasikan ke web" dari Google Sheets di antara tanda kutip di bawah ini. */
+const SEWING_CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vSh5uGNUMWcxq1FREHkeIliabGBtVh1gx2vVhNK8KSxh60xuespLBgysrtnOv1E3F4cNKW1KLvB2qSE/pub?gid=716460055&single=true&output=csv';
+(function(){
+ const $=id=>document.getElementById(id);let sewRows=[],sewState='idle',sewErr='',sewTime='';
+ const KEYS={line:['line'],buyer:['buyer'],style:['style'],tis:['tis'],order:['order','qty order'],toCut:['to cut'],cc:['cumm cut','cum cut'],blc:['blc cut','balance cut'],sc:['act stock cutting','stock cutting'],cl:['cumm loading','cum loading'],ss:['act stock sewing','stock sewing'],cp:['cumm produksi','cum produksi','cumm production']};
+ const nz=t=>String(t??'').trim().toLowerCase().replace(/[_\-]/g,' ').replace(/\s+/g,' ');
+ function parseCSV(t){const out=[];let row=[],f='',q=false;t=t.replace(/^﻿/,'');for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){row.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;row.push(f);out.push(row);row=[];f=''}else f+=c}if(f!==''||row.length){row.push(f);out.push(row)}return out}
+ const num=v=>{let t=String(v??'').trim().replace(/\s/g,'');if(!t)return null;if(/^-?\d{1,3}([.,]\d{3})+$/.test(t))t=t.replace(/[.,]/g,'');else t=t.replace(',','.');const n=Number(t);return isFinite(n)?n:null};
  const f=n=>n===null?'—':n.toLocaleString('id-ID');
  const e=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const lkey=l=>(String(l).match(/\d+/g)||['9999']).map(Number);
  const cmpLine=(a,b)=>{const x=lkey(a),y=lkey(b);for(let k=0;k<Math.max(x.length,y.length);k++){const d=(x[k]??-1)-(y[k]??-1);if(d)return d}return String(a).localeCompare(String(b))};
- function row(r){
-  const order=num(r.qtyOrder),toCut=num(r.toCut),cc=num(r.cummCut),cl=num(r.cummLoad),cp=num(r.cummProd);
-  let blc=num(r.blcCut);if(blc===null&&toCut!==null&&cc!==null)blc=toCut-cc;
-  let sc=num(r.stockCut);if(sc===null&&cc!==null&&cl!==null)sc=cc-cl;
-  let ss=num(r.stockSew);if(ss===null&&cl!==null&&cp!==null)ss=cl-cp;
-  return {r,order,toCut,cc,blc,sc,cl,ss,cp};
+ async function load(){
+  if(!SEWING_CSV_URL){sewState='nolink';render();return}
+  sewState='loading';render();
+  try{const res=await fetch(SEWING_CSV_URL+(SEWING_CSV_URL.includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store'});if(!res.ok)throw new Error('HTTP '+res.status);
+   const rows=parseCSV(await res.text());if(!rows.length)throw new Error('File kosong');
+   const head=rows[0].map(nz);const idx={};for(const k in KEYS)idx[k]=head.findIndex(h=>KEYS[k].includes(h));
+   sewRows=rows.slice(1).map(r=>{const o={};for(const k in idx)o[k]=idx[k]<0?'':(r[idx[k]]??'').trim();o.line=o.line.replace(/^line\s*/i,'');return o}).filter(o=>o.line&&o.style).map(o=>{
+    const x={line:o.line,buyer:o.buyer,style:o.style,tis:o.tis,order:num(o.order),toCut:num(o.toCut),cc:num(o.cc),cl:num(o.cl),cp:num(o.cp),blc:num(o.blc),sc:num(o.sc),ss:num(o.ss)};
+    if(x.blc===null&&x.toCut!==null&&x.cc!==null)x.blc=x.toCut-x.cc;
+    if(x.sc===null&&x.cc!==null&&x.cl!==null)x.sc=x.cc-x.cl;
+    if(x.ss===null&&x.cl!==null&&x.cp!==null)x.ss=x.cl-x.cp;return x});
+   sewState='ok';sewTime=new Date().toLocaleTimeString('id-ID');
+  }catch(err){sewState='error';sewErr=err.message}
+  render();
  }
- const running=x=>(x.cl!==null&&x.cl>0)||filled(x.r.sewA)||filled(x.r.loadA);
  function render(){
   const sel=$('sewLine');if(!sel)return;
-  const lines=[...new Set(records.map(r=>r.line))].sort(cmpLine);const cur=sel.value||'all';
+  const lines=[...new Set(sewRows.map(r=>r.line))].sort(cmpLine);const cur=sel.value||'all';
   sel.innerHTML='<option value="all">Semua line</option>'+lines.map(l=>`<option value="${e(l)}">Line ${e(l)}</option>`).join('');sel.value=lines.includes(cur)?cur:'all';
-  let rows=records.map(row);
-  if(mode==='run')rows=rows.filter(running);
-  if(sel.value!=='all')rows=rows.filter(x=>x.r.line===sel.value);
-  rows.sort((a,b)=>cmpLine(a.r.line,b.r.line)||String(a.r.style).localeCompare(String(b.r.style)));
+  let rows=sewRows.slice();if(sel.value!=='all')rows=rows.filter(x=>x.line===sel.value);
+  rows.sort((a,b)=>cmpLine(a.line,b.line)||String(a.style).localeCompare(String(b.style)));
   const cls=v=>v===null?'n muted':v>0?'n pos':v<0?'n neg':'n zero';
-  $('sewBody').innerHTML=rows.length?rows.map(x=>`<tr><td class="stk">${e(x.r.line)}</td><td>${e(x.r.buyer||'—')}</td><td class="style" title="${e(x.r.style)}">${e(x.r.style)}</td><td>${e(x.r.tis||'—')}</td><td class="n">${f(x.order)}</td><td class="n">${f(x.toCut)}</td><td class="n">${f(x.cc)}</td><td class="${cls(x.blc)}">${f(x.blc)}</td><td class="n">${f(x.sc)}</td><td class="n">${f(x.cl)}</td><td class="n">${f(x.ss)}</td><td class="n">${f(x.cp)}</td></tr>`).join('')
-   :`<tr><td colspan="12" class="sew-empty">${mode==='run'?'Belum ada style yang running di sewing. Coba pilih “Semua style”.':'Tidak ada data.'}</td></tr>`;
+  const msg={nolink:'Link File 2 (Run in Sewing) belum dipasang.',loading:'Memuat data Run in Sewing…',error:'Gagal memuat File 2 · '+sewErr}[sewState];
+  $('sewBody').innerHTML=(sewState==='ok'&&rows.length)?rows.map(x=>`<tr><td class="stk">${e(x.line)}</td><td>${e(x.buyer||'—')}</td><td class="style" title="${e(x.style)}">${e(x.style)}</td><td class="n">${e(x.tis||'—')}</td><td class="n">${f(x.order)}</td><td class="n">${f(x.toCut)}</td><td class="n">${f(x.cc)}</td><td class="${cls(x.blc)}">${f(x.blc)}</td><td class="n">${f(x.sc)}</td><td class="n">${f(x.cl)}</td><td class="n">${f(x.ss)}</td><td class="n">${f(x.cp)}</td></tr>`).join('')
+   :`<tr><td colspan="12" class="sew-empty">${msg||'Belum ada data di File 2.'}</td></tr>`;
   const sum=k=>{const v=rows.map(x=>x[k]).filter(v=>v!==null);return v.length?v.reduce((a,b)=>a+b,0):null};
-  $('sewFoot').innerHTML=rows.length?`<tr><td class="stk">Total</td><td></td><td>${rows.length} style</td><td></td>${['order','toCut','cc','blc','sc','cl','ss','cp'].map(k=>`<td class="n">${f(sum(k))}</td>`).join('')}</tr>`:'';
-  $('sewSubtitle').textContent=`${rows.length} style · ${mode==='run'?'sedang running':'semua style'}${sel.value!=='all'?' · Line '+sel.value:''}`;
-  const miss=[['cummCut','Cumm Cut'],['cummLoad','Cumm Loading'],['cummProd','Cumm Produksi'],['tis','TIS']].filter(([k])=>records.length&&!records.some(r=>filled(r[k]))).map(x=>x[1]);
-  const note=$('sewNote');note.hidden=!miss.length;note.textContent=miss.length?'Kolom berikut belum ditemukan di data: '+miss.join(', ')+'. Pastikan judul kolom di spreadsheet sesuai, lalu Refresh Data.':'';
+  $('sewFoot').innerHTML=(sewState==='ok'&&rows.length)?`<tr><td class="stk">Total</td><td></td><td>${rows.length} style</td><td></td>${['order','toCut','cc','blc','sc','cl','ss','cp'].map(k=>`<td class="n">${f(sum(k))}</td>`).join('')}</tr>`:'';
+  $('sewSubtitle').textContent=sewState==='ok'?`${rows.length} style${sel.value!=='all'?' · Line '+sel.value:''} · Update ${sewTime}`:'Data dari File 2 · Run in Sewing';
+  const note=$('sewNote');note.hidden=sewState!=='error';note.textContent=sewState==='error'?'Pastikan File 2 sudah dipublikasikan ke web sebagai CSV dan link-nya benar, lalu klik Refresh Data.':'';
  }
- window.renderSewing=render;
  window.openSewingView=function(){
-  const ov=$('overviewView');ov.classList.add('hide');$('detail').classList.remove('show');$('statusDetail').classList.remove('show');
+  $('overviewView').classList.add('hide');$('detail').classList.remove('show');$('statusDetail').classList.remove('show');
   const nav=document.querySelector('nav.compact-nav');if(nav){nav.hidden=false;nav.style.removeProperty('display')}
-  $('sewingView').classList.add('show');render();window.scrollTo({top:0,behavior:'smooth'});
+  $('sewingView').classList.add('show');if(sewState==='idle'||sewState==='error')load();else render();window.scrollTo({top:0,behavior:'smooth'});
  };
  const hide=()=>{const v=$('sewingView');if(v)v.classList.remove('show')};
  ['showOverview','openStatusView','openFilterView','openLine'].forEach(n=>{const o=window[n];if(typeof o==='function')window[n]=function(){hide();if(n!=='showOverview'){const s=$('navSewing');if(s)s.classList.remove('active')}return o.apply(this,arguments)}});
- const oldR=window.refreshData;window.refreshData=async function(){const res=await oldR.apply(this,arguments);if($('sewingView').classList.contains('show'))render();return res};
- document.addEventListener('click',ev=>{const b=ev.target.closest('.sew-seg button');if(!b)return;mode=b.dataset.m;document.querySelectorAll('.sew-seg button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render()});
+ const oldR=window.refreshData;window.refreshData=async function(){const res=await oldR.apply(this,arguments);load();return res};
  document.addEventListener('change',ev=>{if(ev.target.id==='sewLine')render()});
 })();</script>
 </body></html>
