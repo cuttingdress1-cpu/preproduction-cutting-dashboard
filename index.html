@@ -1,12 +1,33 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#EAF3FF"><meta name="color-scheme" content="light"><title>Preproduction Cutting Monitor · Updated Excel Schema Test Copy</title>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#EAF3FF"><meta name="color-scheme" content="light"><title>Garment Production Tracker</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script><script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script><script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script><script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.5.31/dist/jspdf.plugin.autotable.min.js"></script>
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Cutting Dress 1">
 </head><body>
 <div id="appSplash" aria-hidden="true"><div class="bar"><i></i></div></div>
 <div class="wrap"><div class="app-shell"><main class="main-content">
-<header class="hero" id="heroV7"><div class="hx-top"><div class="hx-eyebrow"><i></i>Production Readiness Monitor</div><div class="hx-crest" aria-hidden="true">CD<b>1</b></div></div><h1 class="hx-title">Garment Production Tracker</h1><div class="hx-sub"><span class="hx-dept">Cutting Dress 1</span><span class="hx-scope">Production Overview · All Lines</span></div><div class="hx-rule"></div><div class="hx-meta"><div class="hx-time"><div id="clockDate" class="hx-date">—</div><div id="clock">—</div></div><div class="hx-live"><span class="hx-dot"></span>Live</div><div id="updated" class="hx-upd">Last update: —</div></div></header><nav class="compact-nav"><a class="navpill active" href="#" onclick="showOverview();setNavActive(this);return false"><b class="nv-ic">⌂</b> <span>Overview</span></a><div class="navdropdown"><button class="navpill" onclick="toggleNavMenu('monitorMenu')"><b class="nv-ic">▦</b> <span>Monitor ▾</span></button><div class="navmenu" id="monitorMenu"><a href="#" onclick="openFilterView('ALL');closeNavMenus();return false">All Styles</a><a href="#" onclick="refreshData();closeNavMenus();return false">↻ Refresh Data</a><a href="#" onclick="openStatusView('ATTENTION');closeNavMenus();return false">Follow Up Priority</a><a href="#" onclick="openStatusView('ON TRACK');closeNavMenus();return false">On Track</a><a href="#" onclick="openStatusView('OK');closeNavMenus();return false">Completed · OK</a></div></div><a class="navpill" id="navSewing" href="#" onclick="openSewingView();setNavActive(this);closeNavMenus();return false"><b class="nv-ic">≋</b> <span>Run in Sewing</span></a><div class="navdropdown"><button class="navpill" onclick="downloadReport();closeNavMenus()"><b class="nv-ic">⇩</b> <span>Download</span></button></div></nav>
+<header class="hero" id="heroV7"><div class="hx-top"><div class="hx-eyebrow"><i></i>Production Readiness Monitor</div><div class="hx-crest" aria-hidden="true">CD<b>1</b></div></div><h1 class="hx-title">Garment Production Tracker</h1><div class="hx-sub"><span class="hx-dept">Cutting Dress 1</span><span class="hx-scope">Production Overview · All Lines</span></div><div class="hx-rule"></div><div class="hx-meta"><div class="hx-time"><div id="clockDate" class="hx-date">—</div><div id="clock">—</div></div><div class="hx-live"><span class="hx-dot"></span>Live</div><div id="updated" class="hx-upd">Last update: —</div></div></header><nav class="compact-nav"><a class="navpill active" href="#" onclick="showOverview();setNavActive(this);return false"><b class="nv-ic">⌂</b> <span>Overview</span></a><div class="navdropdown"><button class="navpill" onclick="toggleNavMenu('monitorMenu')"><b class="nv-ic">▦</b> <span>Monitor ▾</span></button><div class="navmenu" id="monitorMenu"><a href="#" onclick="openFilterView('ALL');closeNavMenus();return false">All Styles</a><a href="#" onclick="refreshData();closeNavMenus();return false">↻ Refresh Data</a><a href="#" onclick="openStatusView('ATTENTION');closeNavMenus();return false">Follow Up Priority</a><a href="#" onclick="openStatusView('ON TRACK');closeNavMenus();return false">On Track</a><a href="#" onclick="openStatusView('OK');closeNavMenus();return false">Completed · OK</a><a href="#" class="menu-input" onclick="openInputView();closeNavMenus();return false">✎ Input Data</a></div></div><a class="navpill" id="navSewing" href="#" onclick="openSewingView();setNavActive(this);closeNavMenus();return false"><b class="nv-ic">≋</b> <span>Run in Sewing</span></a><div class="navdropdown"><button class="navpill" onclick="downloadReport();closeNavMenus()"><b class="nv-ic">⇩</b> <span>Download</span></button></div></nav>
 <div id="overviewView">
 <div class="kpis premium-status-kpis"><div class="kpi kpi-total"><div class="label">Total Lines</div><div class="value" id="total">0</div><small>Active production lines</small></div><div class="kpi kpi-ok"><div class="label">Completed · OK</div><div class="value" id="okCount">0</div><small>Milestones completed</small></div><div class="kpi kpi-track"><div class="label">On Track</div><div class="value" id="trackCount">0</div><small>Plan dates available</small></div><div class="kpi kpi-att"><div class="label">Attention</div><div class="value" id="attCount">0</div><small>Requires follow-up</small></div></div>
 
@@ -26,11 +47,13 @@
 
 <section class="panel" id="linePerformance"><div class="sectionhead"><h2>Line performance</h2><small>Ketuk line untuk melihat detail</small></div><div class="lines" id="lineCards"></div></section>
 
-</div><section class="panel detail detail-view" id="detail"><div class="detail-header sectionhead"><div><h2 id="detailTitle">Line detail</h2><small>Detailed monitoring</small></div><button class="btn" onclick="closeDetail()">← Overview</button></div><div class="detail-cards" id="detailRows"></div></section><section class="panel detail detail-view" id="statusDetail"><div class="detail-header sectionhead"><div><h2 id="statusDetailTitle">Status detail</h2><small id="statusDetailSubtitle">Style monitoring</small></div><button class="btn" onclick="closeStatusView()">← Overview</button></div><div class="list status-detail-list" id="statusDetailList"></div></section><section class="panel detail detail-view" id="sewingView"><div class="detail-header sectionhead"><div><h2>Run in Sewing</h2><small id="sewSubtitle">Monitoring cutting → sewing</small></div><button class="btn" onclick="showOverview();setNavActive(document.querySelector('.compact-nav .navpill'))">← Overview</button></div>
+</div><section class="panel detail detail-view" id="detail"><div class="detail-header sectionhead"><div><h2 id="detailTitle">Line detail</h2><small>Detailed monitoring</small></div><button class="btn" onclick="closeDetail()">← Overview</button></div><div class="detail-cards" id="detailRows"></div></section><section class="panel detail detail-view" id="statusDetail"><div class="detail-header sectionhead"><div><h2 id="statusDetailTitle">Status detail</h2><small id="statusDetailSubtitle">Style monitoring</small></div><button class="btn" onclick="closeStatusView()">← Overview</button></div><div class="list status-detail-list" id="statusDetailList"></div></section><section class="panel detail detail-view" id="inputView"><div class="detail-header sectionhead"><div><h2 id="inTitle">Input Data</h2><small id="inSub">Khusus pengguna berwenang</small></div><button class="btn" id="inBack">← Overview</button></div><div id="inBody"></div></section>
+<div id="inSheet" class="in-modal" hidden><div class="in-dialog" role="dialog" aria-modal="true" aria-labelledby="inFormTitle"><h3 id="inFormTitle">Tambah data</h3><p id="inFormSub"></p><form id="inForm" autocomplete="off"></form><div class="in-actions"><button type="button" class="in-btn ghost" id="inCancel">Batal</button><button type="button" class="in-btn primary" id="inSave">Simpan</button></div></div></div>
+<div id="inToast" class="in-toast" hidden></div><section class="panel detail detail-view" id="sewingView"><div class="detail-header sectionhead"><div><h2>Run in Sewing</h2><small id="sewSubtitle">Monitoring cutting → sewing</small></div><button class="btn" onclick="showOverview();setNavActive(document.querySelector('.compact-nav .navpill'))">← Overview</button></div>
 <div class="sew-tools"><select id="sewLine" aria-label="Filter line"><option value="all">Semua line</option></select></div>
 <div class="sew-wrap"><table class="sew-table"><thead><tr><th class="stk">Line</th><th>Buyer</th><th>Style</th><th>TIS</th><th class="n">Order</th><th class="n">To Cut</th><th class="n">Cumm Cut</th><th class="n">Blc Cut</th><th class="n">Act Stock Cutting</th><th class="n">Cumm Loading</th><th class="n">Act Stock Sewing</th><th class="n">Cumm Produksi</th></tr></thead><tbody id="sewBody"></tbody><tfoot id="sewFoot"></tfoot></table></div>
 <div class="sew-note" id="sewNote" hidden></div></section>
-<div id="downloadChoice" class="download-modal" onclick="if(event.target===this)closeDownloadChoice()"><div class="download-dialog"><h2>Download Report</h2><p>Select line scope and format</p><label for="downloadScope" style="font-weight:700;font-size:12px">Lines to download</label><select id="downloadScope" class="btn" style="width:100%;padding:12px"><option value="all">All Lines</option><option value="1">Line 1</option><option value="2">Line 2</option><option value="3">Line 3</option><option value="4">Line 4</option><option value="5">Line 5</option><option value="6">Line 6</option><option value="8">Line 8</option><option value="9">Line 9</option><option value="10">Line 10</option><option value="11">Line 11</option><option value="12">Line 12</option><option value="13">Line 13</option><option value="14">Line 14</option><option value="16">Line 16</option><option value="17">Line 17</option><option value="19">Line 19</option><option value="20">Line 20</option></select><button class="btn primary" onclick="exportExcel()">▤ &nbsp;Download Excel</button><button class="btn" onclick="exportPDF()">▧ &nbsp;Download PDF</button><button class="btn cancel" onclick="closeDownloadChoice()">Cancel</button></div></div><div class="connection" id="connection">Connecting to data source…</div><div class="foot">Preproduction Cutting · refresh otomatis 5 menit</div></div>
+<div id="downloadChoice" class="download-modal" onclick="if(event.target===this)closeDownloadChoice()"><div class="download-dialog"><h2>Download Report</h2><p>Pilih laporan, line, dan format</p><label for="downloadType" style="font-weight:700;font-size:12px">Laporan</label><select id="downloadType" class="btn" style="width:100%;padding:12px;margin-bottom:12px" onchange="fillDownloadScope()"><option value="detail">Detail Monitoring</option><option value="sewing">Run in Sewing</option></select><label for="downloadScope" style="font-weight:700;font-size:12px">Lines to download</label><select id="downloadScope" class="btn" style="width:100%;padding:12px"><option value="all">All Lines</option><option value="1">Line 1</option><option value="2">Line 2</option><option value="3">Line 3</option><option value="4">Line 4</option><option value="5">Line 5</option><option value="6">Line 6</option><option value="8">Line 8</option><option value="9">Line 9</option><option value="10">Line 10</option><option value="11">Line 11</option><option value="12">Line 12</option><option value="13">Line 13</option><option value="14">Line 14</option><option value="16">Line 16</option><option value="17">Line 17</option><option value="19">Line 19</option><option value="20">Line 20</option></select><button class="btn primary" onclick="downloadExcelChoice()">▤ &nbsp;Download Excel</button><button class="btn" onclick="downloadPdfChoice()">▧ &nbsp;Download PDF</button><button class="btn cancel" onclick="closeDownloadChoice()">Cancel</button></div></div><div class="connection" id="connection">Connecting to data source…</div><div class="foot">Preproduction Cutting · refresh otomatis 5 menit</div></div>
 <script>
 const WORKER_URL='https://cutting-dashboard-api.cuttingdress1.workers.dev/';let records=[];let selectedLine=null;const lineNames=['1','2','3','3A','3B','4','5','6','8','8A','8B','9','10','11','12','11/12','13','13A','13B','14','14A','14B','16','17','19','20','20A','20B'];
 const aliases={
@@ -888,6 +911,7 @@ const SEWING_CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vSh5uGNUMW
   $('sewSubtitle').textContent=sewState==='ok'?`${rows.length} style${sel.value!=='all'?' · Line '+sel.value:''} · Update ${sewTime}`:'Data dari File 2 · Run in Sewing';
   const note=$('sewNote');note.hidden=sewState!=='error';note.textContent=sewState==='error'?'Pastikan File 2 sudah dipublikasikan ke web sebagai CSV dan link-nya benar, lalu klik Refresh Data.':'';
  }
+ window.getSewRows=()=>sewRows.slice().sort((a,b)=>cmpLine(a.line,b.line)||String(a.style).localeCompare(String(b.style)));window.sewCmpLine=cmpLine;window.sewEnsure=async()=>{if(sewState!=='ok')await load();return sewState};
  window.openSewingView=function(){
   $('overviewView').classList.add('hide');$('detail').classList.remove('show');$('statusDetail').classList.remove('show');
   const nav=document.querySelector('nav.compact-nav');if(nav){nav.hidden=false;nav.style.removeProperty('display')}
@@ -898,4 +922,238 @@ const SEWING_CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vSh5uGNUMW
  const oldR=window.refreshData;window.refreshData=async function(){const res=await oldR.apply(this,arguments);load();return res};
  document.addEventListener('change',ev=>{if(ev.target.id==='sewLine')render()});
 })();</script>
+<script id="download-sewing-js">
+(function(){
+ const $=id=>document.getElementById(id);
+ const cmp=(a,b)=>window.sewCmpLine(a,b);
+ window.fillDownloadScope=function(){
+  const type=$('downloadType').value,sel=$('downloadScope'),cur=sel.value;
+  const src=type==='sewing'?window.getSewRows():records;
+  const lines=[...new Set(src.map(r=>String(r.line).trim()).filter(Boolean))].sort(cmp);
+  sel.innerHTML='<option value="all">All Lines</option>'+lines.map(l=>`<option value="${l.replace(/"/g,'&quot;')}">Line ${l}</option>`).join('');
+  sel.value=lines.includes(cur)?cur:'all';
+ };
+ window.downloadReport=async function(){
+  const onSew=$('sewingView')&&$('sewingView').classList.contains('show');
+  $('downloadType').value=onSew?'sewing':'detail';
+  if(onSew)await window.sewEnsure();
+  fillDownloadScope();$('downloadChoice').classList.add('show');
+ };
+ document.addEventListener('change',async e=>{if(e.target.id==='downloadType'&&e.target.value==='sewing'){await window.sewEnsure();fillDownloadScope()}});
+ const sewScoped=()=>{const v=$('downloadScope').value||'all';return window.getSewRows().filter(r=>v==='all'||r.line===v)};
+ const stamp=()=>new Date().toISOString().slice(0,10);
+ const COLS=[['Line','line'],['Buyer','buyer'],['Style','style'],['TIS','tis'],['Order','order'],['To Cut','toCut'],['Cumm Cut','cc'],['Blc Cut','blc'],['Act Stock Cutting','sc'],['Cumm Loading','cl'],['Act Stock Sewing','ss'],['Cumm Produksi','cp']];
+ const NUMK=['order','toCut','cc','blc','sc','cl','ss','cp'];
+ const sum=(d,k)=>d.reduce((a,r)=>a+(r[k]??0),0);
+ const tisVal=v=>{const n=Number(String(v).replace(',','.'));return v!==''&&isFinite(n)?n:(v||'')};
+ window.downloadExcelChoice=()=>$('downloadType').value==='sewing'?exportSewExcel():exportExcel();
+ window.downloadPdfChoice=()=>$('downloadType').value==='sewing'?exportSewPDF():exportPDF();
+ async function exportSewExcel(){
+  if(await window.sewEnsure()!=='ok'){alert('Data Run in Sewing belum berhasil dimuat. Periksa link File 2, lalu coba lagi.');return}
+  const data=sewScoped();if(!data.length){alert('Tidak ada data Run in Sewing pada pilihan Line ini.');return}
+  if(!window.ExcelJS){alert('Komponen Excel belum berhasil dimuat. Periksa koneksi internet, lalu coba lagi.');return}
+  try{
+   const scope=downloadScopeLabel(),now=new Date(),wb=new ExcelJS.Workbook();wb.creator='Garment Production Tracker';wb.created=now;
+   const ws=wb.addWorksheet('Run in Sewing',{pageSetup:{orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0,paperSize:9}});
+   const navy='FF0E1B33',gold='FF8A6D32',grey='FFF3F7FD',n=COLS.length;
+   ws.columns=COLS.map(([h,k])=>({key:k,width:k==='style'?34:k==='buyer'?16:k==='line'?8:k==='tis'?8:h.length>12?18:13}));
+   ws.mergeCells(1,1,1,n);Object.assign(ws.getCell('A1'),{value:'RUN IN SEWING · CUTTING DRESS 1'});ws.getCell('A1').font={name:'Arial',bold:true,size:15,color:{argb:'FFFFFFFF'}};ws.getCell('A1').fill={type:'pattern',pattern:'solid',fgColor:{argb:navy}};ws.getCell('A1').alignment={horizontal:'center',vertical:'middle'};ws.getRow(1).height=30;
+   ws.mergeCells(2,1,2,n);ws.getCell('A2').value='Scope: '+scope+'  |  '+data.length+' style  |  Generated: '+now.toLocaleString('id-ID');ws.getCell('A2').font={name:'Arial',italic:true,size:9,color:{argb:'FF687784'}};ws.getCell('A2').alignment={horizontal:'center'};
+   const hr=ws.getRow(4);COLS.forEach(([h],i)=>{const c=hr.getCell(i+1);c.value=h;c.font={name:'Arial',bold:true,size:10,color:{argb:'FFFFFFFF'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:['blc','sc','ss'].includes(COLS[i][1])?gold:navy}};c.alignment={horizontal:'center',vertical:'middle',wrapText:true}});hr.height=30;
+   const first=5;
+   data.forEach((r,j)=>{const row=ws.getRow(first+j);COLS.forEach(([h,k],i)=>{const c=row.getCell(i+1);c.value=k==='tis'?tisVal(r.tis):NUMK.includes(k)?r[k]:(r[k]||'');c.font={name:'Arial',size:10,bold:k==='style'};if(NUMK.includes(k))c.numFmt='#,##0;[Red]-#,##0;0';c.alignment={vertical:'middle',horizontal:NUMK.includes(k)||k==='tis'?'right':k==='line'?'center':'left'};if(j%2)c.fill={type:'pattern',pattern:'solid',fgColor:{argb:grey}}})});
+   const last=first+data.length-1,tr=ws.getRow(last+1);tr.getCell(1).value='TOTAL';tr.getCell(3).value=data.length+' style';
+   COLS.forEach(([h,k],i)=>{const c=tr.getCell(i+1);if(NUMK.includes(k)){const L=ws.getColumn(i+1).letter;c.value={formula:`SUM(${L}${first}:${L}${last})`,result:sum(data,k)};c.numFmt='#,##0;[Red]-#,##0;0'}c.font={name:'Arial',bold:true,size:10};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFE6ECF5'}};c.border={top:{style:'thin',color:{argb:navy}}};if(NUMK.includes(k))c.alignment={horizontal:'right'}});
+   ws.views=[{state:'frozen',xSplit:3,ySplit:4}];ws.autoFilter={from:{row:4,column:1},to:{row:4,column:n}};
+   const buf=await wb.xlsx.writeBuffer();
+   await saveReportFile('Run_in_Sewing_'+scope.replace(/\W+/g,'_')+'_'+stamp()+'.xlsx',new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));closeDownloadChoice();
+  }catch(err){console.error(err);alert('Download Excel gagal: '+(err&&err.message||err))}
+ }
+ async function exportSewPDF(){
+  if(await window.sewEnsure()!=='ok'){alert('Data Run in Sewing belum berhasil dimuat. Periksa link File 2, lalu coba lagi.');return}
+  const data=sewScoped();if(!data.length){alert('Tidak ada data Run in Sewing pada pilihan Line ini.');return}
+  if(!window.jspdf||!window.jspdf.jsPDF){alert('Komponen PDF belum berhasil dimuat. Periksa koneksi internet, lalu coba lagi.');return}
+  try{
+   const doc=new window.jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'a4'}),scope=downloadScopeLabel(),now=new Date();
+   const navy=[14,27,51],gold=[138,109,50],grey=[243,247,253],f=v=>v===null||v===undefined?'—':Number(v).toLocaleString('id-ID');
+   doc.setFillColor(...navy);doc.rect(0,0,297,20,'F');doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(14);doc.text('RUN IN SEWING · CUTTING DRESS 1',14,12.5);
+   doc.setFontSize(8);doc.setFont('helvetica','normal');doc.text('Generated: '+now.toLocaleString('id-ID'),283,12.5,{align:'right'});
+   const kp=[['STYLE',data.length],['TOTAL ORDER',sum(data,'order')],['CUMM CUT',sum(data,'cc')],['BLC CUT',sum(data,'blc')],['CUMM LOADING',sum(data,'cl')],['CUMM PRODUKSI',sum(data,'cp')]];
+   let x=14;const w=(297-28-5*4)/6;kp.forEach(([l,v])=>{doc.setFillColor(...grey);doc.roundedRect(x,26,w,16,2,2,'F');doc.setTextColor(...gold);doc.setFont('helvetica','bold');doc.setFontSize(6.5);doc.text(l,x+3,31);doc.setTextColor(...navy);doc.setFontSize(12);doc.text(f(v),x+3,38.5);x+=w+4});
+   doc.setTextColor(104,119,132);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.text('Scope: '+scope,14,48);
+   const body=data.map(r=>COLS.map(([h,k])=>NUMK.includes(k)?f(r[k]):(r[k]||'—')));
+   const foot=[COLS.map(([h,k],i)=>i===0?'TOTAL':k==='style'?data.length+' style':NUMK.includes(k)?f(sum(data,k)):'')];
+   doc.autoTable({startY:51,head:[COLS.map(c=>c[0])],body,foot,showFoot:'lastPage',theme:'grid',
+    styles:{font:'helvetica',fontSize:7.2,cellPadding:1.8,lineColor:[220,227,236],lineWidth:.1,textColor:navy,valign:'middle'},
+    headStyles:{fillColor:navy,textColor:255,fontStyle:'bold',halign:'center'},footStyles:{fillColor:[230,236,245],textColor:navy,fontStyle:'bold'},
+    alternateRowStyles:{fillColor:grey},columnStyles:Object.fromEntries(COLS.map(([h,k],i)=>[i,NUMK.includes(k)||k==='tis'?{halign:'right'}:k==='line'?{halign:'center',fontStyle:'bold'}:k==='style'?{cellWidth:52,fontStyle:'bold'}:{}])),
+    didParseCell:d=>{if(d.section==='head'&&['blc','sc','ss'].includes(COLS[d.column.index][1]))d.cell.styles.fillColor=gold;if(d.section!=='head'&&COLS[d.column.index][1]!=='tis'&&NUMK.includes(COLS[d.column.index][1])&&String(d.cell.raw).startsWith('-'))d.cell.styles.textColor=[200,40,40];if(d.section==='foot'&&NUMK.includes(COLS[d.column.index][1]))d.cell.styles.halign='right'},
+    didDrawPage:d=>{doc.setFontSize(7);doc.setTextColor(140);doc.text('Garment Production Tracker · Cutting Dress 1',14,203);doc.text('Hal. '+doc.internal.getNumberOfPages(),283,203,{align:'right'})},margin:{left:14,right:14,bottom:12}});
+   await saveReportFile('Run_in_Sewing_'+scope.replace(/\W+/g,'_')+'_'+stamp()+'.pdf',doc.output('blob'));closeDownloadChoice();
+  }catch(err){console.error(err);alert('Download PDF gagal: '+(err&&err.message||err))}
+ }
+})();
+</script>
+<script id="app-update-js">
+/* ===== VERSI APLIKASI =====
+   Setiap kali mengubah file ini, ganti angka versi di bawah (misal 2026.12.04-2).
+   Pengguna yang sedang membuka aplikasi akan melihat tombol "Versi baru tersedia". */
+const APP_VERSION='2026.12.05-1';
+(function(){
+ if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+ const bar=document.createElement('button');bar.id='updateBar';bar.type='button';bar.hidden=true;bar.textContent='✦ Versi baru tersedia — ketuk untuk memperbarui';
+ bar.onclick=()=>{location.reload()};document.body.appendChild(bar);
+ async function check(){if(location.protocol==='file:')return;try{const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/const APP_VERSION='([^']+)'/);if(m&&m[1]!==APP_VERSION)bar.hidden=false}catch(e){}}
+ setInterval(check,300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
+})();
+</script>
+<style id="app-update-css">
+#updateBar{position:fixed;z-index:10000;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translateX(-50%);max-width:calc(100% - 32px);padding:12px 18px;border:1px solid rgba(233,211,163,.45);border-radius:99px;background:#0E1B33;color:#F1DFB4;font:700 13px Inter,sans-serif;box-shadow:0 12px 30px -8px rgba(14,27,51,.5);cursor:pointer;animation:pageIn .3s ease both}
+#updateBar[hidden]{display:none}
+@media(min-width:900px){.compact-nav{max-width:640px!important}}
+</style>
+<style id="input-css">
+.navmenu a.menu-input{border-top:1px solid var(--line);color:var(--brand);font-weight:700}
+#inputView .in-card{margin:0 auto;max-width:440px;padding:26px 22px;border:1px solid var(--line);border-radius:22px;background:var(--surface);box-shadow:var(--shadow);text-align:center}
+.in-lock{width:56px;height:56px;margin:0 auto 14px;display:grid;place-items:center;border-radius:18px;background:linear-gradient(150deg,#16294A,#0B1628);color:#E9D3A3;font-size:24px;box-shadow:0 8px 18px -6px rgba(11,22,40,.5)}
+.in-card h3{margin:0 0 4px;font:800 19px 'Plus Jakarta Sans',Inter,sans-serif;color:var(--ink)}
+.in-card p{margin:0 0 16px;color:var(--muted);font-size:13.5px}
+.in-input{width:100%;height:48px;padding:0 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);font:500 15px Inter,sans-serif;box-sizing:border-box}
+.in-input:focus{outline:2px solid var(--brand);outline-offset:1px}
+.in-input[readonly]{background:#F3F6FA;color:var(--muted)}
+.in-btn{min-height:46px;padding:0 18px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:700 14px Inter,sans-serif;cursor:pointer}
+.in-btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.in-btn.danger{color:var(--att);border-color:rgba(229,72,77,.3)}
+.in-btn.ghost{background:transparent;border-color:transparent;color:var(--muted)}
+.in-btn:disabled{opacity:.55;cursor:wait}
+.in-card .in-btn{width:100%;margin-top:12px}
+.in-err{min-height:18px;margin-top:10px;color:var(--att);font-size:13px;font-weight:600}
+.in-files{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.in-file{display:flex;gap:14px;align-items:center;padding:18px;border:1px solid var(--line);border-radius:20px;background:var(--surface);box-shadow:var(--shadow);cursor:pointer;text-align:left;font:inherit;color:inherit}
+.in-file:hover{border-color:var(--brand)}
+.in-file b{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:14px;background:var(--brand-soft);color:var(--brand);font:800 15px 'Plus Jakarta Sans',Inter}
+.in-file strong{display:block;font-size:15.5px;color:var(--ink)}.in-file small{color:var(--muted);font-size:12.5px}
+.in-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+.in-bar .in-input{flex:1;min-width:160px;height:44px}
+.in-bar .in-btn{min-height:44px}
+.in-list{display:grid;gap:8px}
+.in-row{display:flex;gap:10px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.in-row .tx{flex:1;min-width:0}
+.in-row .tx strong{display:block;font-size:14px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.in-row .tx small{color:var(--muted);font-size:12px}
+.in-row .in-btn{min-height:38px;padding:0 12px;font-size:13px}
+.in-empty{padding:26px;text-align:center;color:var(--muted)}
+.in-modal{position:fixed;inset:0;z-index:9998;display:flex;align-items:flex-end;justify-content:center;background:rgba(18,35,61,.38)}
+.in-modal[hidden]{display:none}
+.in-dialog{width:100%;max-width:560px;max-height:88vh;display:flex;flex-direction:column;padding:18px 18px calc(16px + var(--safe-b));border-radius:24px 24px 0 0;background:var(--surface);animation:sheet .3s var(--ease)}
+@media(min-width:700px){.in-modal{align-items:center}.in-dialog{border-radius:24px}}
+.in-dialog h3{margin:0;font:800 18px 'Plus Jakarta Sans',Inter;color:var(--ink)}
+.in-dialog p{margin:2px 0 12px;color:var(--muted);font-size:12.5px}
+#inForm{overflow:auto;display:grid;gap:10px;padding:2px 2px 8px;grid-template-columns:1fr 1fr}
+#inForm label{display:block;font:700 11px Inter;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+#inForm .full{grid-column:1/-1}
+#inForm .auto{font-weight:600;text-transform:none;letter-spacing:0;color:var(--gold,#8A6D32)}
+.in-actions{display:flex;gap:10px;justify-content:flex-end;padding-top:10px;border-top:1px solid var(--line)}
+.in-actions .in-btn{flex:1}
+.in-toast{position:fixed;z-index:10001;left:50%;bottom:calc(96px + var(--safe-b));transform:translateX(-50%);max-width:calc(100% - 32px);padding:12px 18px;border-radius:14px;background:#0E1B33;color:#fff;font:600 13.5px Inter;box-shadow:0 12px 28px -8px rgba(14,27,51,.5)}
+.in-toast.err{background:#B42318}
+</style>
+<script id="input-js">
+/* ===== LINK INPUT DATA (Google Apps Script) =====
+   Tempel URL Web App Apps Script (berakhiran /exec) di antara tanda kutip. */
+const INPUT_API_URL='';
+(function(){
+ const $=id=>document.getElementById(id);
+ const e=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const N=s=>String(s??'').trim().toUpperCase().replace(/[_\-]/g,' ').replace(/\s+/g,' ');
+ const FILES={'1':{name:'File 1 · Detail Monitoring',short:'Detail Monitoring'},'2':{name:'File 2 · Run in Sewing',short:'Run in Sewing'}};
+ let pw='',file=null,data=null,q='',editing=null;
+ try{pw=sessionStorage.getItem('cd1pw')||''}catch(_){}
+ async function api(body){
+  if(!INPUT_API_URL)throw new Error('Link Input Data (Apps Script) belum dipasang.');
+  const r=await fetch(INPUT_API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({password:pw},body))});
+  const j=await r.json();
+  if(j.auth===false){pw='';try{sessionStorage.removeItem('cd1pw')}catch(_){};}
+  if(!j.ok)throw new Error(j.error||'Gagal');return j;
+ }
+ let tt;function toast(m,err){const t=$('inToast');t.textContent=m;t.className='in-toast'+(err?' err':'');t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,3200)}
+ function setHead(t,sub,back){$('inTitle').textContent=t;$('inSub').textContent=sub;const b=$('inBack');b.textContent=back[0];b.onclick=back[1]}
+ const toOverview=['← Overview',()=>{showOverview();setNavActive(document.querySelector('.compact-nav .navpill'))}];
+ function viewLogin(msg){
+  setHead('Input Data','Khusus pengguna berwenang',toOverview);
+  $('inBody').innerHTML=`<form class="in-card" id="inLogin"><div class="in-lock">🔒</div><h3>Masukkan password</h3><p>Untuk menambah, mengubah, dan menghapus data di spreadsheet.</p><input class="in-input" type="password" id="inPw" placeholder="Password" autocomplete="current-password" required><button class="in-btn primary" id="inGo">Masuk</button><div class="in-err" id="inErr">${e(msg||'')}</div></form>`;
+  $('inLogin').onsubmit=async ev=>{ev.preventDefault();const b=$('inGo');b.disabled=true;b.textContent='Memeriksa…';pw=$('inPw').value;
+   try{await api({action:'login'});try{sessionStorage.setItem('cd1pw',pw)}catch(_){};viewFiles()}catch(er){$('inErr').textContent=er.message;b.disabled=false;b.textContent='Masuk'}};
+  setTimeout(()=>{const i=$('inPw');if(i)i.focus()},50);
+ }
+ function viewFiles(){
+  file=null;data=null;
+  setHead('Input Data','Pilih file yang akan diubah',toOverview);
+  $('inBody').innerHTML=`<div class="in-files">${Object.entries(FILES).map(([k,f])=>`<button type="button" class="in-file" data-f="${k}"><b>${k}</b><span><strong>${e(f.short)}</strong><small>Spreadsheet File ${k}</small></span></button>`).join('')}</div><div style="text-align:center;margin-top:16px"><button type="button" class="in-btn ghost" id="inOut">Keluar (kunci kembali)</button></div>`;
+  document.querySelectorAll('.in-file').forEach(b=>b.onclick=()=>openFile(b.dataset.f));
+  $('inOut').onclick=()=>{pw='';try{sessionStorage.removeItem('cd1pw')}catch(_){};viewLogin()};
+ }
+ async function openFile(k){
+  file=k;q='';setHead(FILES[k].short,'Memuat data…',['← Pilih file',viewFiles]);
+  $('inBody').innerHTML='<div class="in-empty">Memuat data dari spreadsheet…</div>';
+  try{data=await api({action:'list',file:k});renderList()}catch(er){if(!pw)return viewLogin(er.message);$('inBody').innerHTML=`<div class="in-empty">${e(er.message)}<br><br><button class="in-btn" id="inRetry">Coba lagi</button></div>`;$('inRetry').onclick=()=>openFile(k)}
+ }
+ const col=name=>data.headers.findIndex(h=>N(h)===name);
+ function renderList(){
+  const iL=col('LINE'),iS=col('STYLE'),iB=col('BUYER');
+  const lk=l=>(String(l).match(/\d+/g)||['9999']).map(Number);
+  const cmp=(a,b)=>{const x=lk(a),y=lk(b);for(let k=0;k<Math.max(x.length,y.length);k++){const d=(x[k]??-1)-(y[k]??-1);if(d)return d}return 0};
+  let rows=data.rows.slice().sort((a,b)=>cmp(a.values[iL],b.values[iL])||a.row-b.row);
+  const qq=q.toLowerCase();if(qq)rows=rows.filter(r=>r.values.join(' ').toLowerCase().includes(qq));
+  setHead(FILES[file].short,`${data.rows.length} baris data · Spreadsheet File ${file}`,['← Pilih file',viewFiles]);
+  $('inBody').innerHTML=`<div class="in-bar"><input class="in-input" id="inQ" type="search" placeholder="Cari line, style, buyer…" value="${e(q)}"><button type="button" class="in-btn" id="inReload" title="Muat ulang">↻</button><button type="button" class="in-btn primary" id="inAdd">＋ Tambah data</button></div>
+  <div class="in-list">${rows.length?rows.map(r=>`<div class="in-row"><div class="tx"><strong>${e(iS>=0?r.values[iS]:'Baris '+r.row)}</strong><small>${iL>=0?'Line '+e(r.values[iL]):''}${iB>=0&&r.values[iB]?' · '+e(r.values[iB]):''} · baris ${r.row}</small></div><button type="button" class="in-btn" data-ed="${r.row}">Edit</button><button type="button" class="in-btn danger" data-del="${r.row}">Hapus</button></div>`).join(''):'<div class="in-empty">Tidak ada data.</div>'}</div>`;
+  const qi=$('inQ');qi.oninput=()=>{q=qi.value;const pos=qi.selectionStart;renderList();const n=$('inQ');n.focus();try{n.setSelectionRange(pos,pos)}catch(_){}};
+  $('inReload').onclick=()=>openFile(file);$('inAdd').onclick=()=>openForm(null);
+  document.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>openForm(data.rows.find(r=>r.row==b.dataset.ed)));
+  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>del(data.rows.find(r=>r.row==b.dataset.del)));
+ }
+ const keysOf=r=>{const o={};['LINE','STYLE'].forEach(k=>{const i=col(k);if(i>=0)o[k]=r.values[i]});return o};
+ function openForm(r){
+  editing=r;const lines=[...new Set(data.rows.map(x=>x.values[col('LINE')]).filter(Boolean))];
+  $('inFormTitle').textContent=r?'Edit data':'Tambah data';
+  $('inFormSub').textContent=r?`${FILES[file].short} · baris ${r.row}`:`${FILES[file].short} · baris baru`;
+  $('inForm').innerHTML=data.headers.map((h,i)=>{
+   const auto=data.formulaCols[i],val=r?r.values[i]:'',sample=(data.rows.find(x=>x.values[i])||{values:[]}).values[i]||'';
+   const nm=N(h),wide=['STYLE','REMARKS','REMARK','BUYER'].includes(nm)?' full':'';
+   const numeric=!auto&&data.rows.length&&data.rows.filter(x=>x.values[i]).every(x=>/^-?[\d.,]+$/.test(x.values[i]));
+   return `<div class="${wide.trim()}"><label for="f${i}">${e(h)}${auto?' <span class="auto">· otomatis</span>':''}</label><input class="in-input" id="f${i}" data-i="${i}" value="${e(val)}" ${auto?'readonly tabindex="-1"':''} ${numeric?'inputmode="decimal"':''} ${nm==='LINE'?'list="inLines"':''} placeholder="${auto?'Dihitung otomatis':e(sample?'contoh: '+sample:'')}"></div>`}).join('')+`<datalist id="inLines">${lines.map(l=>`<option value="${e(l)}">`).join('')}</datalist>`;
+  $('inSheet').hidden=false;setTimeout(()=>{const f=$('inForm').querySelector('input:not([readonly])');if(f)f.focus()},60);
+ }
+ function closeForm(){$('inSheet').hidden=true;editing=null}
+ async function save(){
+  const out={};let changed=0;
+  $('inForm').querySelectorAll('input[data-i]').forEach(inp=>{const i=+inp.dataset.i;if(data.formulaCols[i])return;const v=inp.value.trim();if(!editing||v!==String(editing.values[i]).trim()){out[data.headers[i]]=v;changed++}});
+  if(!editing){const iL=col('LINE'),iS=col('STYLE');if((iL>=0&&!out[data.headers[iL]])||(iS>=0&&!out[data.headers[iS]])){toast('LINE dan STYLE wajib diisi',true);return}}
+  if(editing&&!changed){closeForm();return}
+  const b=$('inSave');b.disabled=true;b.textContent='Menyimpan…';
+  try{const j=await api(editing?{action:'update',file,row:editing.row,expect:keysOf(editing),data:out}:{action:'add',file,data:out});closeForm();toast('✓ '+j.msg);await openFile(file);afterWrite()}
+  catch(er){toast(er.message,true);if(!pw){closeForm();viewLogin(er.message)}}
+  finally{b.disabled=false;b.textContent='Simpan'}
+ }
+ async function del(r){
+  const iS=col('STYLE'),iL=col('LINE');
+  if(!confirm(`Hapus data ini dari spreadsheet?\n\nLine ${iL>=0?r.values[iL]:''} · ${iS>=0?r.values[iS]:''}\n\nTindakan ini tidak bisa dibatalkan.`))return;
+  try{const j=await api({action:'delete',file,row:r.row,expect:keysOf(r)});toast('✓ '+j.msg);await openFile(file);afterWrite()}
+  catch(er){toast(er.message,true);if(!pw)viewLogin(er.message)}
+ }
+ function afterWrite(){try{refreshData()}catch(_){}}
+ $('inCancel').onclick=closeForm;$('inSave').onclick=save;
+ $('inSheet').addEventListener('click',ev=>{if(ev.target.id==='inSheet')closeForm()});
+ $('inForm').addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();save()}});
+ window.openInputView=function(){
+  ['overviewView'].forEach(id=>$(id).classList.add('hide'));['detail','statusDetail','sewingView'].forEach(id=>{const v=$(id);if(v)v.classList.remove('show')});
+  const nav=document.querySelector('nav.compact-nav');if(nav){nav.hidden=false;nav.style.removeProperty('display')}
+  setNavActive(document.querySelector('.navdropdown .navpill'));
+  $('inputView').classList.add('show');pw?viewFiles():viewLogin();window.scrollTo({top:0,behavior:'smooth'});
+ };
+ const hide=()=>{$('inputView').classList.remove('show');closeForm()};
+ ['showOverview','openStatusView','openFilterView','openLine','openSewingView'].forEach(n=>{const o=window[n];if(typeof o==='function')window[n]=function(){hide();return o.apply(this,arguments)}});
+})();
+</script>
 </body></html>

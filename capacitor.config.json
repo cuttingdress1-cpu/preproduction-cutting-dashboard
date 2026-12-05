@@ -2,6 +2,10 @@
   "appId": "com.cuttingdress1.preproduction",
   "appName": "Cutting Dress 1",
   "webDir": "www",
+  "server": {
+    "url": "https://cuttingdress1-cpu.github.io/preproduction-cutting-dashboard/",
+    "cleartext": false
+  },
   "plugins": {
     "SplashScreen": {
       "launchShowDuration": 1500,
