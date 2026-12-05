@@ -984,7 +984,7 @@ const SEWING_CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vSh5uGNUMW
 /* ===== VERSI APLIKASI =====
    Setiap kali mengubah file ini, ganti angka versi di bawah (misal 2026.12.04-2).
    Pengguna yang sedang membuka aplikasi akan melihat tombol "Versi baru tersedia". */
-const APP_VERSION='2026.12.05-3';
+const APP_VERSION='2026.12.06-1';
 (function(){
  if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
  const bar=document.createElement('button');bar.id='updateBar';bar.type='button';bar.hidden=true;bar.textContent='✦ Versi baru tersedia — ketuk untuk memperbarui';
@@ -1059,10 +1059,13 @@ const INPUT_API_URL='https://script.google.com/macros/s/AKfycbzQOdm416C76yS2O6Kf
  const N=s=>String(s??'').trim().toUpperCase().replace(/[_\-]/g,' ').replace(/\s+/g,' ');
  const FILES={'1':{name:'File 1 · Detail Monitoring',short:'Detail Monitoring'},'2':{name:'File 2 · Run in Sewing',short:'Run in Sewing'}};
  let pw='',file=null,data=null,q='',editing=null;
+ const DEVICE=(()=>{let id='';try{id=localStorage.getItem('cd1dev')||''}catch(_){};if(!id){id=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now()).replace(/-/g,'').slice(0,20);try{localStorage.setItem('cd1dev',id)}catch(_){}}
+  const ua=navigator.userAgent,os=/iPhone|iPad/.test(ua)?'iPhone':/Android/.test(ua)?'Android':/Windows/.test(ua)?'Windows':/Mac/.test(ua)?'Mac':'Perangkat';
+  const app=window.Capacitor?'Aplikasi':(window.matchMedia&&matchMedia('(display-mode: standalone)').matches?'Aplikasi web':'Browser');return {id,name:os+' · '+app}})();
  try{pw=sessionStorage.getItem('cd1pw')||''}catch(_){}
  async function api(body){
   if(!INPUT_API_URL)throw new Error('Link Input Data (Apps Script) belum dipasang.');
-  const r=await fetch(INPUT_API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({password:pw},body))});
+  const r=await fetch(INPUT_API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({password:pw,device:DEVICE},body))});
   const j=await r.json();
   if(j.auth===false){pw='';try{sessionStorage.removeItem('cd1pw')}catch(_){};}
   if(!j.ok)throw new Error(j.error||'Gagal');return j;
