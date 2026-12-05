@@ -984,7 +984,7 @@ const SEWING_CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vSh5uGNUMW
 /* ===== VERSI APLIKASI =====
    Setiap kali mengubah file ini, ganti angka versi di bawah (misal 2026.12.04-2).
    Pengguna yang sedang membuka aplikasi akan melihat tombol "Versi baru tersedia". */
-const APP_VERSION='2026.12.05-1';
+const APP_VERSION='2026.12.05-2';
 (function(){
  if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
  const bar=document.createElement('button');bar.id='updateBar';bar.type='button';bar.hidden=true;bar.textContent='✦ Versi baru tersedia — ketuk untuk memperbarui';
@@ -1047,7 +1047,7 @@ const APP_VERSION='2026.12.05-1';
 <script id="input-js">
 /* ===== LINK INPUT DATA (Google Apps Script) =====
    Tempel URL Web App Apps Script (berakhiran /exec) di antara tanda kutip. */
-const INPUT_API_URL='';
+const INPUT_API_URL='https://script.google.com/macros/s/AKfycbzQOdm416C76yS2O6KfyEF8GJoHI8oQRUomZRDwDl4ToJytN5ZgUghbqkGE_Vstz8-_/exec';
 (function(){
  const $=id=>document.getElementById(id);
  const e=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
