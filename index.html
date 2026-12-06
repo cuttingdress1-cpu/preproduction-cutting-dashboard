@@ -113,6 +113,9 @@ function getDatePriority(r){
   if(days<=5)return {rank:4,label:`MEDIUM · ${dateLabel}`,cls:'priority-medium',date:pcd,days};
   return {rank:5,label:`LOW · ${dateLabel}`,cls:'priority-low',date:pcd,days};
 }
+function cmpLineNat(a,b){const k=x=>(String(x??'').match(/\d+|[^\d\s]+/g)||[]).map(t=>/^\d/.test(t)?+t:t.toUpperCase());const x=k(a),y=k(b);for(let i=0;i<Math.max(x.length,y.length);i++){const p=x[i],q=y[i];if(p===undefined)return -1;if(q===undefined)return 1;if(p===q)continue;if(typeof p==='number'&&typeof q==='number')return p-q;if(typeof p==='number')return -1;if(typeof q==='number')return 1;return p<q?-1:1}return 0}
+function sortByPSD(arr){return arr.slice().sort((a,b)=>{const da=priorityDateValue(a.psdDate),db=priorityDateValue(b.psdDate);if(da&&db&&da-db)return da-db;if(da&&!db)return -1;if(!da&&db)return 1;return cmpLineNat(a.line,b.line)||String(a.style||'').localeCompare(String(b.style||''))})}
+function sortByLine(arr){return arr.slice().sort((a,b)=>cmpLineNat(a.line,b.line)||String(a.style||'').localeCompare(String(b.style||'')))}
 function sortByDatePriority(arr){
   return arr.slice().sort((a,b)=>{
     const pa=getDatePriority(a),pb=getDatePriority(b);
@@ -155,7 +158,7 @@ function setOverviewNavigationVisible(visible){
   if(visible){nav.hidden=false;nav.style.removeProperty('display');}
   else{nav.hidden=true;nav.style.setProperty('display','none','important');}
 }
-function openStatusView(st){setOverviewNavigationVisible(false);selectedLine=null;let ov=document.getElementById('overviewView'),lineDetail=document.getElementById('detail'),view=document.getElementById('statusDetail');ov.classList.add('hide');lineDetail.classList.remove('show');view.classList.add('show');let arr=sortByDatePriority(records.filter(r=>status(r)===st));document.getElementById('statusDetailTitle').textContent=st==='ATTENTION'?'Follow-up priority':st==='ON TRACK'?'On track':'Completed · OK';document.getElementById('statusDetailSubtitle').textContent=`${arr.length} styles · Click a style's line card for line-level monitoring`;document.getElementById('statusDetailList').innerHTML=arr.length?arr.map(makeItem).join(''):'<div class="empty">No styles in this status</div>';window.scrollTo({top:0,behavior:'smooth'});}
+function openStatusView(st){setOverviewNavigationVisible(false);selectedLine=null;let ov=document.getElementById('overviewView'),lineDetail=document.getElementById('detail'),view=document.getElementById('statusDetail');ov.classList.add('hide');lineDetail.classList.remove('show');view.classList.add('show');let arr=(st==='ATTENTION'?sortByPSD:sortByLine)(records.filter(r=>status(r)===st));document.getElementById('statusDetailTitle').textContent=st==='ATTENTION'?'Follow-up priority':st==='ON TRACK'?'On track':'Completed · OK';document.getElementById('statusDetailSubtitle').textContent=`${arr.length} styles · Click a style's line card for line-level monitoring`;document.getElementById('statusDetailList').innerHTML=arr.length?arr.map(makeItem).join(''):'<div class="empty">No styles in this status</div>';window.scrollTo({top:0,behavior:'smooth'});}
 function openFilterView(kind){setOverviewNavigationVisible(false);selectedLine=null;let ov=document.getElementById('overviewView'),lineDetail=document.getElementById('detail'),view=document.getElementById('statusDetail');ov.classList.add('hide');lineDetail.classList.remove('show');view.classList.add('show');let arr=records.slice();document.getElementById('statusDetailTitle').textContent='All styles';document.getElementById('statusDetailSubtitle').textContent=`${arr.length} styles · Full monitoring list`;document.getElementById('statusDetailList').innerHTML=arr.length?arr.map(makeItem).join(''):'<div class="empty">No styles</div>';window.scrollTo({top:0,behavior:'smooth'});}function setAllLines(){showOverview();render();window.scrollTo({top:0,behavior:'smooth'});}
 function showOverview(){closeStatusView();closeDetail();document.getElementById('overviewView').classList.remove('hide');document.getElementById('detail').classList.remove('show');document.getElementById('statusDetail').classList.remove('show');window.scrollTo({top:0,behavior:'smooth'});}
 function closeStatusView(){setOverviewNavigationVisible(true);let ov=document.getElementById('overviewView'),view=document.getElementById('statusDetail');view.classList.remove('show');ov.classList.remove('hide');window.scrollTo({top:0,behavior:'smooth'});}
@@ -339,7 +342,7 @@ function tick(){const n=new Date(),c=document.getElementById('clock'),d=document
  const baseRender=render;render=function(){baseRender();let data=scoped(),ok=data.filter(r=>status(r)==='OK').length,tr=data.filter(r=>status(r)==='ON TRACK').length,at=data.filter(r=>status(r)==='ATTENTION').length,total=data.length;[['okCount',ok],['trackCount',tr],['attCount',at]].forEach(([id,n])=>{let el=document.getElementById(id);if(el){let small=el.parentElement.querySelector('small');if(small)small.textContent=`${total?Math.round(n/total*100):0}% of styles`}});
  document.querySelectorAll('.linecard').forEach(card=>{let n=card.querySelector('h3')?.textContent.replace('LINE ','').trim(),d=records.filter(r=>r.line===n),o=d.filter(r=>status(r)==='OK').length,t=d.filter(r=>status(r)==='ON TRACK').length,a=d.filter(r=>status(r)==='ATTENTION').length,tot=d.length;let avg=tot?Math.round(d.reduce((sum,r)=>sum+progress(r),0)/tot):0;let old=card.querySelector('.pbar,.segbar');if(old){old.outerHTML=`<div class="pbar"><div style="width:${avg}%"></div></div>`}let subs=card.querySelectorAll('.sub');if(subs.length>1)subs[0].textContent=`${o} OK · ${t} On Track · ${a} Attention`;if(subs.length>1)subs[1].textContent=`Average progress ${avg}%`;card.classList.remove('risk-high','risk-mid','risk-low');card.classList.add(a?'risk-high':t?'risk-mid':'risk-low');let label=card.querySelector('.risk-label');if(!label){label=document.createElement('div');label.className='risk-label';card.appendChild(label)}label.textContent=tot===0?'NO STYLES':a?`${a} STYLE${a>1?'S':''} · ATTENTION`:t?'ON TRACK':'ALL STYLES OK'});
  // sort Attention by earliest overdue plan date, then missing milestones, preserve status
- let panel=document.getElementById('attentionList');if(panel){let arr=data.filter(r=>status(r)==='ATTENTION').sort((a,b)=>{let overdueDays=r=>{let dates=['loadP','sewP','washP','ppmP','pilotP','bulkP'].filter(k=>overdue(r[k],r[k.replace('P','A')]));return dates.length};return overdueDays(b)-overdueDays(a)});panel.innerHTML=arr.length?arr.map(makeItem).join(''):'<div class="empty">No data</div>'}
+ let panel=document.getElementById('attentionList');if(panel){let arr=sortByPSD(data.filter(r=>status(r)==='ATTENTION'));panel.innerHTML=arr.length?arr.map(makeItem).join(''):'<div class="empty">No data</div>'}
  };
 })();
 </script>
@@ -878,7 +881,7 @@ const SEWING_CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vSh5uGNUMW
   try{const res=await fetch(SEWING_CSV_URL+(SEWING_CSV_URL.includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store'});if(!res.ok)throw new Error('HTTP '+res.status);
    const rows=parseCSV(await res.text());if(!rows.length)throw new Error('File kosong');
    const head=rows[0].map(nz);const idx={};for(const k in KEYS)idx[k]=head.findIndex(h=>KEYS[k].includes(h));
-   sewRows=rows.slice(1).map(r=>{const o={};for(const k in idx)o[k]=idx[k]<0?'':(r[idx[k]]??'').trim();o.line=o.line.replace(/^line\s*/i,'');return o}).filter(o=>o.line&&o.style).map(o=>{
+   let lastLine="";sewRows=rows.slice(1).map(r=>{const o={};for(const k in idx)o[k]=idx[k]<0?'':(r[idx[k]]??'').trim();o.line=o.line.replace(/^line\s*/i,'');if(o.style){if(!o.line)o.line=lastLine;else lastLine=o.line}return o}).filter(o=>o.line&&o.style).map(o=>{
     const x={line:o.line,buyer:o.buyer,style:o.style,tis:o.tis,order:num(o.order),toCut:num(o.toCut),cc:num(o.cc),cl:num(o.cl),cp:num(o.cp),blc:num(o.blc),sc:num(o.sc),ss:num(o.ss)};
     if(x.blc===null&&x.toCut!==null&&x.cc!==null)x.blc=x.toCut-x.cc;
     if(x.sc===null&&x.cc!==null&&x.cl!==null)x.sc=x.cc-x.cl;
@@ -988,7 +991,7 @@ const SEWING_CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vSh5uGNUMW
 /* ===== VERSI APLIKASI =====
    Setiap kali mengubah file ini, ganti angka versi di bawah (misal 2026.12.04-2).
    Pengguna yang sedang membuka aplikasi akan melihat tombol "Versi baru tersedia". */
-const APP_VERSION='2026.12.06-9';
+const APP_VERSION='2026.12.06-11';
 (function(){
  if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
  const bar=document.createElement('button');bar.id='updateBar';bar.type='button';bar.hidden=true;bar.textContent='✦ Versi baru tersedia — ketuk untuk memperbarui';
