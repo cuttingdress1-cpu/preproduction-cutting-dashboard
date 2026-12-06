@@ -851,6 +851,8 @@ box-shadow:inset 0 0 0 1px rgba(255,255,255,.85),0 1px 2px rgba(14,27,51,.05),0 
 .sew-table td.neg{color:var(--att);font-weight:700}
 .sew-table tfoot td{position:sticky;bottom:0;background:#F3F7FD!important;font-weight:800;border-top:1px solid var(--line);border-bottom:0}
 .sew-empty{padding:28px 16px!important;text-align:center;color:var(--muted);white-space:normal!important}
+.sew-table th,.sew-table td,.sew-table .n,.sew-table td.style,.sew-table .stk{text-align:center!important}
+.sew-table td.style{max-width:260px}
 .sew-note{margin:10px 4px 0;font-size:12px;color:var(--muted);line-height:1.45}
 </style>
 <script id="sewing-js">
@@ -984,7 +986,7 @@ const SEWING_CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vSh5uGNUMW
 /* ===== VERSI APLIKASI =====
    Setiap kali mengubah file ini, ganti angka versi di bawah (misal 2026.12.04-2).
    Pengguna yang sedang membuka aplikasi akan melihat tombol "Versi baru tersedia". */
-const APP_VERSION='2026.12.06-1';
+const APP_VERSION='2026.12.06-3';
 (function(){
  if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
  const bar=document.createElement('button');bar.id='updateBar';bar.type='button';bar.hidden=true;bar.textContent='✦ Versi baru tersedia — ketuk untuk memperbarui';
@@ -1075,7 +1077,7 @@ const INPUT_API_URL='https://script.google.com/macros/s/AKfycbzQOdm416C76yS2O6Kf
  const toOverview=['← Overview',()=>{showOverview();setNavActive(document.querySelector('.compact-nav .navpill'))}];
  function viewLogin(msg){
   setHead('Input Data','Khusus pengguna berwenang',toOverview);
-  $('inBody').innerHTML=`<form class="in-card" id="inLogin"><div class="in-lock">🔒</div><h3>Masukkan password</h3><p>Untuk menambah, mengubah, dan menghapus data di spreadsheet.</p><div class="in-pw"><input class="in-input" type="password" id="inPw" placeholder="Password" autocomplete="current-password" required><button type="button" class="in-eye" id="inEye" aria-label="Tampilkan password" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M4 4l16 16"/></svg></button></div><button class="in-btn primary" id="inGo">Masuk</button><div class="in-err" id="inErr">${e(msg||'')}</div></form>`;
+  $('inBody').innerHTML=`<form class="in-card" id="inLogin"><div class="in-lock">🔒</div><h3>Masukkan password</h3><p>Untuk menambah, mengubah, dan menghapus data.</p><div class="in-pw"><input class="in-input" type="password" id="inPw" placeholder="Password" autocomplete="current-password" required><button type="button" class="in-eye" id="inEye" aria-label="Tampilkan password" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M4 4l16 16"/></svg></button></div><button class="in-btn primary" id="inGo">Masuk</button><div class="in-err" id="inErr">${e(msg||'')}</div></form>`;
   $('inLogin').onsubmit=async ev=>{ev.preventDefault();const b=$('inGo');b.disabled=true;b.textContent='Memeriksa…';pw=$('inPw').value;
    try{await api({action:'login'});try{sessionStorage.setItem('cd1pw',pw)}catch(_){};viewFiles()}catch(er){$('inErr').textContent=er.message;b.disabled=false;b.textContent='Masuk'}};
   const eye=$('inEye');eye.onclick=()=>{const i=$('inPw'),show=i.type==='password';i.type=show?'text':'password';eye.setAttribute('aria-pressed',String(show));eye.setAttribute('aria-label',show?'Sembunyikan password':'Tampilkan password');i.focus()};
