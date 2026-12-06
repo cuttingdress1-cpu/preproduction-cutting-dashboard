@@ -158,10 +158,10 @@ function setOverviewNavigationVisible(visible){
   if(visible){nav.hidden=false;nav.style.removeProperty('display');}
   else{nav.hidden=true;nav.style.setProperty('display','none','important');}
 }
-function openStatusView(st){setOverviewNavigationVisible(false);selectedLine=null;let ov=document.getElementById('overviewView'),lineDetail=document.getElementById('detail'),view=document.getElementById('statusDetail');ov.classList.add('hide');lineDetail.classList.remove('show');view.classList.add('show');let arr=(st==='ATTENTION'?sortByPSD:sortByLine)(records.filter(r=>status(r)===st));document.getElementById('statusDetailTitle').textContent=st==='ATTENTION'?'Follow-up priority':st==='ON TRACK'?'On track':'Completed · OK';document.getElementById('statusDetailSubtitle').textContent=`${arr.length} styles · Click a style's line card for line-level monitoring`;document.getElementById('statusDetailList').innerHTML=arr.length?arr.map(makeItem).join(''):'<div class="empty">No styles in this status</div>';window.scrollTo({top:0,behavior:'smooth'});}
-function openFilterView(kind){setOverviewNavigationVisible(false);selectedLine=null;let ov=document.getElementById('overviewView'),lineDetail=document.getElementById('detail'),view=document.getElementById('statusDetail');ov.classList.add('hide');lineDetail.classList.remove('show');view.classList.add('show');let arr=records.slice();document.getElementById('statusDetailTitle').textContent='All styles';document.getElementById('statusDetailSubtitle').textContent=`${arr.length} styles · Full monitoring list`;document.getElementById('statusDetailList').innerHTML=arr.length?arr.map(makeItem).join(''):'<div class="empty">No styles</div>';window.scrollTo({top:0,behavior:'smooth'});}function setAllLines(){showOverview();render();window.scrollTo({top:0,behavior:'smooth'});}
-function showOverview(){closeStatusView();closeDetail();document.getElementById('overviewView').classList.remove('hide');document.getElementById('detail').classList.remove('show');document.getElementById('statusDetail').classList.remove('show');window.scrollTo({top:0,behavior:'smooth'});}
-function closeStatusView(){setOverviewNavigationVisible(true);let ov=document.getElementById('overviewView'),view=document.getElementById('statusDetail');view.classList.remove('show');ov.classList.remove('hide');window.scrollTo({top:0,behavior:'smooth'});}
+function openStatusView(st){setOverviewNavigationVisible(false);selectedLine=null;let ov=document.getElementById('overviewView'),lineDetail=document.getElementById('detail'),view=document.getElementById('statusDetail');ov.classList.add('hide');lineDetail.classList.remove('show');view.classList.add('show');let arr=(st==='ATTENTION'?sortByPSD:sortByLine)(records.filter(r=>status(r)===st));document.getElementById('statusDetailTitle').textContent=st==='ATTENTION'?'Follow-up priority':st==='ON TRACK'?'On track':'Completed · OK';document.getElementById('statusDetailSubtitle').textContent=`${arr.length} styles · Click a style's line card for line-level monitoring`;document.getElementById('statusDetailList').innerHTML=arr.length?arr.map(makeItem).join(''):'<div class="empty">No styles in this status</div>';window.scrollTo(0,0);}
+function openFilterView(kind){setOverviewNavigationVisible(false);selectedLine=null;let ov=document.getElementById('overviewView'),lineDetail=document.getElementById('detail'),view=document.getElementById('statusDetail');ov.classList.add('hide');lineDetail.classList.remove('show');view.classList.add('show');let arr=records.slice();document.getElementById('statusDetailTitle').textContent='All styles';document.getElementById('statusDetailSubtitle').textContent=`${arr.length} styles · Full monitoring list`;document.getElementById('statusDetailList').innerHTML=arr.length?arr.map(makeItem).join(''):'<div class="empty">No styles</div>';window.scrollTo(0,0);}function setAllLines(){showOverview();render();window.scrollTo({top:0,behavior:'smooth'});}
+function showOverview(){closeStatusView();document.querySelector('nav.compact-nav')&&setOverviewNavigationVisible(true);document.getElementById('overviewView').classList.remove('hide');document.getElementById('detail').classList.remove('show','closing');document.getElementById('statusDetail').classList.remove('show');window.scrollTo(0,0);}
+function closeStatusView(){setOverviewNavigationVisible(true);document.body.classList.remove('detail-open');let h=document.querySelector('.hero');if(h){h.hidden=false;h.style.removeProperty('display')}let ov=document.getElementById('overviewView'),view=document.getElementById('statusDetail');view.classList.remove('show');ov.classList.remove('hide');window.scrollTo(0,0);}
 function openLine(n){
   selectedLine=n;
   const ov=document.getElementById('overviewView');
@@ -185,8 +185,7 @@ function closeDetail(){
   document.body.classList.remove('detail-open');
   let dt=document.getElementById('detail'),ov=document.getElementById('overviewView');
   dt.classList.add('closing');
-  setTimeout(()=>{selectedLine=null;dt.classList.remove('show','closing');ov.classList.remove('hide');ov.classList.add('overview-enter');setTimeout(()=>ov.classList.remove('overview-enter'),400)},220);
-  window.scrollTo({top:0,behavior:'smooth'});
+  selectedLine=null;dt.classList.remove('show','closing');ov.classList.remove('hide');window.scrollTo(0,0);
 }
 function toggleStyleDetail(button){
   const card=button.closest('.style-monitor-card');
@@ -509,7 +508,7 @@ function tick(){const n=new Date(),c=document.getElementById('clock'),d=document
 <style id="ui-v4">:root{--bg:#F3F8FE;--surface:#fff;--surface2:#F5F9FF;--ink:#12233D;--muted:#5B6B82;--line:#E0E9F5;--brand:#1E6BFF;--brand2:#4DB8FF;--on-brand:#fff;--brand-soft:#E3EEFF;--tape:#F2A900;--ok:#0F9F73;--ok-soft:#DDF6EC;--track:#2F80ED;--track-soft:#E3EFFF;--att:#E5484D;--att-soft:#FFE8E8;--warn:#C77A00;--warn-soft:#FFF2D6;--shadow:0 1px 2px rgba(30,80,160,.05),0 6px 18px rgba(30,80,160,.07);--ease:cubic-bezier(.22,.61,.36,1);--safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px);color-scheme:light}
 
 *,*:before,*:after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%}
 body{margin:0;min-height:100vh;background:var(--bg)!important;color:var(--ink)!important;font:400 15px/1.45 Inter,system-ui,Roboto,sans-serif;padding-bottom:calc(98px + var(--safe-b));overscroll-behavior-y:contain;-webkit-font-smoothing:antialiased}
 body:before,body:after{content:none!important}
 body.detail-open{padding-bottom:calc(24px + var(--safe-b))}
@@ -991,7 +990,7 @@ const SEWING_CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vSh5uGNUMW
 /* ===== VERSI APLIKASI =====
    Setiap kali mengubah file ini, ganti angka versi di bawah (misal 2026.12.04-2).
    Pengguna yang sedang membuka aplikasi akan melihat tombol "Versi baru tersedia". */
-const APP_VERSION='2026.12.06-11';
+const APP_VERSION='2026.12.06-12';
 (function(){
  if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
  const bar=document.createElement('button');bar.id='updateBar';bar.type='button';bar.hidden=true;bar.textContent='✦ Versi baru tersedia — ketuk untuk memperbarui';
