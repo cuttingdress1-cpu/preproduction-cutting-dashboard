@@ -990,7 +990,7 @@ const SEWING_CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vSh5uGNUMW
 /* ===== VERSI APLIKASI =====
    Setiap kali mengubah file ini, ganti angka versi di bawah (misal 2026.12.04-2).
    Pengguna yang sedang membuka aplikasi akan melihat tombol "Versi baru tersedia". */
-const APP_VERSION='2026.12.06-12';
+const APP_VERSION='2026.12.06-13';
 (function(){
  if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
  const bar=document.createElement('button');bar.id='updateBar';bar.type='button';bar.hidden=true;bar.textContent='✦ Versi baru tersedia — ketuk untuk memperbarui';
@@ -1282,4 +1282,9 @@ const PLAN_CSV_URL='';
  }
 })();
 </script>
+<script id="nav-instant">(function(){
+ function showNav(){const n=document.querySelector('nav.compact-nav');if(n){n.hidden=false;n.style.removeProperty('display')}const h=document.querySelector('.hero');if(h){h.hidden=false;h.style.removeProperty('display')}document.body.classList.remove('detail-open')}
+ ['showOverview','closeStatusView','closeDetail'].forEach(n=>{const o=window[n];if(typeof o==='function')window[n]=function(){showNav();return o.apply(this,arguments)}});
+ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button.btn,.detail-header button');if(b&&/Overview/i.test(b.textContent))showNav()},true);
+})();</script>
 </body></html>
