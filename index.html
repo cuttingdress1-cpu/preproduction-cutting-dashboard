@@ -113,8 +113,8 @@ function formatPriorityDate(d){
   return new Intl.DateTimeFormat('id-ID',{day:'2-digit',month:'short'}).format(d).replace(/\./g,'').toUpperCase();
 }
 function getDatePriority(r){
-  const pcd=priorityDateValue(r.pcdDate);
-  if(!pcd)return {rank:6,label:'NO PCD',cls:'priority-none',date:null,days:null};
+  const pcd=priorityDateValue(r.psdDate);
+  if(!pcd)return {rank:6,label:'NO PSD',cls:'priority-none',date:null,days:null};
   const today=new Date();today.setHours(0,0,0,0);
   const days=Math.round((pcd-today)/86400000);
   const dateLabel=formatPriorityDate(pcd);
@@ -138,8 +138,8 @@ function sortByDatePriority(arr){
 }
 function makeItem(r){
   let s=status(r),p=getDatePriority(r);
-  const dateText=`PCD: ${r.pcdDate||'—'} · PSD: ${r.psdDate||'—'}`;
-  return `<div class="item priority-item" data-line="${r.line}" data-style="${encodeURIComponent(r.style||'')}" role="button" tabindex="0"><div class="priority-item-main"><strong>${label(r)}</strong><small>${r.buyer||''}${r.remarks?' · '+r.remarks:''}</small><small class="priority-dates">${dateText}</small></div><div class="priority-item-tags">${p.cls==='priority-overdue'?'':`<span class="priority-chip ${p.cls}">${p.label}</span>`}<span class="pill ${s==='OK'?'ok':s==='ON TRACK'?'track':'attention'}">${s}</span></div></div>`;
+  const dateText=`PSD: ${r.psdDate||'—'}`;
+  return `<div class="item priority-item" data-line="${r.line}" data-style="${encodeURIComponent(r.style||'')}" role="button" tabindex="0"><div class="priority-item-main"><strong>${label(r)}</strong><small>${r.buyer||''}${r.remarks?' · '+r.remarks:''}</small><small class="priority-dates">${dateText}</small></div><div class="priority-item-tags"><span class="priority-chip ${p.cls}">${p.label}</span><span class="pill ${s==='OK'?'ok':s==='ON TRACK'?'track':'attention'}">${s}</span></div></div>`;
 }
 
 function animateNumber(el,target){if(!el)return;target=Number(target)||0;let start=Number(el.textContent)||0,duration=420,begin=performance.now();el.closest('.kpi')?.classList.add('pulse-update');setTimeout(()=>el.closest('.kpi')?.classList.remove('pulse-update'),600);function step(now){let t=Math.min(1,(now-begin)/duration),ease=1-Math.pow(1-t,3);el.textContent=Math.round(start+(target-start)*ease);if(t<1)requestAnimationFrame(step)}requestAnimationFrame(step)}
@@ -1001,7 +1001,7 @@ const SEWING_CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vSh5uGNUMW
 /* ===== VERSI APLIKASI =====
    Setiap kali mengubah file ini, ganti angka versi di bawah (misal 2026.12.04-2).
    Pengguna yang sedang membuka aplikasi akan melihat tombol "Versi baru tersedia". */
-const APP_VERSION='2026.12.07-3';
+const APP_VERSION='2026.12.07-4';
 (function(){
  if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
  const bar=document.createElement('button');bar.id='updateBar';bar.type='button';bar.hidden=true;bar.textContent='✦ Versi baru tersedia — ketuk untuk memperbarui';
