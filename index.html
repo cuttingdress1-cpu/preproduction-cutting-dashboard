@@ -990,7 +990,7 @@ const SEWING_CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vSh5uGNUMW
 /* ===== VERSI APLIKASI =====
    Setiap kali mengubah file ini, ganti angka versi di bawah (misal 2026.12.04-2).
    Pengguna yang sedang membuka aplikasi akan melihat tombol "Versi baru tersedia". */
-const APP_VERSION='2026.12.07-1';
+const APP_VERSION='2026.12.07-2';
 (function(){
  if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
  const bar=document.createElement('button');bar.id='updateBar';bar.type='button';bar.hidden=true;bar.textContent='✦ Versi baru tersedia — ketuk untuk memperbarui';
@@ -1169,7 +1169,7 @@ const INPUT_API_URL='https://script.google.com/macros/s/AKfycbzQOdm416C76yS2O6Kf
 <script id="plan-js">
 /* ===== LINK FILE 3 (Line Plan) =====
    Tempel link CSV hasil "Publikasikan ke web" dari Google Sheets File 3 di antara tanda kutip. */
-const PLAN_CSV_URL='';
+const PLAN_CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vQrcVX5VeJbXisGCz6hMtdWEcVr55SxwgabvwX4GLdFZ_jZbwC5xJLTc0hg5UFdI_sp-Dg0-q3dhfUr/pub?gid=1324470934&single=true&output=csv';
 (function(){
  const $=id=>document.getElementById(id);let rows=[],state='idle',err='',time='';
  const COLS=[['line',['line']],['order',['order','order no','order #']],['alloc',['alloc','allocation']],['ds',['ds']],['style',['style']],['special',['special process','special proses']],['tis',['tis']],['orderQty',['order qty','qty order']],['qtyLine',['qty per line','qty/line','qty line']],['fab',['fab eta']],['pcd',['pcd']],['psd',['psd']],['psfd',['psfd']],['dely',['dely','delivery']],['remarks',['remarks','remark']]];
