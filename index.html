@@ -1005,7 +1005,7 @@ const SEWING_CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vSh5uGNUMW
 /* ===== VERSI APLIKASI =====
    Setiap kali mengubah file ini, ganti angka versi di bawah (misal 2026.12.04-2).
    Pengguna yang sedang membuka aplikasi akan melihat tombol "Versi baru tersedia". */
-const APP_VERSION='2026.12.09-1';
+const APP_VERSION='2026.12.09-2';
 (function(){
  if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
  const bar=document.createElement('button');bar.id='updateBar';bar.type='button';bar.hidden=true;bar.textContent='✦ Versi baru tersedia — ketuk untuk memperbarui';
@@ -1048,11 +1048,14 @@ const APP_VERSION='2026.12.09-1';
 .in-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
 .in-bar .in-input{flex:1;min-width:160px;height:44px}
 .in-bar .in-btn{min-height:44px}
-.in-list{display:grid;gap:8px}
-.in-row{display:flex;gap:10px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.in-bar .in-input{flex:1 1 100%}.in-bar #inAdd{flex:1}.in-bar #inReload{flex:none;min-width:52px}
+.in-list{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.in-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;min-width:0;padding:13px 14px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
 .in-row .tx{flex:1;min-width:0}
-.in-row .tx strong{display:block;font-size:14px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.in-row .tx small{color:var(--muted);font-size:12px}
+.in-row .tx strong{display:block;font-size:15px;line-height:1.35;color:var(--ink);overflow-wrap:anywhere}
+.in-row .tx small{display:block;margin-top:3px;color:var(--muted);font-size:12.5px}
+.in-row .tx{flex:1 1 100%}.in-row .in-btn{flex:1 1 0;min-height:42px;font-size:14px}
+@media(min-width:700px){.in-row{flex-wrap:nowrap}.in-row .tx{flex:1 1 auto}.in-row .in-btn{flex:none;min-width:84px}}
 .in-row .in-btn{min-height:38px;padding:0 12px;font-size:13px}
 .in-empty{padding:26px;text-align:center;color:var(--muted)}
 .in-modal{position:fixed;inset:0;z-index:9998;display:flex;align-items:flex-end;justify-content:center;background:rgba(18,35,61,.38)}
@@ -1116,14 +1119,14 @@ const INPUT_API_URL='https://script.google.com/macros/s/AKfycbzQOdm416C76yS2O6Kf
  }
  const col=name=>data.headers.findIndex(h=>N(h)===name);
  function renderList(){
-  const iL=col('LINE'),iS=col('STYLE'),iB=col('BUYER');
+  const iL=col('LINE'),iS=col('STYLE'),iB=col('BUYER'),iO=col('ORDER');
   const lk=l=>(String(l).match(/\d+/g)||['9999']).map(Number);
   const cmp=(a,b)=>{const x=lk(a),y=lk(b);for(let k=0;k<Math.max(x.length,y.length);k++){const d=(x[k]??-1)-(y[k]??-1);if(d)return d}return 0};
   let rows=data.rows.slice().sort((a,b)=>cmp(a.values[iL],b.values[iL])||a.row-b.row);
   const qq=q.toLowerCase();if(qq)rows=rows.filter(r=>r.values.join(' ').toLowerCase().includes(qq));
   setHead(FILES[file].short,`${data.rows.length} baris data · Spreadsheet File ${file}`,['← Pilih file',viewFiles]);
   $('inBody').innerHTML=`<div class="in-bar"><input class="in-input" id="inQ" type="search" placeholder="Cari line, style, buyer…" value="${e(q)}"><button type="button" class="in-btn" id="inReload" title="Muat ulang">↻</button><button type="button" class="in-btn primary" id="inAdd">＋ Tambah data</button></div>
-  <div class="in-list">${rows.length?rows.map(r=>`<div class="in-row"><div class="tx"><strong>${e(iS>=0?r.values[iS]:'Baris '+r.row)}</strong><small>${iL>=0?'Line '+e(r.values[iL]):''}${iB>=0&&r.values[iB]?' · '+e(r.values[iB]):''} · baris ${r.row}</small></div><button type="button" class="in-btn" data-ed="${r.row}">Edit</button><button type="button" class="in-btn danger" data-del="${r.row}">Hapus</button></div>`).join(''):'<div class="in-empty">Tidak ada data.</div>'}</div>`;
+  <div class="in-list">${rows.length?rows.map(r=>`<div class="in-row"><div class="tx"><strong>${e(iS>=0?r.values[iS]:'Baris '+r.row)}</strong><small>${iL>=0?'Line '+e(r.values[iL]):''}${iB>=0&&r.values[iB]?' · '+e(r.values[iB]):''}${iO>=0&&r.values[iO]?' · '+e(r.values[iO]):''} · baris ${r.row}</small></div><button type="button" class="in-btn" data-ed="${r.row}">Edit</button><button type="button" class="in-btn danger" data-del="${r.row}">Hapus</button></div>`).join(''):'<div class="in-empty">Tidak ada data.</div>'}</div>`;
   const qi=$('inQ');qi.oninput=()=>{q=qi.value;const pos=qi.selectionStart;renderList();const n=$('inQ');n.focus();try{n.setSelectionRange(pos,pos)}catch(_){}};
   $('inReload').onclick=()=>openFile(file);$('inAdd').onclick=()=>openForm(null);
   document.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>openForm(data.rows.find(r=>r.row==b.dataset.ed)));
