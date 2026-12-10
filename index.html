@@ -1005,7 +1005,7 @@ const SEWING_CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vSh5uGNUMW
 /* ===== VERSI APLIKASI =====
    Setiap kali mengubah file ini, ganti angka versi di bawah (misal 2026.12.04-2).
    Pengguna yang sedang membuka aplikasi akan melihat tombol "Versi baru tersedia". */
-const APP_VERSION='2026.12.09-3';
+const APP_VERSION='2026.12.10-2';
 (function(){
  if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
  const bar=document.createElement('button');bar.id='updateBar';bar.type='button';bar.hidden=true;bar.textContent='✦ Versi baru tersedia — ketuk untuk memperbarui';
@@ -1186,18 +1186,18 @@ const INPUT_API_URL='https://script.google.com/macros/s/AKfycbzQOdm416C76yS2O6Kf
  .plan-cards{display:grid;gap:12px}
  .plan-cards{gap:12px}
  .pc{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 14px;box-shadow:0 3px 10px rgba(30,80,160,.06)}
- .pc header{display:flex;align-items:center;gap:9px}
+ .pc header{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
  .pc-line{flex:none;min-width:34px;padding:4px 8px;border-radius:8px;background:var(--brand-soft,#E3EEFF);color:var(--brand,#1F5FD1);font:800 15px/1.2 Inter,sans-serif;text-align:center}
- .pc h3{margin:0;font:700 16px/1.3 Inter,sans-serif;overflow-wrap:anywhere;color:var(--ink)}
- .pc-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
- .pc-chip{padding:4px 10px;border-radius:8px;background:var(--surface2,#F1F5FB);font:700 13px/1.3 Inter,sans-serif;color:var(--ink)}
+ .pc h3{text-align:center;margin:0;font:700 16px/1.3 Inter,sans-serif;overflow-wrap:anywhere;color:var(--ink)}
+ .pc-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px}
+ .pc-chip{text-align:center;padding:4px 10px;border-radius:8px;background:var(--surface2,#F1F5FB);font:700 13px/1.3 Inter,sans-serif;color:var(--ink)}
  .pc-chip i,.pc-rem i{font-style:normal;color:var(--muted);font-weight:500;margin-right:3px}
  .pc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 6px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
- .pc-i{min-width:0}
+ .pc-i{min-width:0;text-align:center}
  .pc-i span{display:block;font:600 10px/1.2 Inter,sans-serif;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
  .pc-i b{display:block;margin-top:3px;font:700 16px/1.25 Inter,sans-serif;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  .pc-i b.na{color:#B6C0D0;font-weight:500}
- .pc-rem{margin:12px 0 0;padding:9px 11px;border-radius:10px;background:var(--surface2,#F1F5FB);font:500 13.5px/1.45 Inter,sans-serif;color:var(--ink);overflow-wrap:anywhere}
+ .pc-rem{text-align:center;margin:12px 0 0;padding:9px 11px;border-radius:10px;background:var(--surface2,#F1F5FB);font:500 13.5px/1.45 Inter,sans-serif;color:var(--ink);overflow-wrap:anywhere}
  .pc-empty{padding:24px;text-align:center}
 }
 /* tabel (laptop): style boleh turun baris, kolom Line & Style menempel saat digeser */
@@ -1240,12 +1240,14 @@ const PLAN_CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vQrcVX5VeJbX
   const q='';
   let d=rows.filter(r=>(sel.value==='all'||r.line===sel.value)&&(!q||nz(Object.values(r).join(' ')).includes(q)));
   d.sort((a,b)=>cmp(a.line,b.line));
+  const MON=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+  const fd=v=>{const x=String(v??'').trim();if(!x)return '';try{const d=typeof priorityDateValue==='function'?priorityDateValue(x):null;return d?d.getDate()+' '+MON[d.getMonth()]:x}catch(_){return x}};
   const t=v=>e(v||'—');
   const msg={nolink:'Link File 3 (Line Plan) belum dipasang.',loading:'Memuat data Line Plan…',error:'Gagal memuat File 3 · '+err}[state];
-  $('planBody').innerHTML=(state==='ok'&&d.length)?d.map(r=>`<tr><td class="stk">${t(r.line)}</td><td>${t(r.order)}</td><td>${t(r.alloc)}</td><td>${t(r.ds)}</td><td class="style" title="${e(r.style)}">${t(r.style)}</td><td>${t(r.special)}</td><td>${t(r.tis)}</td><td>${fmtN(r.orderQty)}</td><td>${fmtN(r.qtyLine)}</td><td>${t(r.fab)}</td><td>${t(r.pcd)}</td><td>${t(r.psd)}</td><td>${t(r.psfd)}</td><td>${t(r.dely)}</td><td class="rem" title="${e(r.remarks)}">${t(r.remarks)}</td></tr>`).join(''):`<tr><td colspan="15" class="sew-empty">${msg||'Tidak ada data Line Plan.'}</td></tr>`;
+  $('planBody').innerHTML=(state==='ok'&&d.length)?d.map(r=>`<tr><td class="stk">${t(r.line)}</td><td>${t(r.order)}</td><td>${t(r.alloc)}</td><td>${t(r.ds)}</td><td class="style" title="${e(r.style)}">${t(r.style)}</td><td>${t(r.special)}</td><td>${t(r.tis)}</td><td>${fmtN(r.orderQty)}</td><td>${fmtN(r.qtyLine)}</td><td>${t(fd(r.fab))}</td><td>${t(fd(r.pcd))}</td><td>${t(fd(r.psd))}</td><td>${t(fd(r.psfd))}</td><td>${t(fd(r.dely))}</td><td class="rem" title="${e(r.remarks)}">${t(r.remarks)}</td></tr>`).join(''):`<tr><td colspan="15" class="sew-empty">${msg||'Tidak ada data Line Plan.'}</td></tr>`;
   {const has=v=>String(v??'').trim()!=='';const cell=(l,v)=>`<div class="pc-i"><span>${l}</span><b${has(v)?'':' class="na"'}>${has(v)?e(v):'–'}</b></div>`;
    $('planCards').innerHTML=(state==='ok'&&d.length)?d.map(r=>{const chips=[['Order',r.order],['Alloc',r.alloc],['DS',r.ds],['Process',r.special]].filter(c=>has(c[1])).map(c=>`<span class="pc-chip"><i>${c[0]}</i> ${e(c[1])}</span>`).join('');
-    return `<article class="pc"><header><span class="pc-line">${has(r.line)?e(r.line):'—'}</span><h3>${has(r.style)?e(r.style):'—'}</h3></header>${chips?`<div class="pc-chips">${chips}</div>`:''}<div class="pc-grid">${cell('TIS',r.tis)}${cell('Order Qty',has(r.orderQty)?fmtN(r.orderQty):'')}${cell('Qty/Line',has(r.qtyLine)?fmtN(r.qtyLine):'')}${cell('FAB ETA',r.fab)}${cell('PCD',r.pcd)}${cell('PSD',r.psd)}${cell('PSFD',r.psfd)}${cell('DELY',r.dely)}</div>${has(r.remarks)?`<p class="pc-rem"><i>Remarks</i> ${e(r.remarks)}</p>`:''}</article>`}).join(''):`<div class="sew-empty pc-empty">${msg||'Tidak ada data Line Plan.'}</div>`;}
+    return `<article class="pc"><header><span class="pc-line">${has(r.line)?e(r.line):'—'}</span><h3>${has(r.style)?e(r.style):'—'}</h3></header>${chips?`<div class="pc-chips">${chips}</div>`:''}<div class="pc-grid">${cell('TIS',r.tis)}${cell('Order Qty',has(r.orderQty)?fmtN(r.orderQty):'')}${cell('Qty/Line',has(r.qtyLine)?fmtN(r.qtyLine):'')}${cell('FAB ETA',fd(r.fab))}${cell('PCD',fd(r.pcd))}${cell('PSD',fd(r.psd))}${cell('PSFD',fd(r.psfd))}${cell('DELY',fd(r.dely))}</div>${has(r.remarks)?`<p class="pc-rem"><i>Remarks</i> ${e(r.remarks)}</p>`:''}</article>`}).join(''):`<div class="sew-empty pc-empty">${msg||'Tidak ada data Line Plan.'}</div>`;}
   $('planSubtitle').textContent=state==='ok'?`${d.length} baris${sel.value!=='all'?' · Line '+sel.value:''} · Update ${time}`:'Data dari File 3 · Line Plan';
   const n=$('planNote'),miss=window.__planMiss||[];n.hidden=!(state==='error'||(state==='ok'&&miss.length));n.textContent=state==='error'?'Pastikan File 3 sudah dipublikasikan ke web sebagai CSV dan link-nya benar, lalu klik Refresh Data.':(miss.length?'Kolom belum ditemukan di data: '+miss.join(', ')+'.':'');
  }
