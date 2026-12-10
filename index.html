@@ -321,10 +321,10 @@ async function exportPDF(){
     header('PREPRODUCTION CUTTING','Scope: '+scopeText+' | Generated: '+now.toLocaleString('id-ID'));
     let x=12;[['TOTAL STYLES',data.length],['COMPLETED · OK',ok],['ON TRACK',tr],['ATTENTION',at]].forEach(([lab,val])=>{doc.setFillColor(...grey);doc.roundedRect(x,31,64,18,2,2,'F');doc.setTextColor(...accent);doc.setFont('helvetica','bold');doc.setFontSize(7);doc.text(lab,x+4,37);doc.setTextColor(...dark);doc.setFontSize(15);doc.text(String(val),x+4,44);x+=68;});
     doc.setTextColor(...dark);doc.setFontSize(10);doc.setFont('helvetica','bold');doc.text('LINE PERFORMANCE SUMMARY',148.5,58,{align:'center'});
-    doc.autoTable({startY:61,head:[['Line','Styles','OK','On Track','Attention','Average Progress']],body:linesFor(data),styles:{font:'helvetica',fontSize:8,cellPadding:2.5,halign:'center'},headStyles:{fillColor:dark,textColor:[255,255,255]},alternateRowStyles:{fillColor:grey},margin:{left:12,right:12}});
+    doc.autoTable({startY:61,head:[['Line','Styles','OK','On Track','Attention','Average Progress']],body:linesFor(data),theme:'grid',styles:{font:'helvetica',fontSize:10,cellPadding:3,halign:'center',lineColor:[120,132,148],lineWidth:.25,textColor:dark},headStyles:{fillColor:dark,textColor:[255,255,255],fontSize:10},alternateRowStyles:{fillColor:grey},margin:{left:12,right:12}});
     doc.addPage('a4','landscape');header('DETAILED MONITORING','Scope: '+scopeText+' | Styles: '+data.length);
     const headers=['Line','Style','Buyer','Qty Order','Nest Pilot','Loading Plan','Loading Actual','Sewing Plan','Sewing Actual','Washing Plan','Washing Actual','PPM Plan','PPM Actual','Pilot Plan','Pilot Actual','Nest Bulk Plan','Nest Bulk Actual','To Cut','PCD Date','PSD Date','Status Produksi','Remarks'];
-    doc.autoTable({startY:29,head:[headers],body:data.map(r=>[r.line,r.style,r.buyer,r.qtyOrder,r.release,r.loadP,r.loadA,r.sewP,r.sewA,r.washP,r.washA,r.ppmP,r.ppmA,r.pilotP,r.pilotA,r.bulkP,r.bulkA,r.toCut,r.pcdDate,r.psdDate,r.productionStatus,r.remarks]),styles:{font:'helvetica',fontSize:5.5,cellPadding:1.2,halign:'center',overflow:'linebreak'},headStyles:{fillColor:dark,textColor:[255,255,255],fontSize:5.5},alternateRowStyles:{fillColor:grey},rowPageBreak:'avoid',margin:{left:5,right:5,bottom:12}});
+    doc.autoTable({startY:29,head:[headers],body:data.map(r=>[r.line,r.style,r.buyer,r.qtyOrder,r.release,r.loadP,r.loadA,r.sewP,r.sewA,r.washP,r.washA,r.ppmP,r.ppmA,r.pilotP,r.pilotA,r.bulkP,r.bulkA,r.toCut,r.pcdDate,r.psdDate,r.productionStatus,r.remarks]),theme:'grid',styles:{font:'helvetica',fontSize:7,cellPadding:1.4,halign:'center',valign:'middle',overflow:'linebreak',lineColor:[120,132,148],lineWidth:.25,textColor:dark},headStyles:{fillColor:dark,textColor:[255,255,255],fontSize:6.8,fontStyle:'bold'},alternateRowStyles:{fillColor:grey},columnStyles:{1:{cellWidth:30,halign:'left',fontStyle:'bold'},21:{cellWidth:24,halign:'left'}},rowPageBreak:'avoid',margin:{left:4,right:4,bottom:12}});
     await saveReportFile('Preproduction_Cutting_'+scopeText.replace(/\s+/g,'_')+'_'+now.toISOString().slice(0,10)+'.pdf',doc.output('blob'));closeDownloadChoice();
   }catch(err){console.error('PDF export error:',err);alert('Download PDF gagal: '+(err&&err.message?err.message:'Terjadi kesalahan. Silakan coba kembali.'));}
 }
@@ -991,9 +991,9 @@ const SEWING_CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vSh5uGNUMW
    const body=data.map(r=>COLS.map(([h,k])=>NUMK.includes(k)?f(r[k]):(r[k]||'—')));
    const foot=[COLS.map(([h,k],i)=>i===0?'TOTAL':k==='style'?data.length+' style':NUMK.includes(k)?f(sum(data,k)):'')];
    doc.autoTable({startY:51,head:[COLS.map(c=>c[0])],body,foot,showFoot:'lastPage',theme:'grid',
-    styles:{font:'helvetica',fontSize:7.2,cellPadding:1.8,lineColor:[220,227,236],lineWidth:.1,textColor:navy,valign:'middle'},
-    headStyles:{fillColor:navy,textColor:255,fontStyle:'bold',halign:'center'},footStyles:{fillColor:[230,236,245],textColor:navy,fontStyle:'bold'},
-    alternateRowStyles:{fillColor:grey},columnStyles:Object.fromEntries(COLS.map(([h,k],i)=>[i,NUMK.includes(k)||k==='tis'?{halign:'right'}:k==='line'?{halign:'center',fontStyle:'bold'}:k==='style'?{cellWidth:52,fontStyle:'bold'}:{}])),
+    styles:{font:'helvetica',fontSize:9,cellPadding:2.2,lineColor:[120,132,148],lineWidth:.25,textColor:navy,valign:'middle'},
+    headStyles:{fillColor:navy,textColor:255,fontStyle:'bold',halign:'center',fontSize:8.5},footStyles:{fillColor:[230,236,245],textColor:navy,fontStyle:'bold'},
+    alternateRowStyles:{fillColor:grey},columnStyles:Object.fromEntries(COLS.map(([h,k],i)=>[i,NUMK.includes(k)||k==='tis'?{halign:'right'}:k==='line'?{halign:'center',fontStyle:'bold'}:k==='style'?{cellWidth:58,fontStyle:'bold'}:{}])),
     didParseCell:d=>{if(d.section==='head'&&['blc','sc','ss'].includes(COLS[d.column.index][1]))d.cell.styles.fillColor=gold;if(d.section!=='head'&&COLS[d.column.index][1]!=='tis'&&NUMK.includes(COLS[d.column.index][1])&&String(d.cell.raw).startsWith('-'))d.cell.styles.textColor=[200,40,40];if(d.section==='foot'&&NUMK.includes(COLS[d.column.index][1]))d.cell.styles.halign='right'},
     didDrawPage:d=>{doc.setFontSize(7);doc.setTextColor(140);doc.text('Garment Production Tracker · Cutting Dress 1',14,203);doc.text('Hal. '+doc.internal.getNumberOfPages(),283,203,{align:'right'})},margin:{left:14,right:14,bottom:12}});
    await saveReportFile('Run_in_Sewing_'+scope.replace(/\W+/g,'_')+'_'+stamp()+'.pdf',doc.output('blob'));closeDownloadChoice();
@@ -1005,7 +1005,7 @@ const SEWING_CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vSh5uGNUMW
 /* ===== VERSI APLIKASI =====
    Setiap kali mengubah file ini, ganti angka versi di bawah (misal 2026.12.04-2).
    Pengguna yang sedang membuka aplikasi akan melihat tombol "Versi baru tersedia". */
-const APP_VERSION='2026.12.09-2';
+const APP_VERSION='2026.12.09-3';
 (function(){
  if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
  const bar=document.createElement('button');bar.id='updateBar';bar.type='button';bar.hidden=true;bar.textContent='✦ Versi baru tersedia — ketuk untuk memperbarui';
@@ -1318,9 +1318,9 @@ const PLAN_CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vQrcVX5VeJbX
    doc.setTextColor(104,119,132);doc.setFontSize(8);doc.text('Scope: '+scope+'  ·  '+data.length+' baris',10,24);
    const body=data.map(r=>COLS.map(([h,k])=>f(cell(r,k))));
    doc.autoTable({startY:27,head:[COLS.map(c=>c[0])],body,theme:'grid',
-    styles:{font:'helvetica',fontSize:6.4,cellPadding:1.4,lineColor:[220,227,236],lineWidth:.1,textColor:navy,valign:'middle',halign:'center'},
-    headStyles:{fillColor:navy,textColor:255,fontStyle:'bold',halign:'center'},alternateRowStyles:{fillColor:grey},
-    columnStyles:Object.fromEntries(COLS.map(([h,k],i)=>[i,k==='style'?{cellWidth:38,fontStyle:'bold'}:k==='remarks'?{cellWidth:34,halign:'left'}:k==='line'?{fontStyle:'bold'}:{}])),
+    styles:{font:'helvetica',fontSize:8,cellPadding:1.8,lineColor:[120,132,148],lineWidth:.25,textColor:navy,valign:'middle',halign:'center',overflow:'linebreak'},
+    headStyles:{fillColor:navy,textColor:255,fontStyle:'bold',halign:'center',fontSize:7.5},alternateRowStyles:{fillColor:grey},
+    columnStyles:Object.fromEntries(COLS.map(([h,k],i)=>[i,k==='style'?{cellWidth:44,fontStyle:'bold',halign:'left'}:k==='remarks'?{cellWidth:36,halign:'left'}:k==='line'?{fontStyle:'bold'}:{}])),
     didDrawPage:()=>{doc.setFontSize(7);doc.setTextColor(140);doc.text('Garment Production Tracker · Cutting Dress 1',10,204);doc.text('Hal. '+doc.internal.getNumberOfPages(),287,204,{align:'right'})},margin:{left:10,right:10,bottom:12}});
    await saveReportFile('Line_Plan_'+scope.replace(/\W+/g,'_')+'_'+stamp()+'.pdf',doc.output('blob'));closeDownloadChoice();
   }catch(err){console.error(err);alert('Download PDF gagal: '+(err&&err.message||err))}
