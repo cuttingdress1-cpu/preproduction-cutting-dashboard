@@ -36,10 +36,10 @@
 </div><section class="panel detail detail-view" id="detail"><div class="detail-header sectionhead"><div><h2 id="detailTitle">Line detail</h2><small>Detailed monitoring</small></div><button class="btn" onclick="closeDetail()">← Overview</button></div><div class="detail-cards" id="detailRows"></div></section><section class="panel detail detail-view" id="statusDetail"><div class="detail-header sectionhead"><div><h2 id="statusDetailTitle">Status detail</h2><small id="statusDetailSubtitle">Style monitoring</small></div><button class="btn" onclick="closeStatusView()">← Overview</button></div><div class="list status-detail-list" id="statusDetailList"></div></section><section class="panel detail detail-view" id="inputView"><div class="detail-header sectionhead"><div><h2 id="inTitle">Input Data</h2><small id="inSub">Khusus pengguna berwenang</small></div><button class="btn" id="inBack">← Overview</button></div><div id="inBody"></div></section>
 <div id="inSheet" class="in-modal" hidden><div class="in-dialog" role="dialog" aria-modal="true" aria-labelledby="inFormTitle"><h3 id="inFormTitle">Tambah data</h3><p id="inFormSub"></p><form id="inForm" autocomplete="off"></form><div class="in-actions"><button type="button" class="in-btn ghost" id="inCancel">Batal</button><button type="button" class="in-btn primary" id="inSave">Simpan</button></div></div></div>
 <div id="inToast" class="in-toast" hidden></div><section class="panel detail detail-view" id="planView"><div class="detail-header sectionhead"><div><h2>Line Plan</h2><small id="planSubtitle">Rencana produksi per line</small></div><button class="btn" onclick="showOverview();setNavActive(document.querySelector('.compact-nav .navpill'))">← Overview</button></div>
-<div class="sew-tools"><select id="planLine" aria-label="Filter line"><option value="all">Semua line</option></select></div>
+<div class="sew-tools"><select id="planLine" aria-label="Filter line"><option value="all">Semua line</option></select><input id="planQ" class="sew-q" type="search" placeholder="Cari line, style, buyer…" aria-label="Cari" autocomplete="off"></div>
 <div class="plan-cards" id="planCards"></div><div class="sew-wrap plan-wrap"><table class="sew-table plan-table"><thead><tr><th class="stk">Line</th><th>Order</th><th>Alloc</th><th>DS</th><th>Style</th><th>Special Process</th><th>TIS</th><th>Order Qty</th><th>Qty Per Line</th><th>FAB ETA</th><th>PCD</th><th>PSD</th><th>PSFD</th><th>DELY</th><th>Remarks</th></tr></thead><tbody id="planBody"></tbody></table></div>
 <div class="sew-note" id="planNote" hidden></div></section><section class="panel detail detail-view" id="sewingView"><div class="detail-header sectionhead"><div><h2>Run in Sewing</h2><small id="sewSubtitle">Monitoring cutting → sewing</small></div><button class="btn" onclick="showOverview();setNavActive(document.querySelector('.compact-nav .navpill'))">← Overview</button></div>
-<div class="sew-tools"><select id="sewLine" aria-label="Filter line"><option value="all">Semua line</option></select></div>
+<div class="sew-tools"><select id="sewLine" aria-label="Filter line"><option value="all">Semua line</option></select><input id="sewQ" class="sew-q" type="search" placeholder="Cari line, style, buyer…" aria-label="Cari" autocomplete="off"></div>
 <div class="plan-cards" id="sewCards"></div><div class="sew-wrap sew-main-wrap"><table class="sew-table"><thead><tr><th class="stk">Line</th><th>Buyer</th><th>Style</th><th>TIS</th><th class="n">Order</th><th class="n">To Cut</th><th class="n">Cumm Cut</th><th class="n">Blc Cut</th><th class="n">Act Stock Cutting</th><th class="n">Cumm Loading</th><th class="n">Act Stock Sewing</th><th class="n">Cumm Produksi</th></tr></thead><tbody id="sewBody"></tbody><tfoot id="sewFoot"></tfoot></table></div>
 <div class="sew-note" id="sewNote" hidden></div></section>
 <div id="downloadChoice" class="download-modal" onclick="if(event.target===this)closeDownloadChoice()"><div class="download-dialog"><h2>Download Report</h2><p>Pilih laporan, line, dan format</p><label for="downloadType" style="font-weight:700;font-size:12px">Laporan</label><select id="downloadType" class="btn" style="width:100%;padding:12px;margin-bottom:12px" onchange="fillDownloadScope()"><option value="detail">Detail Monitoring</option><option value="sewing">Run in Sewing</option><option value="plan">Line Plan</option></select><label for="downloadScope" style="font-weight:700;font-size:12px">Lines to download</label><select id="downloadScope" class="btn" style="width:100%;padding:12px"><option value="all">All Lines</option><option value="1">Line 1</option><option value="2">Line 2</option><option value="3">Line 3</option><option value="4">Line 4</option><option value="5">Line 5</option><option value="6">Line 6</option><option value="8">Line 8</option><option value="9">Line 9</option><option value="10">Line 10</option><option value="11">Line 11</option><option value="12">Line 12</option><option value="13">Line 13</option><option value="14">Line 14</option><option value="16">Line 16</option><option value="17">Line 17</option><option value="19">Line 19</option><option value="20">Line 20</option></select><button class="btn primary" onclick="downloadExcelChoice()">▤ &nbsp;Download Excel</button><button class="btn" onclick="downloadPdfChoice()">▧ &nbsp;Download PDF</button><button class="btn cancel" onclick="closeDownloadChoice()">Cancel</button></div></div><div class="connection" id="connection">Connecting to data source…</div><div class="foot">Preproduction Cutting · refresh otomatis 5 menit</div></div>
@@ -170,7 +170,7 @@ function setOverviewNavigationVisible(visible){
   else{nav.hidden=true;nav.style.setProperty('display','none','important');}
 }
 function openStatusView(st){setOverviewNavigationVisible(false);selectedLine=null;let ov=document.getElementById('overviewView'),lineDetail=document.getElementById('detail'),view=document.getElementById('statusDetail');ov.classList.add('hide');lineDetail.classList.remove('show');view.classList.add('show');let arr=(st==='ATTENTION'?sortByPSD:sortByLine)(records.filter(r=>status(r)===st));document.getElementById('statusDetailTitle').textContent=st==='ATTENTION'?'Follow-up priority':st==='ON TRACK'?'On track':'Completed · OK';document.getElementById('statusDetailSubtitle').textContent=`${arr.length} styles · Click a style's line card for line-level monitoring`;document.getElementById('statusDetailList').innerHTML=arr.length?arr.map(makeItem).join(''):'<div class="empty">No styles in this status</div>';window.scrollTo(0,0);}
-function openFilterView(kind){setOverviewNavigationVisible(false);selectedLine=null;let ov=document.getElementById('overviewView'),lineDetail=document.getElementById('detail'),view=document.getElementById('statusDetail');ov.classList.add('hide');lineDetail.classList.remove('show');view.classList.add('show');let arr=records.slice();document.getElementById('statusDetailTitle').textContent='All styles';document.getElementById('statusDetailSubtitle').textContent=`${arr.length} styles · Full monitoring list`;document.getElementById('statusDetailList').innerHTML=arr.length?arr.map(makeItem).join(''):'<div class="empty">No styles</div>';window.scrollTo(0,0);}function setAllLines(){showOverview();render();window.scrollTo({top:0,behavior:'smooth'});}
+function openFilterView(kind){setOverviewNavigationVisible(false);selectedLine=null;let ov=document.getElementById('overviewView'),lineDetail=document.getElementById('detail'),view=document.getElementById('statusDetail');ov.classList.add('hide');lineDetail.classList.remove('show');view.classList.add('show');let arr=records.slice();document.getElementById('statusDetailTitle').textContent='All styles';document.getElementById('statusDetailSubtitle').textContent=`${arr.length} styles · Full monitoring list`;document.getElementById('statusDetailList').innerHTML=arr.length?arr.map(makeItem).join(''):'<div class="empty">No styles</div>';window.scrollTo(0,0);}function setAllLines(){showOverview();render();window.scrollTo(0,0);}
 function showOverview(){closeStatusView();document.querySelector('nav.compact-nav')&&setOverviewNavigationVisible(true);document.getElementById('overviewView').classList.remove('hide');document.getElementById('detail').classList.remove('show','closing');document.getElementById('statusDetail').classList.remove('show');window.scrollTo(0,0);}
 function closeStatusView(){setOverviewNavigationVisible(true);document.body.classList.remove('detail-open');let h=document.querySelector('.hero');if(h){h.hidden=false;h.style.removeProperty('display')}let ov=document.getElementById('overviewView'),view=document.getElementById('statusDetail');view.classList.remove('show');ov.classList.remove('hide');window.scrollTo(0,0);}
 function openLine(n){
@@ -186,7 +186,7 @@ function openLine(n){
   ov.classList.add('hide');sv.classList.remove('show');
   dt.classList.remove('closing');dt.classList.add('show');
   document.getElementById('detailTitle').textContent=`Line ${n} · Style monitoring`;
-  drawDetail(n);window.scrollTo({top:0,behavior:'smooth'});
+  drawDetail(n);window.scrollTo(0,0);
 }
 function closeDetail(){
   const nav=document.querySelector('nav.compact-nav');
@@ -408,14 +408,14 @@ function tick(){const n=new Date(),c=document.getElementById('clock'),d=document
     if(dt){dt.classList.remove('closing');dt.classList.add('show');}
     const title=document.getElementById('detailTitle');if(title)title.textContent=`Line ${n} · Style monitoring`;
     if(typeof drawDetail==='function')drawDetail(n);
-    window.scrollTo({top:0,behavior:'smooth'});
+    window.scrollTo(0,0);
   };
   window.closeDetail=function(){
     const dt=document.getElementById('detail'),ov=document.getElementById('overviewView');
     if(dt)dt.classList.remove('show','closing');
     selectedLine=null;
     if(ov){ov.classList.remove('hide');ov.classList.add('overview-enter');setTimeout(()=>ov.classList.remove('overview-enter'),400);}
-    window.scrollTo({top:0,behavior:'smooth'});
+    window.scrollTo(0,0);
   };
 })();
 </script>
@@ -887,7 +887,7 @@ const SEWING_CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vSh5uGNUMW
  const cmpLine=(a,b)=>{const x=lkey(a),y=lkey(b);for(let k=0;k<Math.max(x.length,y.length);k++){const d=(x[k]??-1)-(y[k]??-1);if(d)return d}return String(a).localeCompare(String(b))};
  async function load(){
   if(!SEWING_CSV_URL){sewState='nolink';render();return}
-  sewState='loading';render();
+  if(sewState!=='ok'){sewState='loading';render()}
   try{const res=await fetch(SEWING_CSV_URL+(SEWING_CSV_URL.includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store'});if(!res.ok)throw new Error('HTTP '+res.status);
    const rows=parseCSV(await res.text());if(!rows.length)throw new Error('File kosong');
    const head=rows[0].map(nz);const idx={};for(const k in KEYS)idx[k]=head.findIndex(h=>KEYS[k].includes(h));
@@ -897,14 +897,14 @@ const SEWING_CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vSh5uGNUMW
     if(x.sc===null&&x.cc!==null&&x.cl!==null)x.sc=x.cc-x.cl;
     if(x.ss===null&&x.cl!==null&&x.cp!==null)x.ss=x.cl-x.cp;return x});
    sewState='ok';sewTime=new Date().toLocaleTimeString('id-ID');
-  }catch(err){sewState='error';sewErr=err.message}
+  }catch(err){if(sewState!=='ok'||!sewRows.length){sewState='error';sewErr=err.message}}
   render();
  }
  function render(){
   const sel=$('sewLine');if(!sel)return;
   const lines=[...new Set(sewRows.map(r=>r.line))];const cur=sel.value||'all';
   sel.innerHTML='<option value="all">Semua line</option>'+lines.map(l=>`<option value="${e(l)}">Line ${e(l)}</option>`).join('');sel.value=lines.includes(cur)?cur:'all';
-  let rows=sewRows.slice();if(sel.value!=='all')rows=rows.filter(x=>x.line===sel.value);
+  let rows=sewRows.slice();if(sel.value!=='all')rows=rows.filter(x=>x.line===sel.value);{const qs=nz(($('sewQ')||{}).value||'');if(qs)rows=rows.filter(x=>nz(x.line+' '+x.buyer+' '+x.style).includes(qs))}
   const cls=v=>v===null?'n muted':v>0?'n pos':v<0?'n neg':'n zero';
   const msg={nolink:'Link File 2 (Run in Sewing) belum dipasang.',loading:'Memuat data Run in Sewing…',error:'Gagal memuat File 2 · '+sewErr}[sewState];
   $('sewBody').innerHTML=(sewState==='ok'&&rows.length)?rows.map(x=>`<tr><td class="stk">${e(x.line)}</td><td>${e(x.buyer||'—')}</td><td class="style" title="${e(x.style)}">${e(x.style)}</td><td class="n">${e(x.tis||'—')}</td><td class="n">${f(x.order)}</td><td class="n">${f(x.toCut)}</td><td class="n">${f(x.cc)}</td><td class="${cls(x.blc)}">${f(x.blc)}</td><td class="n">${f(x.sc)}</td><td class="n">${f(x.cl)}</td><td class="n">${f(x.ss)}</td><td class="n">${f(x.cp)}</td></tr>`).join('')
@@ -922,12 +922,12 @@ const SEWING_CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vSh5uGNUMW
  window.openSewingView=function(){
   $('overviewView').classList.add('hide');$('detail').classList.remove('show');$('statusDetail').classList.remove('show');
   const nav=document.querySelector('nav.compact-nav');if(nav){nav.hidden=false;nav.style.removeProperty('display')}
-  $('sewingView').classList.add('show');if(sewState==='idle'||sewState==='error')load();else render();window.scrollTo({top:0,behavior:'smooth'});
+  $('sewingView').classList.add('show');if(sewState==='idle'||sewState==='error')load();else render();window.scrollTo(0,0);
  };
  const hide=()=>{const v=$('sewingView');if(v)v.classList.remove('show')};
  ['showOverview','openStatusView','openFilterView','openLine'].forEach(n=>{const o=window[n];if(typeof o==='function')window[n]=function(){hide();if(n!=='showOverview'){const s=$('navSewing');if(s)s.classList.remove('active')}return o.apply(this,arguments)}});
  const oldR=window.refreshData;window.refreshData=async function(){const res=await oldR.apply(this,arguments);load();return res};
- document.addEventListener('change',ev=>{if(ev.target.id==='sewLine')render()});
+ document.addEventListener('change',ev=>{if(ev.target.id==='sewLine')render()});let sqT;document.addEventListener('input',ev=>{if(ev.target.id==='sewQ'){clearTimeout(sqT);sqT=setTimeout(render,150)}});
 })();</script>
 <script id="download-sewing-js">
 (function(){
@@ -1005,7 +1005,7 @@ const SEWING_CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vSh5uGNUMW
 /* ===== VERSI APLIKASI =====
    Setiap kali mengubah file ini, ganti angka versi di bawah (misal 2026.12.04-2).
    Pengguna yang sedang membuka aplikasi akan melihat tombol "Versi baru tersedia". */
-const APP_VERSION='2026.12.10-2';
+const APP_VERSION='2026.12.11-1';
 (function(){
  if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
  const bar=document.createElement('button');bar.id='updateBar';bar.type='button';bar.hidden=true;bar.textContent='✦ Versi baru tersedia — ketuk untuk memperbarui';
@@ -1112,6 +1112,7 @@ const INPUT_API_URL='https://script.google.com/macros/s/AKfycbzQOdm416C76yS2O6Kf
   document.querySelectorAll('.in-file').forEach(b=>b.onclick=()=>openFile(b.dataset.f));
   $('inOut').onclick=()=>{pw='';try{sessionStorage.removeItem('cd1pw')}catch(_){};viewLogin()};
  }
+ async function quietReload(){try{const d2=await api({action:'list',file});if(d2&&d2.rows){data=d2;renderList()}}catch(_){}}
  async function openFile(k){
   file=k;q='';setHead(FILES[k].short,'Memuat data…',['← Pilih file',viewFiles]);
   $('inBody').innerHTML='<div class="in-empty">Memuat data dari spreadsheet…</div>';
@@ -1127,7 +1128,7 @@ const INPUT_API_URL='https://script.google.com/macros/s/AKfycbzQOdm416C76yS2O6Kf
   setHead(FILES[file].short,`${data.rows.length} baris data · Spreadsheet File ${file}`,['← Pilih file',viewFiles]);
   $('inBody').innerHTML=`<div class="in-bar"><input class="in-input" id="inQ" type="search" placeholder="Cari line, style, buyer…" value="${e(q)}"><button type="button" class="in-btn" id="inReload" title="Muat ulang">↻</button><button type="button" class="in-btn primary" id="inAdd">＋ Tambah data</button></div>
   <div class="in-list">${rows.length?rows.map(r=>`<div class="in-row"><div class="tx"><strong>${e(iS>=0?r.values[iS]:'Baris '+r.row)}</strong><small>${iL>=0?'Line '+e(r.values[iL]):''}${iB>=0&&r.values[iB]?' · '+e(r.values[iB]):''}${iO>=0&&r.values[iO]?' · '+e(r.values[iO]):''} · baris ${r.row}</small></div><button type="button" class="in-btn" data-ed="${r.row}">Edit</button><button type="button" class="in-btn danger" data-del="${r.row}">Hapus</button></div>`).join(''):'<div class="in-empty">Tidak ada data.</div>'}</div>`;
-  const qi=$('inQ');qi.oninput=()=>{q=qi.value;const pos=qi.selectionStart;renderList();const n=$('inQ');n.focus();try{n.setSelectionRange(pos,pos)}catch(_){}};
+  const qi=$('inQ');let qt;qi.oninput=()=>{q=qi.value;clearTimeout(qt);qt=setTimeout(()=>{const pos=qi.selectionStart;renderList();const n=$('inQ');n.focus();try{n.setSelectionRange(pos,pos)}catch(_){}},160)};
   $('inReload').onclick=()=>openFile(file);$('inAdd').onclick=()=>openForm(null);
   document.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>openForm(data.rows.find(r=>r.row==b.dataset.ed)));
   document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>del(data.rows.find(r=>r.row==b.dataset.del)));
@@ -1150,15 +1151,15 @@ const INPUT_API_URL='https://script.google.com/macros/s/AKfycbzQOdm416C76yS2O6Kf
   $('inForm').querySelectorAll('input[data-i]').forEach(inp=>{const i=+inp.dataset.i;if(data.formulaCols[i])return;const v=inp.value.trim();if(!editing||v!==String(editing.values[i]).trim()){out[data.headers[i]]=v;changed++}});
   if(!editing){const iL=col('LINE'),iS=col('STYLE');if((iL>=0&&!out[data.headers[iL]])||(iS>=0&&!out[data.headers[iS]])){toast('LINE dan STYLE wajib diisi',true);return}}
   if(editing&&!changed){closeForm();return}
-  const b=$('inSave');b.disabled=true;b.textContent='Menyimpan…';
-  try{const j=await api(editing?{action:'update',file,row:editing.row,expect:keysOf(editing),data:out}:{action:'add',file,data:out});closeForm();toast('✓ '+j.msg);await openFile(file);afterWrite()}
+  const editing_=editing;const b=$('inSave');b.disabled=true;b.textContent='Menyimpan…';
+  try{const j=await api(editing?{action:'update',file,row:editing.row,expect:keysOf(editing),data:out}:{action:'add',file,data:out});closeForm();toast('✓ '+j.msg);if(editing_&&editing_.row){const rr=data.rows.find(x=>x.row===editing_.row);if(rr)data.headers.forEach((h,i)=>{if(h in out)rr.values[i]=out[h]})}renderList();quietReload();setTimeout(afterWrite,400)}
   catch(er){toast(er.message,true);if(!pw){closeForm();viewLogin(er.message)}}
   finally{b.disabled=false;b.textContent='Simpan'}
  }
  async function del(r){
   const iS=col('STYLE'),iL=col('LINE');
   if(!confirm(`Hapus data ini dari spreadsheet?\n\nLine ${iL>=0?r.values[iL]:''} · ${iS>=0?r.values[iS]:''}\n\nTindakan ini tidak bisa dibatalkan.`))return;
-  try{const j=await api({action:'delete',file,row:r.row,expect:keysOf(r)});toast('✓ '+j.msg);await openFile(file);afterWrite()}
+  try{const j=await api({action:'delete',file,row:r.row,expect:keysOf(r)});toast('✓ '+j.msg);data.rows=data.rows.filter(x=>x.row!==r.row);renderList();quietReload();setTimeout(afterWrite,400)}
   catch(er){toast(er.message,true);if(!pw)viewLogin(er.message)}
  }
  function afterWrite(){try{refreshData()}catch(_){}}
@@ -1169,14 +1170,19 @@ const INPUT_API_URL='https://script.google.com/macros/s/AKfycbzQOdm416C76yS2O6Kf
   ['overviewView'].forEach(id=>$(id).classList.add('hide'));['detail','statusDetail','sewingView'].forEach(id=>{const v=$(id);if(v)v.classList.remove('show')});
   const nav=document.querySelector('nav.compact-nav');if(nav){nav.hidden=false;nav.style.removeProperty('display')}
   setNavActive(document.querySelector('.navdropdown .navpill'));
-  $('inputView').classList.add('show');pw?viewFiles():viewLogin();window.scrollTo({top:0,behavior:'smooth'});
+  $('inputView').classList.add('show');pw?viewFiles():viewLogin();window.scrollTo(0,0);
  };
  const hide=()=>{$('inputView').classList.remove('show');closeForm()};
  ['showOverview','openStatusView','openFilterView','openLine','openSewingView'].forEach(n=>{const o=window[n];if(typeof o==='function')window[n]=function(){hide();return o.apply(this,arguments)}});
 })();
 </script>
 <style id="plan-css">
-#planLine{flex:1;min-width:120px;height:40px;padding:0 10px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:600 13px Inter,sans-serif}
+#sewLine,#planLine{flex:1 1 100%}
+.sew-q{flex:1 1 100%;height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:500 14px Inter,sans-serif}
+.sew-q::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+@media(min-width:821px){#sewLine,#planLine{flex:0 0 220px}.sew-q{flex:1 1 260px}}
+.pc,.in-row{content-visibility:auto;contain-intrinsic-size:auto 230px}
+#planLine{min-width:120px;height:40px;padding:0 10px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:600 13px Inter,sans-serif}
 #planView .sew-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 12px}
 .plan-table{min-width:1450px}
 .plan-cards{display:none}
@@ -1223,22 +1229,22 @@ const PLAN_CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vQrcVX5VeJbX
  const cmp=(a,b)=>{const x=lk(a),y=lk(b);for(let k=0;k<Math.max(x.length,y.length);k++){const d=(x[k]??-1)-(y[k]??-1);if(d)return d}return String(a).localeCompare(String(b))};
  async function load(){
   if(!PLAN_CSV_URL){state='nolink';render();return}
-  state='loading';render();
+  if(state!=='ok'){state='loading';render()}
   try{const res=await fetch(PLAN_CSV_URL+(PLAN_CSV_URL.includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store'});if(!res.ok)throw new Error('HTTP '+res.status);
    const all=parse(await res.text());if(!all.length)throw new Error('File kosong');
    const head=all[0].map(nz),idx={};COLS.forEach(([k,al])=>idx[k]=head.findIndex(h=>al.includes(h)));
    rows=all.slice(1).map(r=>{const o={};for(const k in idx)o[k]=idx[k]<0?'':(r[idx[k]]??'').trim();o.line=o.line.replace(/^line\s*/i,'');return o}).filter(o=>o.line||o.style);
    state='ok';time=new Date().toLocaleTimeString('id-ID');
    const miss=COLS.filter(([k])=>idx[k]<0).map(([k,al])=>al[0].toUpperCase());window.__planMiss=miss;
-  }catch(x){state='error';err=x.message}
+  }catch(x){if(state!=='ok'||!rows.length){state='error';err=x.message}}
   render();
  }
  function render(){
   const sel=$('planLine');if(!sel)return;
   const lines=[...new Set(rows.map(r=>r.line).filter(Boolean))].sort(cmp),cur=sel.value||'all';
   sel.innerHTML='<option value="all">Semua line</option>'+lines.map(l=>`<option value="${e(l)}">Line ${e(l)}</option>`).join('');sel.value=lines.includes(cur)?cur:'all';
-  const q='';
-  let d=rows.filter(r=>(sel.value==='all'||r.line===sel.value)&&(!q||nz(Object.values(r).join(' ')).includes(q)));
+  const q=nz(($('planQ')||{}).value||'');
+  let d=rows.filter(r=>(sel.value==='all'||r.line===sel.value)&&(!q||nz(r.line+' '+r.order+' '+r.style).includes(q)));
   d.sort((a,b)=>cmp(a.line,b.line));
   const MON=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
   const fd=v=>{const x=String(v??'').trim();if(!x)return '';try{const d=typeof priorityDateValue==='function'?priorityDateValue(x):null;return d?d.getDate()+' '+MON[d.getMonth()]:x}catch(_){return x}};
@@ -1255,12 +1261,12 @@ const PLAN_CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vQrcVX5VeJbX
  window.openPlanView=function(){
   $('overviewView').classList.add('hide');['detail','statusDetail','sewingView','inputView'].forEach(id=>{const v=$(id);if(v)v.classList.remove('show')});
   const nav=document.querySelector('nav.compact-nav');if(nav){nav.hidden=false;nav.style.removeProperty('display')}
-  $('planView').classList.add('show');if(state==='idle'||state==='error')load();else render();window.scrollTo({top:0,behavior:'smooth'});
+  $('planView').classList.add('show');if(state==='idle'||state==='error')load();else render();window.scrollTo(0,0);
  };
  const hide=()=>{const v=$('planView');if(v)v.classList.remove('show')};
  ['showOverview','openStatusView','openFilterView','openLine','openSewingView','openInputView'].forEach(n=>{const o=window[n];if(typeof o==='function')window[n]=function(){hide();return o.apply(this,arguments)}});
  const oldR=window.refreshData;window.refreshData=async function(){const r=await oldR.apply(this,arguments);if(state!=='idle')load();return r};
- document.addEventListener('change',ev=>{if(ev.target.id==='planLine')render()});
+ document.addEventListener('change',ev=>{if(ev.target.id==='planLine')render()});let pqT;document.addEventListener('input',ev=>{if(ev.target.id==='planQ'){clearTimeout(pqT);pqT=setTimeout(render,150)}});
  
 })();
 </script>
