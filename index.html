@@ -1011,7 +1011,7 @@ const SEWING_CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vSh5uGNUMW
 /* ===== VERSI APLIKASI =====
    Setiap kali mengubah file ini, ganti angka versi di bawah (misal 2026.12.04-2).
    Pengguna yang sedang membuka aplikasi akan melihat tombol "Versi baru tersedia". */
-const APP_VERSION='2026.12.16-4';
+const APP_VERSION='2026.12.16-6';
 (function(){
  if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
  const bar=document.createElement('button');bar.id='updateBar';bar.type='button';bar.hidden=true;bar.textContent='✦ Versi baru tersedia — ketuk untuk memperbarui';
@@ -1088,11 +1088,11 @@ const INPUT_API_URL='https://script.google.com/macros/s/AKfycbzQOdm416C76yS2O6Kf
  const e=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const N=s=>String(s??'').trim().toUpperCase().replace(/[_\-]/g,' ').replace(/\s+/g,' ');
  const FILES={'1':{name:'File 1 · Detail Monitoring',short:'Detail Monitoring'},'2':{name:'File 2 · Run in Cutting',short:'Run in Cutting'},'3':{name:'File 3 · Line Plan',short:'Line Plan'},'4':{name:'File 4 · Run in Sewing',short:'Run in Sewing'}};
- let pws={},file=null,data=null,q='',editing=null;const savePws=()=>{try{sessionStorage.setItem('cd1pws',JSON.stringify(pws))}catch(_){}};
+ let pws={},file=null,data=null,q='',editing=null;const savePws=()=>{};
  const DEVICE=(()=>{let id='';try{id=localStorage.getItem('cd1dev')||''}catch(_){};if(!id){id=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now()).replace(/-/g,'').slice(0,20);try{localStorage.setItem('cd1dev',id)}catch(_){}}
   const ua=navigator.userAgent,os=/iPhone|iPad/.test(ua)?'iPhone':/Android/.test(ua)?'Android':/Windows/.test(ua)?'Windows':/Mac/.test(ua)?'Mac':'Perangkat';
   const app=window.Capacitor?'Aplikasi':(window.matchMedia&&matchMedia('(display-mode: standalone)').matches?'Aplikasi web':'Browser');return {id,name:os+' · '+app}})();
- try{pws=JSON.parse(sessionStorage.getItem('cd1pws')||'{}')||{};sessionStorage.removeItem('cd1pw')}catch(_){pws={}}
+ try{sessionStorage.removeItem('cd1pws');sessionStorage.removeItem('cd1pw')}catch(_){}pws={};
  async function api(body){
   if(!INPUT_API_URL)throw new Error('Link Input Data (Apps Script) belum dipasang.');
   const r=await fetch(INPUT_API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({password:pws[body.file]||'',device:DEVICE},body))});
@@ -1113,7 +1113,7 @@ const INPUT_API_URL='https://script.google.com/macros/s/AKfycbzQOdm416C76yS2O6Kf
   setTimeout(()=>{const i=$('inPw');if(i)i.focus()},50);
  }
  function viewFiles(){
-  file=null;data=null;
+  pws={};file=null;data=null;editing=null;
   setHead('Input Data','Pilih file · password diminta saat file dibuka',toOverview);
   $('inBody').innerHTML=`<div class="in-files">${Object.entries(FILES).map(([k,f])=>`<button type="button" class="in-file" data-f="${k}"><b>${k}</b><span><strong>${e(f.short)}</strong><small>${pws[k]?'🔓 terbuka':'🔒 perlu password'}</small></span></button>`).join('')}</div>${Object.keys(pws).length?'<div style="text-align:center;margin-top:16px"><button type="button" class="in-btn ghost" id="inOut">Kunci semua file</button></div>':''}`;
   document.querySelectorAll('.in-file').forEach(b=>b.onclick=()=>openFile(b.dataset.f));
@@ -1227,7 +1227,8 @@ const INPUT_API_URL='https://script.google.com/macros/s/AKfycbzQOdm416C76yS2O6Kf
   setNavActive(document.querySelector('.navdropdown .navpill'));
   $('inputView').classList.add('show');viewFiles();window.scrollTo(0,0);
  };
- const hide=()=>{$('inputView').classList.remove('show');closeForm()};
+ const hide=()=>{pws={};file=null;data=null;$('inputView').classList.remove('show');closeForm()};
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&$('inputView').classList.contains('show')){closeForm();viewFiles()}});
  ['showOverview','openStatusView','openFilterView','openLine','openSewingView'].forEach(n=>{const o=window[n];if(typeof o==='function')window[n]=function(){hide();return o.apply(this,arguments)}});
 })();
 </script>
@@ -1424,10 +1425,14 @@ const PLAN_CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vQrcVX5VeJbX
 .cc details{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
 .cc summary{cursor:pointer;text-align:center;font:700 13px/1.2 Inter,sans-serif;color:var(--brand,#1F5FD1);list-style:none}
 .cc summary::-webkit-details-marker{display:none}
-.cc-lot{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin-top:8px;font:500 12.5px/1.3 Inter,sans-serif}
-.cc-lot>b{font:800 13px/1.2 Inter,sans-serif;color:var(--ink);padding:3px 9px;border-radius:7px;background:var(--surface2,#F1F5FB)}
-.cc-lot span{padding:3px 8px;border-radius:7px;border:1px solid var(--line);color:var(--ink)}
-.cc-lot span em{font-style:normal;color:var(--muted);margin-right:3px}
+.cc-lots{display:grid;gap:10px;margin-top:12px}
+.cc-lot{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+.cc-lot-h{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;background:var(--brand-soft,#E3EEFF);font:800 14px/1.2 Inter,sans-serif;color:var(--ink)}
+.cc-lot-h span{font:700 12px/1.2 Inter,sans-serif;color:var(--brand,#1F5FD1)}
+.cc-lot-r{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;border-top:1px solid var(--line);font:600 14px/1.2 Inter,sans-serif;color:var(--ink)}
+.cc-lot-r:nth-child(odd){background:var(--surface2,#F6F9FE)}
+.cc-lot-r em{font-style:normal;color:var(--muted);font-weight:600}
+.cc-lot-r b{font:800 15px/1.2 Inter,sans-serif;font-variant-numeric:tabular-nums}
 .pc-auto{background:#E3F6EC!important;color:#0F6B3E!important}
 .in-info{min-height:18px;margin:-4px 0 0;font:600 12.5px/1.4 Inter,sans-serif;color:var(--muted)}
 #inForm select.in-input{height:44px}
@@ -1498,8 +1503,8 @@ const PLAN_CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vQrcVX5VeJbX
   if(cutState==='ok'&&items.length){
    box.innerHTML=`<article class="cc cc-total"><header><span class="pc-line">Total</span><h3>${items.length} style</h3></header><div class="pc-grid">${grid(tot,items.reduce((a,x)=>a+new Set(x.o.lots.map(l=>l.lot)).size,0))}</div></article>`+
    items.map(({o,s})=>{const lots=[...new Set(o.lots.map(l=>l.lot))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
-    const det=lots.map(l=>`<div class="cc-lot"><b>Lot ${e(l)}</b>${PROC.map(p=>{const v=o.lots.filter(x=>x.lot===l&&x.proses===p).reduce((a,x)=>a+x.pcs,0);return v?`<span><em>${p}</em>${fmt(v)}</span>`:''}).join('')}</div>`).join('');
-    return `<article class="cc"><header><span class="pc-line">${s?e(s.line):'—'}</span><h3>${e(o.style)}</h3></header><div class="pc-chips">${s&&s.buyer?`<span class="pc-chip"><i>Buyer</i> ${e(s.buyer)}</span>`:''}${s?'':'<span class="pc-chip warn">Style tidak ada di Run in Sewing</span>'}</div><div class="pc-grid">${grid(o.tot,lots.length)}</div><details><summary>Detail Lot (${lots.length})</summary>${det}</details></article>`}).join('');
+    const det='<div class="cc-lots">'+lots.map(l=>{const rows=PROC.map(p=>{const v=o.lots.filter(x=>x.lot===l&&x.proses===p).reduce((a,x)=>a+x.pcs,0);return v?`<div class="cc-lot-r"><em>${p}</em><b>${fmt(v)}</b></div>`:''}).join('');return `<div class="cc-lot"><div class="cc-lot-h">Lot ${e(l)}<span>${PROC.filter(p=>o.lots.some(x=>x.lot===l&&x.proses===p)).length} proses</span></div>${rows}</div>`}).join('')+'</div>';
+    return `<article class="cc"><header><span class="pc-line">${s?e(s.line):'—'}</span><h3>${e(o.style)}</h3></header><div class="pc-chips">${s&&s.buyer?`<span class="pc-chip"><i>Buyer</i> ${e(s.buyer)}</span>`:''}${s?'':'<span class="pc-chip warn">Style tidak ada di Run in Sewing</span>'}</div><div class="pc-grid">${grid(o.tot,lots.length)}</div><details open><summary>Detail Lot (${lots.length})</summary>${det}</details></article>`}).join('');
   }else box.innerHTML=`<div class="sew-empty" style="padding:24px;text-align:center">${msg||(q?'Tidak ada style yang cocok.':'Belum ada data Run in Cutting. Tambahkan lewat Monitor → ✎ Input Data → Run in Cutting.')}</div>`;
   const n=$('cutSubtitle');if(n)n.textContent=cutState==='ok'?`${window.cutTotals.size} style · ${cutRows.length} baris lot · Update ${cutTime}`:'Proses cutting per style';
   const nt=$('cutNote');if(nt){nt.hidden=cutState!=='error';nt.textContent=cutState==='error'?'Pastikan Apps Script sudah diperbarui (Terapkan → Kelola deployment → Versi baru) dan tab "Run in Cutting" ada di spreadsheet File 2.':''}
