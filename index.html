@@ -1011,7 +1011,7 @@ const SEWING_CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vSh5uGNUMW
 /* ===== VERSI APLIKASI =====
    Setiap kali mengubah file ini, ganti angka versi di bawah (misal 2026.12.04-2).
    Pengguna yang sedang membuka aplikasi akan melihat tombol "Versi baru tersedia". */
-const APP_VERSION='2026.12.16-6';
+const APP_VERSION='2026.12.17-1';
 (function(){
  if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
  const bar=document.createElement('button');bar.id='updateBar';bar.type='button';bar.hidden=true;bar.textContent='✦ Versi baru tersedia — ketuk untuk memperbarui';
@@ -1128,6 +1128,7 @@ const INPUT_API_URL='https://script.google.com/macros/s/AKfycbzQOdm416C76yS2O6Kf
  }
  const col=name=>data.headers.findIndex(h=>N(h)===name);
  function renderList(){
+  if(file==='2')return renderCutList();
   const iL=col('LINE'),iS=col('STYLE'),iB=col('BUYER'),iO=col('ORDER');
   const lk=l=>(String(l).match(/\d+/g)||['9999']).map(Number);
   const cmp=(a,b)=>{const x=lk(a),y=lk(b);for(let k=0;k<Math.max(x.length,y.length);k++){const d=(x[k]??-1)-(y[k]??-1);if(d)return d}return 0};
@@ -1179,44 +1180,96 @@ const INPUT_API_URL='https://script.google.com/macros/s/AKfycbzQOdm416C76yS2O6Kf
  const numOf=v=>{const n=parseFloat(String(v??'').replace(',','.'));return isFinite(n)?n:0};
  const cutStyles=()=>{try{return [...new Set(window.getSewRows().map(x=>x.style))]}catch(_){return[]}};
  function pushCut(){if(!window.cutFromRows||!data)return;const iS=col('STYLE'),iL=col('LOT'),iP=col('PROSES'),iQ=col('PCS');window.cutFromRows(data.rows.map(x=>({style:x.values[iS],lot:x.values[iL],proses:x.values[iP],pcs:numOf(x.values[iQ])})))}
- function cutInfo(){const el=$('fInfo');if(!el)return;const st=$('fStyle').value.trim(),p=$('fProses').value;if(!st){el.textContent='';return}
-  const iS=col('STYLE'),iP=col('PROSES'),iQ=col('PCS'),k=N(st);let tot=0,n=0;
-  data.rows.forEach(x=>{if(N(x.values[iS])===k&&String(x.values[iP]).toLowerCase()===p.toLowerCase()&&(!editing||x.row!==editing.row)){tot+=numOf(x.values[iQ]);n++}});
-  el.textContent=n?`Sudah ada ${n} lot ${p} untuk style ini: total ${tot.toLocaleString('id-ID')} pcs`:`Belum ada data ${p} untuk style ini`}
- function openCutForm(r){
-  editing=r;const iS=col('STYLE'),iL=col('LOT'),iP=col('PROSES'),iQ=col('PCS');
-  $('inFormTitle').textContent=r?'Edit data Run in Cutting':'Tambah data Run in Cutting';
-  $('inFormSub').textContent=r?`Baris ${r.row}`:'Satu baris = satu Lot. Tambah beberapa Lot untuk style yang sama; total PCS dijumlahkan otomatis.';
-  const pr=r?(PROC.find(p=>p.toLowerCase()===String(r.values[iP]).toLowerCase())||PROC[1]):lastProc;
-  $('inForm').innerHTML=`<div class="full"><label for="fProses">Proses</label><select class="in-input" id="fProses">${PROC.map(p=>`<option${p===pr?' selected':''}>${p}</option>`).join('')}</select></div>
-   <div class="full"><label for="fStyle">Style</label><input class="in-input" id="fStyle" list="inStyles" value="${e(r?r.values[iS]:'')}" placeholder="Pilih atau ketik style" autocomplete="off"><datalist id="inStyles">${cutStyles().map(x=>`<option value="${e(x)}">`).join('')}</datalist></div>
-   <div><label for="fLot">Lot</label><input class="in-input" id="fLot" value="${e(r?r.values[iL]:'')}" placeholder="contoh: 1 atau A" autocomplete="off"></div>
-   <div><label for="fPcs">PCS</label><input class="in-input" id="fPcs" inputmode="numeric" value="${e(r?r.values[iQ]:'')}" placeholder="jumlah pcs" autocomplete="off"></div>
-   <div class="full in-info" id="fInfo"></div>`;
-  ['fStyle','fProses'].forEach(i=>{$(i).addEventListener('input',cutInfo);$(i).addEventListener('change',cutInfo)});
-  cutInfo();$('inCancel').textContent='Batal';$('inSheet').hidden=false;setTimeout(()=>{const f=$(r?'fPcs':'fStyle');if(f)f.focus()},60);
+
+ /* ----- Run in Cutting: daftar per Style > Lot, form satu Lot (semua proses sekaligus) ----- */
+ const SHORT={Spreading:'Spread',Cutting:'Cut',Numbering:'Num',Repining:'Repin',Gosok:'Gosok',Fuse:'Fuse',Loading:'Load'};
+ const nfmt=v=>Number(v).toLocaleString('id-ID');
+ let cutOpen=new Set();
+ function cutModel(){
+  const iS=col('STYLE'),iL=col('LOT'),iP=col('PROSES'),iQ=col('PCS'),m=new Map();
+  data.rows.forEach(r=>{const s=String(r.values[iS]).trim();if(!s)return;const k=N(s);let o=m.get(k);if(!o){o={k,name:s,lots:new Map(),tot:{}};m.set(k,o)}
+   const l=String(r.values[iL]).trim();let lo=o.lots.get(l);if(!lo){lo={lot:l,p:{}};o.lots.set(l,lo)}
+   const p=PROC.find(x=>x.toLowerCase()===String(r.values[iP]).toLowerCase());if(!p)return;const v=numOf(r.values[iQ]);lo.p[p]=(lo.p[p]||0)+v;o.tot[p]=(o.tot[p]||0)+v});
+  return m;
+ }
+ const lotSortC=(a,b)=>String(a).localeCompare(String(b),undefined,{numeric:true});
+ function renderCutList(){
+  const m=cutModel(),qq=q.toLowerCase().trim();let list=[...m.values()].sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
+  if(qq)list=list.filter(o=>o.name.toLowerCase().includes(qq)||[...o.lots.keys()].some(l=>('lot '+l).toLowerCase().includes(qq)));
+  const nLot=list.reduce((a,o)=>a+o.lots.size,0);
+  setHead(FILES[file].short,`${m.size} style · ${[...m.values()].reduce((a,o)=>a+o.lots.size,0)} lot`,['← Pilih file',viewFiles]);
+  const card=o=>{const lots=[...o.lots.values()].sort((a,b)=>lotSortC(a.lot,b.lot)),open=qq||list.length===1||cutOpen.has(o.k);
+   return `<details class="cl-st" data-k="${e(o.k)}"${open?' open':''}><summary><span class="cl-n"><strong>${e(o.name)}</strong><small>${lots.length} lot</small></span><span class="cl-t"><i>Cutting <b>${o.tot.Cutting?nfmt(o.tot.Cutting):'–'}</b></i><i>Loading <b>${o.tot.Loading?nfmt(o.tot.Loading):'–'}</b></i></span></summary>
+    <div class="cl-body">${lots.map(l=>`<button type="button" class="cl-lot" data-style="${e(o.name)}" data-lot="${e(l.lot)}"><span class="cl-lh"><b>Lot ${e(l.lot)}</b><u>Ubah ›</u></span><span class="cl-v">${PROC.map(p=>`<i class="${l.p[p]?'':'z'}"><em>${SHORT[p]}</em>${l.p[p]?nfmt(l.p[p]):'–'}</i>`).join('')}</span></button>`).join('')}
+    <button type="button" class="in-btn cl-add" data-addlot="${e(o.name)}">＋ Tambah Lot baru</button></div></details>`};
+  $('inBody').innerHTML=`<div class="in-bar"><input class="in-input" id="inQ" type="search" placeholder="Cari style atau lot…" value="${e(q)}"><button type="button" class="in-btn" id="inReload" title="Muat ulang">↻</button><button type="button" class="in-btn primary" id="inAdd">＋ Tambah Lot</button></div>
+   <div class="cl-help">Pilih style → ketuk lot untuk mengubah, atau tambah lot baru. Isi PCS tiap proses dalam satu form.</div>
+   <div class="cl-list">${list.length?list.map(card).join(''):'<div class="in-empty">'+(m.size?'Tidak ada yang cocok.':'Belum ada data. Tekan “＋ Tambah Lot”.')+'</div>'}</div>`;
+  const qi=$('inQ');let qt;qi.oninput=()=>{q=qi.value;clearTimeout(qt);qt=setTimeout(()=>{const pos=qi.selectionStart;renderList();const n=$('inQ');n.focus();try{n.setSelectionRange(pos,pos)}catch(_){}},160)};
+  $('inReload').onclick=()=>openFile(file);$('inAdd').onclick=()=>openCutForm(null,'');
+  document.querySelectorAll('.cl-st').forEach(d=>d.addEventListener('toggle',()=>{d.open?cutOpen.add(d.dataset.k):cutOpen.delete(d.dataset.k)}));
+  document.querySelectorAll('.cl-lot').forEach(b=>b.onclick=()=>openCutForm({style:b.dataset.style,lot:b.dataset.lot}));
+  document.querySelectorAll('[data-addlot]').forEach(b=>b.onclick=()=>openCutForm(null,b.dataset.addlot));
+ }
+ function cutInfo(){const el=$('fInfo');if(!el)return;const st=$('fStyle').value.trim();if(!st||editing){el.textContent='';return}
+  const o=cutModel().get(N(st));el.textContent=o?`Style ini sudah punya ${o.lots.size} lot: ${[...o.lots.keys()].sort(lotSortC).join(', ')}`:'Style baru di Run in Cutting'}
+ function lotRows(style,lot){const iS=col('STYLE'),iL=col('LOT'),iP=col('PROSES'),m={};data.rows.forEach(r=>{if(N(r.values[iS])===N(style)&&N(r.values[iL])===N(lot)){const p=PROC.find(x=>x.toLowerCase()===String(r.values[iP]).toLowerCase());if(p)m[p]=r}});return m}
+ function openCutForm(r,preset){
+  editing=r||null;const iQ=col('PCS'),ex=r?lotRows(r.style,r.lot):{};
+  let nextLot='';if(!r&&preset){const o=cutModel().get(N(preset));if(o){const ls=[...o.lots.keys()];if(ls.every(x=>/^\d+$/.test(x)))nextLot=String(Math.max(0,...ls.map(Number))+1)}else nextLot='1'}
+  $('inFormTitle').textContent=r?`Lot ${r.lot}`:'Tambah Lot';
+  $('inFormSub').textContent=r?r.style:'Isi PCS proses yang sudah jalan. Yang belum, kosongkan saja.';
+  $('inForm').innerHTML=`<div class="full"><label for="fStyle">Style</label><input class="in-input" id="fStyle" list="inStyles" value="${e(r?r.style:(preset||''))}" placeholder="Pilih atau ketik style" autocomplete="off"${r?' readonly':''}><datalist id="inStyles">${cutStyles().map(x=>`<option value="${e(x)}">`).join('')}</datalist></div>
+   <div class="full"><label for="fLot">Lot</label><input class="in-input" id="fLot" value="${e(r?r.lot:nextLot)}" placeholder="contoh: 1 atau A" autocomplete="off"${r?' readonly':''}></div>
+   <div class="full in-info" id="fInfo"></div>
+   <div class="full cl-grid">${PROC.map(p=>`<div><label for="fp_${p}">${p}</label><input class="in-input" id="fp_${p}" data-p="${p}" inputmode="numeric" value="${ex[p]?e(ex[p].values[iQ]):''}" placeholder="PCS" autocomplete="off"></div>`).join('')}</div>
+   ${r?'<div class="full"><button type="button" class="in-btn danger" id="fDelLot" style="width:100%">Hapus seluruh Lot ini</button></div>':''}`;
+  $('fStyle').addEventListener('input',cutInfo);$('fStyle').addEventListener('change',cutInfo);
+  if(r)$('fDelLot').onclick=delLot;
+  cutInfo();$('inCancel').textContent='Batal';$('inSheet').hidden=false;setTimeout(()=>{const f=!r&&!$('fStyle').value?$('fStyle'):(!r&&!$('fLot').value?$('fLot'):$('fp_Spreading'));if(f)f.focus()},60);
+ }
+ async function runOps(ops,onStep){
+  const iS=col('STYLE'),iL=col('LOT'),iP=col('PROSES'),iQ=col('PCS');let done=0;
+  try{
+   for(const o of ops){onStep&&onStep(done+1,ops.length);
+    if(o.t==='add'){const j=await api({action:'add',file,data:{STYLE:o.style,LOT:o.lot,PROSES:o.p,PCS:o.v}});const v=data.headers.map(()=>'');v[iS]=o.style;v[iL]=o.lot;v[iP]=o.p;v[iQ]=o.v;data.rows.push({row:j.row,values:v})}
+    else if(o.t==='upd'){await api({action:'update',file,row:o.ex.row,expect:keysOf(o.ex),data:{PCS:o.v}});o.ex.values[iQ]=o.v}
+    else{await api({action:'delete',file,row:o.ex.row,expect:keysOf(o.ex)});data.rows=data.rows.filter(x=>x.row!==o.ex.row)}
+    done++}
+   return {done,err:null};
+  }catch(er){return {done,err:er}}
+ }
+ async function finishOps(res,okMsg,b){
+  pushCut();renderList();
+  if(res.err){toast(`${res.done} perubahan tersimpan, lalu gagal: ${res.err.message}`,true);if(!pws[file]){closeForm();viewLogin(res.err.message,file)}else quietReload();return false}
+  toast(okMsg);closeForm();quietReload();setTimeout(afterWrite,400);return true;
  }
  async function saveCut(){
-  const iS=col('STYLE'),iL=col('LOT'),iP=col('PROSES'),iQ=col('PCS');
-  const style=$('fStyle').value.trim(),lot=$('fLot').value.trim(),pcs=$('fPcs').value.trim().replace(',','.'),pr=$('fProses').value;
-  if(!style||!lot||pcs===''){toast('Style, Lot, dan PCS wajib diisi',true);return}
-  if(!/^\d+(\.\d+)?$/.test(pcs)){toast('PCS harus berupa angka',true);return}
-  const list=cutStyles();if(list.length&&!list.some(x=>N(x)===N(style))){toast('Style tidak ada di Run in Sewing. Pilih dari daftar supaya data terhubung.',true);return}
-  const canon=list.find(x=>N(x)===N(style))||style,ed=editing;
-  const dup=data.rows.find(x=>(!ed||x.row!==ed.row)&&N(x.values[iS])===N(canon)&&N(x.values[iL])===N(lot)&&String(x.values[iP]).toLowerCase()===pr.toLowerCase());
-  if(dup){toast(`Lot ${lot} untuk ${pr} sudah ada (baris ${dup.row}). Gunakan Edit untuk mengubah PCS.`,true);return}
-  let body;
-  if(ed){const ch={};if(canon!==ed.values[iS])ch.STYLE=canon;if(lot!==String(ed.values[iL]).trim())ch.LOT=lot;if(pr.toLowerCase()!==String(ed.values[iP]).toLowerCase())ch.PROSES=pr;if(numOf(pcs)!==numOf(ed.values[iQ]))ch.PCS=pcs;
-   if(!Object.keys(ch).length){closeForm();return}body={action:'update',file,row:ed.row,expect:keysOf(ed),data:ch}}
-  else body={action:'add',file,data:{STYLE:canon,LOT:lot,PROSES:pr,PCS:pcs}};
-  const b=$('inSave');b.disabled=true;b.textContent='Menyimpan…';
-  try{const j=await api(body);toast('✓ '+j.msg);
-   if(ed){const rr=data.rows.find(x=>x.row===ed.row);if(rr){rr.values[iS]=canon;rr.values[iL]=lot;rr.values[iP]=pr;rr.values[iQ]=pcs}closeForm()}
-   else{const v=data.headers.map(()=>'');v[iS]=canon;v[iL]=lot;v[iP]=pr;v[iQ]=pcs;data.rows.push({row:j.row,values:v});lastProc=pr;
-    $('fLot').value='';$('fPcs').value='';$('inCancel').textContent='Selesai';cutInfo();$('fLot').focus()}
-   pushCut();renderList();quietReload();setTimeout(afterWrite,400)}
-  catch(er){toast(er.message,true);if(!pws[file]){closeForm();viewLogin(er.message,file)}}
-  finally{b.disabled=false;b.textContent='Simpan'}
+  const iS=col('STYLE'),iQ=col('PCS'),ed=editing;
+  const styleIn=$('fStyle').value.trim(),lot=$('fLot').value.trim();
+  if(!styleIn||!lot){toast('Style dan Lot wajib diisi',true);return}
+  const list=cutStyles();if(list.length&&!list.some(x=>N(x)===N(styleIn))){toast('Style tidak ada di Run in Sewing. Pilih dari daftar supaya data terhubung.',true);return}
+  const style=list.find(x=>N(x)===N(styleIn))||styleIn,vals={};let bad=false;
+  document.querySelectorAll('#inForm [data-p]').forEach(i=>{const v=i.value.trim().replace(',','.');vals[i.dataset.p]=v;if(v!==''&&!/^\d+(\.\d+)?$/.test(v))bad=true});
+  if(bad){toast('PCS harus berupa angka',true);return}
+  const ex=lotRows(style,lot),ops=[];
+  PROC.forEach(p=>{const v=vals[p],x=ex[p];
+   if(v!==''&&!x)ops.push({t:'add',p,v,style,lot});
+   else if(v!==''&&x&&numOf(v)!==numOf(x.values[iQ]))ops.push({t:'upd',p,v,ex:x});
+   else if(v===''&&x&&ed)ops.push({t:'del',p,ex:x})});
+  if(!ops.length){if(!ed&&!Object.values(vals).some(v=>v!==''))toast('Isi minimal satu PCS',true);else closeForm();return}
+  const dels=ops.filter(o=>o.t==='del');
+  if(dels.length&&!confirm(`Kosongkan: ${dels.map(o=>o.p).join(', ')}?\n\nData proses itu akan dihapus dari spreadsheet.`))return;
+  const b=$('inSave');b.disabled=true;const res=await runOps(ops,(i,n)=>b.textContent=`Menyimpan ${i}/${n}…`);
+  b.disabled=false;b.textContent='Simpan';
+  await finishOps(res,`✓ Lot ${lot} tersimpan (${res.done} perubahan)`,b);
+ }
+ async function delLot(){
+  const ed=editing;if(!ed)return;const ex=lotRows(ed.style,ed.lot),ops=Object.entries(ex).map(([p,x])=>({t:'del',p,ex:x}));
+  if(!ops.length){closeForm();return}
+  if(!confirm(`Hapus seluruh Lot ${ed.lot} untuk style ${ed.style}?\n\n${ops.length} baris akan dihapus dari spreadsheet. Tindakan ini tidak bisa dibatalkan.`))return;
+  const b=$('fDelLot');b.disabled=true;const res=await runOps(ops,(i,n)=>b.textContent=`Menghapus ${i}/${n}…`);
+  await finishOps(res,`✓ Lot ${ed.lot} dihapus`,b);
  }
  $('inCancel').onclick=closeForm;$('inSave').onclick=save;
  $('inSheet').addEventListener('click',ev=>{if(ev.target.id==='inSheet')closeForm()});
@@ -1435,6 +1488,30 @@ const PLAN_CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vQrcVX5VeJbX
 .cc-lot-r b{font:800 15px/1.2 Inter,sans-serif;font-variant-numeric:tabular-nums}
 .pc-auto{background:#E3F6EC!important;color:#0F6B3E!important}
 .in-info{min-height:18px;margin:-4px 0 0;font:600 12.5px/1.4 Inter,sans-serif;color:var(--muted)}
+
+.cl-help{margin:0 0 12px;font:600 12.5px/1.45 Inter,sans-serif;color:var(--muted);text-align:center}
+.cl-list{display:grid;gap:12px}
+.cl-st{border:1px solid var(--line);border-radius:18px;background:var(--surface);overflow:hidden}
+.cl-st summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;gap:8px;padding:14px 16px}
+.cl-st summary::-webkit-details-marker{display:none}
+.cl-n{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.cl-n strong{font:800 16px/1.3 Inter,sans-serif;color:var(--ink);overflow-wrap:anywhere}
+.cl-n small{flex:none;font:700 12px/1 Inter,sans-serif;color:var(--brand,#1F5FD1);background:var(--brand-soft,#E3EEFF);padding:5px 10px;border-radius:999px}
+.cl-t{display:flex;gap:8px;flex-wrap:wrap}
+.cl-t i{font:600 12px/1 Inter,sans-serif;font-style:normal;color:var(--muted);background:var(--surface2,#F1F5FB);padding:6px 10px;border-radius:9px}
+.cl-t b{color:var(--ink);font-weight:800;margin-left:3px}
+.cl-body{display:grid;gap:10px;padding:2px 12px 14px;border-top:1px solid var(--line);padding-top:12px}
+.cl-lot{all:unset;box-sizing:border-box;cursor:pointer;display:block;padding:11px 12px;border:1px solid var(--line);border-radius:14px;background:var(--surface2,#F6F9FE)}
+.cl-lot:active{transform:scale(.99)}
+.cl-lh{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;font:800 15px/1.2 Inter,sans-serif;color:var(--ink)}
+.cl-lh u{text-decoration:none;font:700 12.5px/1 Inter,sans-serif;color:var(--brand,#1F5FD1)}
+.cl-v{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.cl-v i{font-style:normal;text-align:center;padding:6px 2px;border-radius:9px;background:var(--surface);border:1px solid var(--line);font:800 14px/1.2 Inter,sans-serif;color:var(--ink)}
+.cl-v i.z{color:#A3AEBE;font-weight:600}
+.cl-v em{display:block;font:600 10px/1.2 Inter,sans-serif;font-style:normal;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.cl-add{width:100%;border-style:dashed;color:var(--brand,#1F5FD1)}
+.cl-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cl-grid .in-input{text-align:center;font-weight:700}
 #inForm select.in-input{height:44px}
 </style>
 <script id="run-js">
