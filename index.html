@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#EAF3FF"><meta name="color-scheme" content="light"><title>Garment Production Tracker</title>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0C6478"><meta name="color-scheme" content="light"><title>Garment Production Tracker</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script><script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script><script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script><script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.5.31/dist/jspdf.plugin.autotable.min.js"></script>
 
@@ -21,8 +21,8 @@
   <div class="global-search-box">
     <span class="global-search-icon" aria-hidden="true">⌕</span>
     <input id="globalSearchInput" type="search" autocomplete="off"
-      placeholder="Cari Style, Buyer, atau Line..."
-      aria-label="Cari Style, Buyer, atau Line"
+      placeholder="Cari buyer atau style…"
+      aria-label="Cari buyer atau style"
       oninput="searchDashboard(this.value)"
       onkeydown="if(event.key==='Escape'){this.value='';searchDashboard('');this.blur();}">
     <button type="button" id="globalSearchClear" onclick="clearDashboardSearch()" aria-label="Hapus pencarian">×</button>
@@ -37,13 +37,13 @@
 <div id="inSheet" class="in-modal" hidden><div class="in-dialog" role="dialog" aria-modal="true" aria-labelledby="inFormTitle"><h3 id="inFormTitle">Tambah data</h3><p id="inFormSub"></p><form id="inForm" autocomplete="off"></form><div class="in-actions"><button type="button" class="in-btn ghost" id="inCancel">Batal</button><button type="button" class="in-btn primary" id="inSave">Simpan</button></div></div></div>
 <div id="inToast" class="in-toast" hidden></div><section class="panel detail detail-view" id="runView"><div class="detail-header sectionhead"><div><h2>Run Production</h2><small id="runSubtitle">Cutting → Sewing, terhubung per style</small></div><button class="btn" onclick="showOverview();setNavActive(document.querySelector('.compact-nav .navpill'))">← Overview</button></div><div class="run-hub" id="runHub"></div></section>
 <section class="panel detail detail-view" id="cutView"><div class="detail-header sectionhead"><div><h2>Run in Cutting</h2><small id="cutSubtitle">Proses cutting per style</small></div><button class="btn" onclick="openRunView()">← Run Production</button></div>
-<div class="sew-tools"><input id="cutQ" class="sew-q" type="search" placeholder="Cari line, style, buyer…" aria-label="Cari" autocomplete="off"><div class="dh-f"><button type="button" class="dh-cal" aria-label="Pilih tanggal">📅 <span>Pilih tanggal</span></button><button type="button" class="dh-today">Hari ini</button><button type="button" class="dh-all" hidden>Semua tanggal</button><button type="button" class="gl-btn">ⓘ Arti istilah</button></div></div>
+<div class="sew-tools"><input id="cutQ" class="sew-q" type="search" placeholder="Cari buyer atau style…" aria-label="Cari" autocomplete="off"><div class="dh-f"><button type="button" class="dh-cal" aria-label="Pilih tanggal">📅 <span>Pilih tanggal</span></button><button type="button" class="dh-today">Hari ini</button><button type="button" class="dh-all" hidden>Semua tanggal</button><button type="button" class="gl-btn">ⓘ Arti istilah</button></div></div>
 <div class="cut-cards" id="cutCards"></div><div class="sew-note" id="cutNote" hidden></div></section>
 <section class="panel detail detail-view" id="planView"><div class="detail-header sectionhead"><div><h2>Line Plan</h2><small id="planSubtitle">Rencana produksi per line</small></div><button class="btn" onclick="showOverview();setNavActive(document.querySelector('.compact-nav .navpill'))">← Overview</button></div>
 <div class="sew-tools"><select id="planLine" aria-label="Filter line"><option value="all">Semua line</option></select><input id="planQ" class="sew-q" type="search" placeholder="Cari line, style, buyer…" aria-label="Cari" autocomplete="off"></div>
 <div class="plan-cards" id="planCards"></div><div class="sew-wrap plan-wrap"><table class="sew-table plan-table"><thead><tr><th class="stk">Line</th><th>Order</th><th>Alloc</th><th>DS</th><th>Style</th><th>Special Process</th><th>TIS</th><th>Order Qty</th><th>Qty Per Line</th><th>FAB ETA</th><th>PCD</th><th>PSD</th><th>PSFD</th><th>DELY</th><th>Remarks</th></tr></thead><tbody id="planBody"></tbody></table></div>
 <div class="sew-note" id="planNote" hidden></div></section><section class="panel detail detail-view" id="sewingView"><div class="detail-header sectionhead"><div><h2>Run in Sewing</h2><small id="sewSubtitle">Monitoring cutting → sewing</small></div><button class="btn" onclick="openRunView()">← Run Production</button></div>
-<div class="sew-tools"><select id="sewLine" aria-label="Filter line"><option value="all">Semua line</option></select><input id="sewQ" class="sew-q" type="search" placeholder="Cari line, style, buyer…" aria-label="Cari" autocomplete="off"><div class="dh-f"><button type="button" class="dh-cal" aria-label="Pilih tanggal">📅 <span>Pilih tanggal</span></button><button type="button" class="dh-today">Hari ini</button><button type="button" class="dh-all" hidden>Semua tanggal</button><button type="button" class="gl-btn">ⓘ Arti istilah</button></div></div>
+<div class="sew-tools"><select id="sewLine" aria-label="Filter line"><option value="all">Semua line</option></select><input id="sewQ" class="sew-q" type="search" placeholder="Cari buyer atau style…" aria-label="Cari" autocomplete="off"><div class="dh-f"><button type="button" class="dh-cal" aria-label="Pilih tanggal">📅 <span>Pilih tanggal</span></button><button type="button" class="dh-today">Hari ini</button><button type="button" class="dh-all" hidden>Semua tanggal</button><button type="button" class="gl-btn">ⓘ Arti istilah</button></div></div>
 <div class="plan-cards" id="sewCards"></div><div class="sew-wrap sew-main-wrap"><table class="sew-table"><thead><tr><th class="stk">Line</th><th>Buyer</th><th>Style</th><th>TIS</th><th class="n">Order</th><th class="n">To Cut</th><th class="n">Cumm Cut</th><th class="n">Blc Cut</th><th class="n">Act Stock Cutting</th><th class="n">Cumm Loading</th><th class="n">Act Stock Sewing</th><th class="n">Cumm Produksi</th></tr></thead><tbody id="sewBody"></tbody><tfoot id="sewFoot"></tfoot></table></div>
 <div class="sew-note" id="sewNote" hidden></div></section>
 <div id="downloadChoice" class="download-modal" onclick="if(event.target===this)closeDownloadChoice()"><div class="download-dialog"><h2>Download Report</h2><p>Pilih laporan, line, dan format</p><label for="downloadType" style="font-weight:700;font-size:12px">Laporan</label><select id="downloadType" class="btn" style="width:100%;padding:12px;margin-bottom:12px" onchange="fillDownloadScope()"><option value="detail">Detail Monitoring</option><option value="attention">Attention (perlu tindak lanjut)</option><option value="sewing">Run in Sewing</option><option value="cutting">Run in Cutting</option><option value="plan">Line Plan</option></select><label for="downloadScope" style="font-weight:700;font-size:12px">Lines to download</label><select id="downloadScope" class="btn" style="width:100%;padding:12px"><option value="all">All Lines</option><option value="1">Line 1</option><option value="2">Line 2</option><option value="3">Line 3</option><option value="4">Line 4</option><option value="5">Line 5</option><option value="6">Line 6</option><option value="8">Line 8</option><option value="9">Line 9</option><option value="10">Line 10</option><option value="11">Line 11</option><option value="12">Line 12</option><option value="13">Line 13</option><option value="14">Line 14</option><option value="16">Line 16</option><option value="17">Line 17</option><option value="19">Line 19</option><option value="20">Line 20</option></select><button class="btn primary" onclick="downloadExcelChoice()">▤ &nbsp;Download Excel</button><button class="btn" onclick="downloadPdfChoice()">▧ &nbsp;Download PDF</button><button class="btn cancel" onclick="closeDownloadChoice()">Cancel</button></div></div><div class="connection" id="connection">Connecting to data source…</div><div class="foot">Preproduction Cutting · refresh otomatis 5 menit</div></div>
@@ -442,11 +442,10 @@ function tick(){const n=new Date(),c=document.getElementById('clock'),d=document
     clear.style.display=q?'block':'none';
     if(!q){results.hidden=true;results.innerHTML='';return;}
     const toks=q.split(/\s+/).filter(Boolean);
-    const lineTok=toks.filter(t=>t!=='line')[0]||'';
-    const nm=v=>String(v??'').toLocaleLowerCase('id-ID');
-    const score=r=>{const l=nm(r.line);return l===lineTok?0:l.startsWith(lineTok)?1:2};
+        const nm=v=>String(v??'').toLocaleLowerCase('id-ID');
+    const score=r=>nm(r.style).startsWith(q)?0:1;
     const matches=(Array.isArray(window.records)?window.records:records).filter(r=>{
-      const hay=nm(['line',r.line,r.style,r.buyer].join(' '));
+      const hay=nm([r.style,r.buyer].join(' '));
       return toks.every(t=>hay.includes(t));
     }).sort((x,y)=>score(x)-score(y)).slice(0,40);
     if(!matches.length){
@@ -909,7 +908,7 @@ const SEWING_CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vSh5uGNUMW
   sewRows=window.cutApply?window.cutApply(sewRaw):sewRaw;
   const lines=[...new Set(sewRows.map(r=>r.line))];const cur=sel.value||'all';
   sel.innerHTML='<option value="all">Semua line</option>'+lines.map(l=>`<option value="${e(l)}">Line ${e(l)}</option>`).join('');sel.value=lines.includes(cur)?cur:'all';
-  let rows=sewRows.slice();if(sel.value!=='all')rows=rows.filter(x=>x.line===sel.value);{const qs=nz(($('sewQ')||{}).value||'');if(qs)rows=rows.filter(x=>nz(x.line+' '+x.buyer+' '+x.style).includes(qs))}if(window.dayFilter&&window.dayActive)rows=rows.filter(x=>window.dayActive(x.style));
+  let rows=sewRows.slice();if(sel.value!=='all')rows=rows.filter(x=>x.line===sel.value);{const qs=nz(($('sewQ')||{}).value||'');if(qs)rows=rows.filter(x=>nz(x.buyer+' '+x.style).includes(qs))}if(window.dayFilter&&window.dayActive)rows=rows.filter(x=>window.dayActive(x.style));
   const cls=v=>v===null?'n muted':v>0?'n pos':v<0?'n neg':'n zero';
   const msg={nolink:'Link File 2 (Run in Sewing) belum dipasang.',loading:'Memuat data Run in Sewing…',error:'Gagal memuat File 2 · '+sewErr}[sewState];
   $('sewBody').innerHTML=(sewState==='ok'&&rows.length)?rows.map(x=>`<tr><td class="stk">${e(x.line)}</td><td>${e(x.buyer||'—')}</td><td class="style" title="${e(x.style)}">${e(x.style)}</td><td class="n">${e(x.tis||'—')}</td><td class="n">${f(x.order)}</td><td class="n">${f(x.toCut)}</td><td class="n">${f(x.cc)}</td><td class="${cls(x.blc)}">${f(x.blc)}</td><td class="n">${f(x.sc)}</td><td class="n">${f(x.cl)}</td><td class="n">${f(x.ss)}</td><td class="n">${f(x.cp)}</td></tr>`).join('')
@@ -1730,7 +1729,7 @@ const PLAN_CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vQrcVX5VeJbX
   const msg={nolink:'Link Input Data (Apps Script) belum dipasang.',loading:'Memuat data Run in Cutting…',error:'Gagal memuat Run in Cutting · '+cutErr}[cutState];
   let items=[...window.cutTotals.entries()].map(([k,o])=>({k,o,s:info.get(k)}));
   items.sort((a,b)=>(a.s?a.s.i:1e9)-(b.s?b.s.i:1e9)||String(a.o.style).localeCompare(String(b.o.style)));
-  if(q)items=items.filter(({o,s})=>sk(o.style+' '+(s?s.line+' '+s.buyer:'')).includes(q));
+  if(q)items=items.filter(({o,s})=>sk(o.style+' '+(s?s.buyer:'')).includes(q));
   const D=window.dayFilter;
   if(D)items=items.filter(({o})=>o.lots.some(l=>l.d===D));
   const vOf=o=>{if(!D)return {tot:o.tot,lots:o.lots};const ls=o.lots.filter(l=>l.d===D),t={};PROC.forEach(p=>t[p]=0);ls.forEach(l=>t[l.proses]+=l.pcs);return {tot:t,lots:ls}};
@@ -1931,4 +1930,87 @@ const PLAN_CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vQrcVX5VeJbX
  ['showOverview','closeStatusView','closeDetail'].forEach(n=>{const o=window[n];if(typeof o==='function')window[n]=function(){showNav();return o.apply(this,arguments)}});
  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button.btn,.detail-header button');if(b&&/Overview/i.test(b.textContent))showNav()},true);
 })();</script>
+<style id="ui-premium">
+:root{--bg:#F4F6FA;--ink:#0E1B33;--muted:#4A5872;--line:#E3E7EF;--brand:#1A4FB8;--brand-soft:#E8EEFA;--gold:#B8955A;--shadow:0 1px 2px rgba(14,27,51,.05),0 12px 28px -14px rgba(14,27,51,.22)}
+.pc-auto{display:none!important}
+body{font-size:16.5px!important}
+.detail-header h2{font-size:22px!important;letter-spacing:-.02em}
+.detail-header small{font-size:14px!important}
+.detail-header .btn{min-height:48px;font-size:15px;font-weight:700;border-radius:14px}
+.sew-q,#planLine,#sewLine,#globalSearchInput{min-height:54px!important;font-size:17px!important;border-radius:16px!important}
+.sew-q:focus,#sewLine:focus{border-color:var(--brand)!important;box-shadow:0 0 0 4px rgba(26,79,184,.14)}
+.dh-f button{min-height:48px;font-size:15px!important;border-radius:14px!important}
+.pc,.cc{border-radius:22px!important;border:1px solid var(--line)!important;box-shadow:var(--shadow)!important;overflow:hidden;position:relative}
+.pc:before,.cc:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#0E1B33,#1A4FB8 60%,#D4B57A)}
+.pc h3,.cc h3{font-size:19px!important;line-height:1.3!important;color:var(--ink)}
+.pc-line{font-size:17px!important;font-weight:800!important;background:#0E1B33!important;color:#F1DFB4!important}
+.pc-chip{font-size:15px!important;padding:7px 14px!important}
+.pc-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+.pc-i{background:#F6F8FC;border-radius:14px;padding:11px 6px!important;text-align:center}
+.pc-i span{font-size:13px!important;font-weight:700!important;color:var(--muted)!important}
+.pc-i b{font-size:23px!important;font-variant-numeric:tabular-nums}
+.pc-total,.cc-total{background:#FFFBF2!important;border-color:#E6D3A8!important}
+.pc-total .pc-i,.cc-total .pc-i{background:#fff}
+@media(min-width:600px){.pc-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+.pc button,.cc button{min-height:52px;font-size:16px!important;border-radius:14px!important}
+.compact-nav .navpill{min-height:64px!important;font-size:12.5px!important;font-weight:700}
+.compact-nav .navpill.active{background:#0E1B33!important;color:#F1DFB4!important;border-radius:15px}
+.compact-nav .navpill.active *{color:inherit!important}
+.compact-nav .nv-ic{font-size:21px}
+.rh{border-radius:22px;box-shadow:var(--shadow)}
+.rh>b{font-size:22px}.rh>small,.rh-go{font-size:15px}.rh-kv span{font-size:12.5px}.rh-kv b{font-size:23px}
+button,a,.priority-item{transition:transform .15s ease,background-color .2s,box-shadow .2s}
+button:active,.navpill:active{transform:scale(.97)}
+.detail-view.show{animation:uiIn .28s cubic-bezier(.22,.61,.36,1)}
+@keyframes uiIn{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+<style id="ui-teal">
+:root{--bg:#F3FBF9;--surface:#fff;--surface2:#F5FCFA;--ink:#08333D;--muted:#3F626B;--line:#D3ECE8;--brand:#0C6478;--brand2:#15919B;--brand-soft:#DDF7F2;--tape:#09D1C7;--ok:#2F765C;--warn:#955A14;--att:#B23A55}
+body{background:radial-gradient(120% 40% at 50% 0,#D5F8EE,transparent 70%) fixed,var(--bg)!important;font-size:18px!important}
+#heroV7.hero{background:linear-gradient(145deg,#D9F8F3,#DDF9E9 60%,#EAFCEB)!important;border-color:#B5E8DF!important}
+.detail-header{background:linear-gradient(135deg,#D9F8F3,#DDF9E9)!important;border-bottom:2px solid #09D1C7!important}
+.detail-header h2{font-size:25px!important}
+.detail-header small{font-size:15.5px!important}
+.detail-header .btn{background:#fff!important;color:#0C6478!important;border:1px solid #9FE3DA!important;font-size:16.5px}
+.compact-nav{background:#fff!important;border:1px solid #B5E8DF!important}
+.compact-nav .navpill{color:#3F626B!important;font-size:13.5px!important}
+.compact-nav .navpill.active{background:#C9F5EC!important;color:#0C6478!important}
+.compact-nav .nv-ic{font-size:23px}
+.sew-q,#planLine,#sewLine,#globalSearchInput{font-size:18.5px!important}
+.dh-f button{font-size:16.5px!important}
+.pc:before,.cc:before{background:linear-gradient(90deg,#0C6478,#15919B,#09D1C7,#46DFB1,#80EE98)}
+.pc h3,.cc h3{font-size:21px!important}
+.pc-line{background:#C9F5EC!important;color:#0C6478!important;font-size:18.5px!important}
+.pc-chip{font-size:16.5px!important}
+.pc-i span{font-size:14.5px!important}
+.pc-i b{font-size:25px!important}
+.pc button,.cc button{font-size:17.5px!important}
+.pc-total,.cc-total{background:#F1FEF4!important}
+#sewCards .pc-i:nth-child(-n+2){background:#DFF4F5}
+#sewCards .pc-i:nth-child(n+3):nth-child(-n+6){background:#DCF9F4}
+#sewCards .pc-i:nth-child(n+7){background:#E5FCEA}
+.rh-ic{background:#C9F5EC!important;color:#0C6478!important}
+.rh>b{font-size:24px}.rh>small,.rh-go{font-size:16.5px}.rh-kv span{font-size:14px}.rh-kv b{font-size:25px}
+.sew-q:focus,#sewLine:focus{box-shadow:0 0 0 4px rgba(9,209,199,.35)}
+</style>
+<style id="ui-teal-motion">
+#heroV7.hero{background:linear-gradient(120deg,#0C6478,#15919B,#0C6478,#0E7A84)!important;background-size:300% 300%!important;animation:flow 10s ease infinite;color:#fff!important}
+#heroV7 .hx-title,#heroV7 #clock{color:#fff!important}
+#heroV7 .hx-eyebrow,#heroV7 #clock small,#heroV7 .hx-upd:before{color:#80EE98}
+#heroV7 .hx-scope,#heroV7 .hx-date,#heroV7 .hx-upd{color:#E0FBF7}
+#heroV7 .hx-rule,#heroV7.hero:after{background:linear-gradient(90deg,#09D1C7,#46DFB1,#80EE98)!important}
+#heroV7 .hx-crest{background:#80EE98;color:#0C6478}#heroV7 .hx-crest b{color:#0C6478}
+.detail-header{background:linear-gradient(135deg,#0C6478,#127C89)!important}
+.detail-header h2{color:#fff!important}.detail-header small{color:#E0FBF7!important}
+.compact-nav .navpill.active{background:linear-gradient(120deg,#09D1C7,#46DFB1,#80EE98)!important;color:#063F4C!important}
+#appSplash{background:#0C6478!important}#appSplash .bar i{background:linear-gradient(90deg,#09D1C7,#80EE98)!important}
+.style-progress-track span{background:linear-gradient(90deg,#0C6478,#09D1C7,#46DFB1)!important}
+.pc:before,.cc:before{background-size:200% 100%!important;animation:flow 6s ease infinite}
+.pc button:active,.cc button:active,.dh-f button:active,.detail-header .btn:active{background:#80EE98!important;color:#063F4C!important}
+.detail-view.show:before{content:"";position:fixed;z-index:999;left:0;top:0;width:100%;height:4px;background:linear-gradient(90deg,#15919B,#09D1C7,#46DFB1,#80EE98);transform-origin:left;pointer-events:none;animation:wipe .7s ease forwards}
+@keyframes flow{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+@keyframes wipe{0%{transform:scaleX(0);opacity:1}70%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+@media(prefers-reduced-motion:reduce){#heroV7.hero,.pc:before,.cc:before{animation:none}}
+</style>
 </body></html>
