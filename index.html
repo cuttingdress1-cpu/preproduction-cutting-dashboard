@@ -2062,7 +2062,8 @@ body{background:radial-gradient(120% 40% at 50% 0,#D5F8EE,transparent 70%) fixed
 html:not(#_) body .hx-eyebrow{letter-spacing:.9px!important;white-space:normal!important;line-height:1.35!important}
 html:not(#_) body .hx-date{letter-spacing:.8px!important}
 @media(max-width:560px){
-  html:not(#_) body .lines{grid-template-columns:1fr!important}
+  html:not(#_) body .lines{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+  html:not(#_) body .linecard{padding:16px!important;min-width:0}
   html:not(#_) body .detail-header{flex-direction:column-reverse!important;align-items:flex-start!important;gap:12px!important}
   html:not(#_) body .detail-header .btn{align-self:flex-start!important}
   html:not(#_) body .style-summary-strip{display:flex!important;flex-direction:column!important;gap:0!important}
@@ -2075,6 +2076,7 @@ html:not(#_) body .hx-date{letter-spacing:.8px!important}
   html:not(#_) body .compact-nav .nv-ic{font-size:22px!important}
   html:not(#_) body .compact-nav .navdropdown{min-width:0!important}
 }
+@media(min-width:561px) and (max-width:699px){html:not(#_) body .lines{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 </style>
 <style id="dl-date-css">
 .dl-seg{display:flex;gap:6px;margin-top:6px;padding:4px;border-radius:14px;background:var(--surface2,#F5FCFA);border:1px solid var(--line)}
@@ -2137,4 +2139,28 @@ html:not(#_) body .hx-date{letter-spacing:.8px!important}
   return o.apply(this,arguments)}});
 })();
 </script>
+<style id="font-readable-run">
+#sewingView#sewingView *,#cutView#cutView *,#planView#planView *,html:not(#_):not(#_) .dh-pop *{font-size:15px!important;letter-spacing:0!important}
+#sewingView#sewingView .detail-header h2,#cutView#cutView .detail-header h2,#planView#planView .detail-header h2,html:not(#_):not(#_) .dh-pop .detail-header h2{font-size:20px!important;font-weight:800!important}
+#sewingView#sewingView .detail-header small,#cutView#cutView .detail-header small,#planView#planView .detail-header small,html:not(#_):not(#_) .dh-pop .detail-header small{font-size:13px!important}
+#sewingView#sewingView .detail-header .btn,#cutView#cutView .detail-header .btn,#planView#planView .detail-header .btn,html:not(#_):not(#_) .dh-pop .detail-header .btn{font-size:14px!important}
+#sewingView#sewingView .pc h3, .cc h3,#cutView#cutView .pc h3, .cc h3,#planView#planView .pc h3, .cc h3,html:not(#_):not(#_) .dh-pop .pc h3, .cc h3{font-size:17px!important;font-weight:800!important;line-height:1.3!important}
+#sewingView#sewingView .pc-line,#cutView#cutView .pc-line,#planView#planView .pc-line,html:not(#_):not(#_) .dh-pop .pc-line{font-size:15px!important;font-weight:800!important}
+#sewingView#sewingView .pc-chip, .pc-chip i,#cutView#cutView .pc-chip, .pc-chip i,#planView#planView .pc-chip, .pc-chip i,html:not(#_):not(#_) .dh-pop .pc-chip, .pc-chip i{font-size:13px!important}
+#sewingView#sewingView .pc-i span,#cutView#cutView .pc-i span,#planView#planView .pc-i span,html:not(#_):not(#_) .dh-pop .pc-i span{font-size:12px!important;font-weight:700!important}
+#sewingView#sewingView .pc-i b,#cutView#cutView .pc-i b,#planView#planView .pc-i b,html:not(#_):not(#_) .dh-pop .pc-i b{font-size:19px!important;font-weight:800!important}
+#sewingView#sewingView .pc-rem, .pc-rem i,#cutView#cutView .pc-rem, .pc-rem i,#planView#planView .pc-rem, .pc-rem i,html:not(#_):not(#_) .dh-pop .pc-rem, .pc-rem i{font-size:13px!important}
+#sewingView#sewingView .sew-table th,#cutView#cutView .sew-table th,#planView#planView .sew-table th,html:not(#_):not(#_) .dh-pop .sew-table th{font-size:12px!important}
+#sewingView#sewingView .sew-table td,#cutView#cutView .sew-table td,#planView#planView .sew-table td,html:not(#_):not(#_) .dh-pop .sew-table td{font-size:14px!important}
+#sewingView#sewingView .sew-q, select, .dh-f button, .btn,#cutView#cutView .sew-q, select, .dh-f button, .btn,#planView#planView .sew-q, select, .dh-f button, .btn,html:not(#_):not(#_) .dh-pop .sew-q, select, .dh-f button, .btn{font-size:14px!important;min-height:44px!important;height:44px!important}
+#sewingView#sewingView .sew-note, small, .cal-leg, .dl-hint,#cutView#cutView .sew-note, small, .cal-leg, .dl-hint,#planView#planView .sew-note, small, .cal-leg, .dl-hint,html:not(#_):not(#_) .dh-pop .sew-note, small, .cal-leg, .dl-hint{font-size:12.5px!important}
+#sewingView#sewingView .cal-w span, .cl-v em,#cutView#cutView .cal-w span, .cl-v em,#planView#planView .cal-w span, .cl-v em,html:not(#_):not(#_) .dh-pop .cal-w span, .cl-v em{font-size:12px!important}
+#sewingView#sewingView .cal-d, .cal-top strong,#cutView#cutView .cal-d, .cal-top strong,#planView#planView .cal-d, .cal-top strong,html:not(#_):not(#_) .dh-pop .cal-d, .cal-top strong{font-size:15px!important}
+#sewingView#sewingView .cc-lot-h, .cc-lot-r b,#cutView#cutView .cc-lot-h, .cc-lot-r b,#planView#planView .cc-lot-h, .cc-lot-r b,html:not(#_):not(#_) .dh-pop .cc-lot-h, .cc-lot-r b{font-size:15px!important}
+#sewingView#sewingView .cc-lot-r em, .cc-lot-h span,#cutView#cutView .cc-lot-r em, .cc-lot-h span,#planView#planView .cc-lot-r em, .cc-lot-h span,html:not(#_):not(#_) .dh-pop .cc-lot-r em, .cc-lot-h span{font-size:13px!important}
+#sewingView#sewingView .cc summary, .dh-open, .dh-chip,#cutView#cutView .cc summary, .dh-open, .dh-chip,#planView#planView .cc summary, .dh-open, .dh-chip,html:not(#_):not(#_) .dh-pop .cc summary, .dh-open, .dh-chip{font-size:14px!important}
+#sewingView#sewingView .gl-b h3,#cutView#cutView .gl-b h3,#planView#planView .gl-b h3,html:not(#_):not(#_) .dh-pop .gl-b h3{font-size:18px!important}
+#sewingView#sewingView .gl-b dt,#cutView#cutView .gl-b dt,#planView#planView .gl-b dt,html:not(#_):not(#_) .dh-pop .gl-b dt{font-size:15px!important}
+#sewingView#sewingView .gl-b dd,#cutView#cutView .gl-b dd,#planView#planView .gl-b dd,html:not(#_):not(#_) .dh-pop .gl-b dd{font-size:13.5px!important}
+</style>
 </body></html>
