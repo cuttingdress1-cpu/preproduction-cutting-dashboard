@@ -37,13 +37,13 @@
 <div id="inSheet" class="in-modal" hidden><div class="in-dialog" role="dialog" aria-modal="true" aria-labelledby="inFormTitle"><h3 id="inFormTitle">Tambah data</h3><p id="inFormSub"></p><form id="inForm" autocomplete="off"></form><div class="in-actions"><button type="button" class="in-btn ghost" id="inCancel">Batal</button><button type="button" class="in-btn primary" id="inSave">Simpan</button></div></div></div>
 <div id="inToast" class="in-toast" hidden></div><section class="panel detail detail-view" id="runView"><div class="detail-header sectionhead"><div><h2>Run Production</h2><small id="runSubtitle">Cutting → Sewing, terhubung per style</small></div><button class="btn" onclick="showOverview();setNavActive(document.querySelector('.compact-nav .navpill'))">← Overview</button></div><div class="run-hub" id="runHub"></div></section>
 <section class="panel detail detail-view" id="cutView"><div class="detail-header sectionhead"><div><h2>Run in Cutting</h2><small id="cutSubtitle">Proses cutting per style</small></div><button class="btn" onclick="openRunView()">← Run Production</button></div>
-<div class="sew-tools"><input id="cutQ" class="sew-q" type="search" placeholder="Cari line, style, buyer…" aria-label="Cari" autocomplete="off"></div>
+<div class="sew-tools"><input id="cutQ" class="sew-q" type="search" placeholder="Cari line, style, buyer…" aria-label="Cari" autocomplete="off"><div class="dh-f"><button type="button" class="dh-cal" aria-label="Pilih tanggal">📅 <span>Pilih tanggal</span></button><button type="button" class="dh-today">Hari ini</button><button type="button" class="dh-all" hidden>Semua tanggal</button><button type="button" class="gl-btn">ⓘ Arti istilah</button></div></div>
 <div class="cut-cards" id="cutCards"></div><div class="sew-note" id="cutNote" hidden></div></section>
 <section class="panel detail detail-view" id="planView"><div class="detail-header sectionhead"><div><h2>Line Plan</h2><small id="planSubtitle">Rencana produksi per line</small></div><button class="btn" onclick="showOverview();setNavActive(document.querySelector('.compact-nav .navpill'))">← Overview</button></div>
 <div class="sew-tools"><select id="planLine" aria-label="Filter line"><option value="all">Semua line</option></select><input id="planQ" class="sew-q" type="search" placeholder="Cari line, style, buyer…" aria-label="Cari" autocomplete="off"></div>
 <div class="plan-cards" id="planCards"></div><div class="sew-wrap plan-wrap"><table class="sew-table plan-table"><thead><tr><th class="stk">Line</th><th>Order</th><th>Alloc</th><th>DS</th><th>Style</th><th>Special Process</th><th>TIS</th><th>Order Qty</th><th>Qty Per Line</th><th>FAB ETA</th><th>PCD</th><th>PSD</th><th>PSFD</th><th>DELY</th><th>Remarks</th></tr></thead><tbody id="planBody"></tbody></table></div>
 <div class="sew-note" id="planNote" hidden></div></section><section class="panel detail detail-view" id="sewingView"><div class="detail-header sectionhead"><div><h2>Run in Sewing</h2><small id="sewSubtitle">Monitoring cutting → sewing</small></div><button class="btn" onclick="openRunView()">← Run Production</button></div>
-<div class="sew-tools"><select id="sewLine" aria-label="Filter line"><option value="all">Semua line</option></select><input id="sewQ" class="sew-q" type="search" placeholder="Cari line, style, buyer…" aria-label="Cari" autocomplete="off"></div>
+<div class="sew-tools"><select id="sewLine" aria-label="Filter line"><option value="all">Semua line</option></select><input id="sewQ" class="sew-q" type="search" placeholder="Cari line, style, buyer…" aria-label="Cari" autocomplete="off"><div class="dh-f"><button type="button" class="dh-cal" aria-label="Pilih tanggal">📅 <span>Pilih tanggal</span></button><button type="button" class="dh-today">Hari ini</button><button type="button" class="dh-all" hidden>Semua tanggal</button><button type="button" class="gl-btn">ⓘ Arti istilah</button></div></div>
 <div class="plan-cards" id="sewCards"></div><div class="sew-wrap sew-main-wrap"><table class="sew-table"><thead><tr><th class="stk">Line</th><th>Buyer</th><th>Style</th><th>TIS</th><th class="n">Order</th><th class="n">To Cut</th><th class="n">Cumm Cut</th><th class="n">Blc Cut</th><th class="n">Act Stock Cutting</th><th class="n">Cumm Loading</th><th class="n">Act Stock Sewing</th><th class="n">Cumm Produksi</th></tr></thead><tbody id="sewBody"></tbody><tfoot id="sewFoot"></tfoot></table></div>
 <div class="sew-note" id="sewNote" hidden></div></section>
 <div id="downloadChoice" class="download-modal" onclick="if(event.target===this)closeDownloadChoice()"><div class="download-dialog"><h2>Download Report</h2><p>Pilih laporan, line, dan format</p><label for="downloadType" style="font-weight:700;font-size:12px">Laporan</label><select id="downloadType" class="btn" style="width:100%;padding:12px;margin-bottom:12px" onchange="fillDownloadScope()"><option value="detail">Detail Monitoring</option><option value="attention">Attention (perlu tindak lanjut)</option><option value="sewing">Run in Sewing</option><option value="cutting">Run in Cutting</option><option value="plan">Line Plan</option></select><label for="downloadScope" style="font-weight:700;font-size:12px">Lines to download</label><select id="downloadScope" class="btn" style="width:100%;padding:12px"><option value="all">All Lines</option><option value="1">Line 1</option><option value="2">Line 2</option><option value="3">Line 3</option><option value="4">Line 4</option><option value="5">Line 5</option><option value="6">Line 6</option><option value="8">Line 8</option><option value="9">Line 9</option><option value="10">Line 10</option><option value="11">Line 11</option><option value="12">Line 12</option><option value="13">Line 13</option><option value="14">Line 14</option><option value="16">Line 16</option><option value="17">Line 17</option><option value="19">Line 19</option><option value="20">Line 20</option></select><button class="btn primary" onclick="downloadExcelChoice()">▤ &nbsp;Download Excel</button><button class="btn" onclick="downloadPdfChoice()">▧ &nbsp;Download PDF</button><button class="btn cancel" onclick="closeDownloadChoice()">Cancel</button></div></div><div class="connection" id="connection">Connecting to data source…</div><div class="foot">Preproduction Cutting · refresh otomatis 5 menit</div></div>
@@ -909,7 +909,7 @@ const SEWING_CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vSh5uGNUMW
   sewRows=window.cutApply?window.cutApply(sewRaw):sewRaw;
   const lines=[...new Set(sewRows.map(r=>r.line))];const cur=sel.value||'all';
   sel.innerHTML='<option value="all">Semua line</option>'+lines.map(l=>`<option value="${e(l)}">Line ${e(l)}</option>`).join('');sel.value=lines.includes(cur)?cur:'all';
-  let rows=sewRows.slice();if(sel.value!=='all')rows=rows.filter(x=>x.line===sel.value);{const qs=nz(($('sewQ')||{}).value||'');if(qs)rows=rows.filter(x=>nz(x.line+' '+x.buyer+' '+x.style).includes(qs))}
+  let rows=sewRows.slice();if(sel.value!=='all')rows=rows.filter(x=>x.line===sel.value);{const qs=nz(($('sewQ')||{}).value||'');if(qs)rows=rows.filter(x=>nz(x.line+' '+x.buyer+' '+x.style).includes(qs))}if(window.dayFilter&&window.dayActive)rows=rows.filter(x=>window.dayActive(x.style));
   const cls=v=>v===null?'n muted':v>0?'n pos':v<0?'n neg':'n zero';
   const msg={nolink:'Link File 2 (Run in Sewing) belum dipasang.',loading:'Memuat data Run in Sewing…',error:'Gagal memuat File 2 · '+sewErr}[sewState];
   $('sewBody').innerHTML=(sewState==='ok'&&rows.length)?rows.map(x=>`<tr><td class="stk">${e(x.line)}</td><td>${e(x.buyer||'—')}</td><td class="style" title="${e(x.style)}">${e(x.style)}</td><td class="n">${e(x.tis||'—')}</td><td class="n">${f(x.order)}</td><td class="n">${f(x.toCut)}</td><td class="n">${f(x.cc)}</td><td class="${cls(x.blc)}">${f(x.blc)}</td><td class="n">${f(x.sc)}</td><td class="n">${f(x.cl)}</td><td class="n">${f(x.ss)}</td><td class="n">${f(x.cp)}</td></tr>`).join('')
@@ -917,7 +917,7 @@ const SEWING_CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vSh5uGNUMW
   {const ok=sewState==='ok'&&rows.length,sm=k=>{const v=rows.filter(x=>!(x.skipTot&&['cc','cl','blc','sc','ss'].includes(k))).map(x=>x[k]).filter(v=>v!==null);return v.length?v.reduce((a,b)=>a+b,0):null};
    const it=(l,v,c)=>`<div class="pc-i"><span>${l}</span><b class="${v===null?'na':c||''}">${v===null?'–':f(v)}</b></div>`;
    const grid=o=>it('Order',o.order)+it('To Cut',o.toCut)+it('Cumm Cut',o.cc)+it('Blc Cut',o.blc,o.blc>0?'pos':o.blc<0?'neg':'zero')+it('Stock Cut',o.sc)+it('Cumm Load',o.cl)+it('Stock Sew',o.ss)+it('Cumm Prod',o.cp);
-   $('sewCards').innerHTML=ok?`<article class="pc pc-total"><header><span class="pc-line">Total</span><h3>${rows.length} style${sel.value!=='all'?' · Line '+e(sel.value):''}</h3></header><div class="pc-grid">${grid({order:sm('order'),toCut:sm('toCut'),cc:sm('cc'),blc:sm('blc'),sc:sm('sc'),cl:sm('cl'),ss:sm('ss'),cp:sm('cp')})}</div></article>`+rows.map(x=>`<article class="pc"><header><span class="pc-line">${e(x.line)}</span><h3>${e(x.style)}</h3></header><div class="pc-chips">${x.buyer?`<span class="pc-chip"><i>Buyer</i> ${e(x.buyer)}</span>`:''}${x.tis?`<span class="pc-chip"><i>TIS</i> ${e(x.tis)}</span>`:''}${x.auto?`<span class="pc-chip pc-auto" title="Cumm Cut dan Cumm Load dihitung otomatis dari Run in Cutting">⚙ Cutting &amp; Loading otomatis</span>`:''}</div><div class="pc-grid">${grid(x)}</div></article>`).join(''):`<div class="sew-empty pc-empty">${msg||'Belum ada data di File 2.'}</div>`;}
+   $('sewCards').innerHTML=ok?`<article class="pc pc-total"><header><span class="pc-line">Total</span><h3>${rows.length} style${sel.value!=='all'?' · Line '+e(sel.value):''}</h3></header><div class="pc-grid">${grid({order:sm('order'),toCut:sm('toCut'),cc:sm('cc'),blc:sm('blc'),sc:sm('sc'),cl:sm('cl'),ss:sm('ss'),cp:sm('cp')})}</div></article>`+rows.map(x=>`<article class="pc"><header><span class="pc-line">${e(x.line)}</span><h3>${e(x.style)}</h3></header><div class="pc-chips">${x.buyer?`<span class="pc-chip"><i>Buyer</i> ${e(x.buyer)}</span>`:''}${x.tis?`<span class="pc-chip"><i>TIS</i> ${e(x.tis)}</span>`:''}${x.auto?`<span class="pc-chip pc-auto" title="Cumm Cut dan Cumm Load dihitung otomatis dari Run in Cutting">⚙ Cutting &amp; Loading otomatis</span>`:''}${x.autoProd?`<span class="pc-chip pc-auto" title="Cumm Prod dijumlah dari produksi harian">⚙ Produksi harian</span>`:''}</div><div class="pc-grid">${grid(x)}</div>${window.dateHist?window.dateHist(x.style,x):''}</article>`).join(''):`<div class="sew-empty pc-empty">${msg||'Belum ada data di File 2.'}</div>`;}
   const sum=k=>{const v=rows.filter(x=>!(x.skipTot&&['cc','cl','blc','sc','ss'].includes(k))).map(x=>x[k]).filter(v=>v!==null);return v.length?v.reduce((a,b)=>a+b,0):null};
   $('sewFoot').innerHTML=(sewState==='ok'&&rows.length)?`<tr><td class="stk">Total</td><td></td><td>${rows.length} style</td><td></td>${['order','toCut','cc','blc','sc','cl','ss','cp'].map(k=>`<td class="n">${f(sum(k))}</td>`).join('')}</tr>`:'';
   $('sewSubtitle').textContent=sewState==='ok'?`${rows.length} style${sel.value!=='all'?' · Line '+sel.value:''} · Update ${sewTime}`:'Data dari File 2 · Run in Sewing';
@@ -1011,7 +1011,7 @@ const SEWING_CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vSh5uGNUMW
 /* ===== VERSI APLIKASI =====
    Setiap kali mengubah file ini, ganti angka versi di bawah (misal 2026.12.04-2).
    Pengguna yang sedang membuka aplikasi akan melihat tombol "Versi baru tersedia". */
-const APP_VERSION='2026.12.16-4';
+const APP_VERSION='2026.12.17-5';
 (function(){
  if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
  const bar=document.createElement('button');bar.id='updateBar';bar.type='button';bar.hidden=true;bar.textContent='✦ Versi baru tersedia — ketuk untuk memperbarui';
@@ -1049,7 +1049,8 @@ const APP_VERSION='2026.12.16-4';
 .in-files{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 .in-file{display:flex;gap:14px;align-items:center;padding:18px;border:1px solid var(--line);border-radius:20px;background:var(--surface);box-shadow:var(--shadow);cursor:pointer;text-align:left;font:inherit;color:inherit}
 .in-file:hover{border-color:var(--brand)}
-.in-file b{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:14px;background:var(--brand-soft);color:var(--brand);font:800 15px 'Plus Jakarta Sans',Inter}
+.in-file b{display:grid;place-items:center;flex:none;width:50px;height:50px;border-radius:15px;background:var(--brand-soft);color:var(--brand);font:800 24px 'Plus Jakarta Sans',Inter}
+.in-file small{display:block;margin-top:2px;line-height:1.35}.in-file em{display:block;margin-top:5px;font:700 11.5px Inter,sans-serif;font-style:normal;color:var(--muted)}
 .in-file strong{display:block;font-size:15.5px;color:var(--ink)}.in-file small{color:var(--muted);font-size:12.5px}
 .in-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
 .in-bar .in-input{flex:1;min-width:160px;height:44px}
@@ -1087,12 +1088,12 @@ const INPUT_API_URL='https://script.google.com/macros/s/AKfycbzQOdm416C76yS2O6Kf
  const $=id=>document.getElementById(id);
  const e=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const N=s=>String(s??'').trim().toUpperCase().replace(/[_\-]/g,' ').replace(/\s+/g,' ');
- const FILES={'1':{name:'File 1 · Detail Monitoring',short:'Detail Monitoring'},'2':{name:'File 2 · Run in Cutting',short:'Run in Cutting'},'3':{name:'File 3 · Line Plan',short:'Line Plan'},'4':{name:'File 4 · Run in Sewing',short:'Run in Sewing'}};
- let pws={},file=null,data=null,q='',editing=null;const savePws=()=>{try{sessionStorage.setItem('cd1pws',JSON.stringify(pws))}catch(_){}};
+ const FILES={'1':{name:'File 1 · Detail Monitoring',short:'Detail Monitoring'},'2':{name:'File 2 · Run in Cutting',short:'Run in Cutting'},'3':{name:'File 3 · Line Plan',short:'Line Plan'},'4':{name:'File 4 · Data Order Sewing',short:'Data Order Sewing'},'5':{name:'File 5 · Run in Sewing',short:'Run in Sewing'}};
+ let pws={},file=null,data=null,q='',editing=null;const savePws=()=>{};
  const DEVICE=(()=>{let id='';try{id=localStorage.getItem('cd1dev')||''}catch(_){};if(!id){id=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now()).replace(/-/g,'').slice(0,20);try{localStorage.setItem('cd1dev',id)}catch(_){}}
   const ua=navigator.userAgent,os=/iPhone|iPad/.test(ua)?'iPhone':/Android/.test(ua)?'Android':/Windows/.test(ua)?'Windows':/Mac/.test(ua)?'Mac':'Perangkat';
   const app=window.Capacitor?'Aplikasi':(window.matchMedia&&matchMedia('(display-mode: standalone)').matches?'Aplikasi web':'Browser');return {id,name:os+' · '+app}})();
- try{pws=JSON.parse(sessionStorage.getItem('cd1pws')||'{}')||{};sessionStorage.removeItem('cd1pw')}catch(_){pws={}}
+ try{sessionStorage.removeItem('cd1pws');sessionStorage.removeItem('cd1pw')}catch(_){}pws={};
  async function api(body){
   if(!INPUT_API_URL)throw new Error('Link Input Data (Apps Script) belum dipasang.');
   const r=await fetch(INPUT_API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({password:pws[body.file]||'',device:DEVICE},body))});
@@ -1113,13 +1114,14 @@ const INPUT_API_URL='https://script.google.com/macros/s/AKfycbzQOdm416C76yS2O6Kf
   setTimeout(()=>{const i=$('inPw');if(i)i.focus()},50);
  }
  function viewFiles(){
-  file=null;data=null;
-  setHead('Input Data','Pilih file · password diminta saat file dibuka',toOverview);
-  $('inBody').innerHTML=`<div class="in-files">${Object.entries(FILES).map(([k,f])=>`<button type="button" class="in-file" data-f="${k}"><b>${k}</b><span><strong>${e(f.short)}</strong><small>${pws[k]?'🔓 terbuka':'🔒 perlu password'}</small></span></button>`).join('')}</div>${Object.keys(pws).length?'<div style="text-align:center;margin-top:16px"><button type="button" class="in-btn ghost" id="inOut">Kunci semua file</button></div>':''}`;
+  pws={};file=null;data=null;editing=null;
+  setHead('Input Data','Mau mencatat apa? Pilih salah satu · password diminta saat dibuka',toOverview);
+  const MENU={'2':['✂','Run in Cutting','Catat hasil cutting per lot · pilih tanggal di kalender'],'5':['≋','Run in Sewing','Catat produksi sewing harian · pilih tanggal di kalender'],'1':['▦','Detail Monitoring','Isi tanggal plan tiap style'],'3':['☰','Line Plan','Atur rencana tiap line'],'4':['⚙','Data Order Sewing','Ubah order dan to cut tiap style']};
+  $('inBody').innerHTML=`<div class="in-files">${['2','5','1','3','4'].map(k=>{const m=MENU[k];return `<button type="button" class="in-file" data-f="${k}"><b>${m[0]}</b><span><strong>${e(m[1])}</strong><small>${e(m[2])}</small><em>${pws[k]?'🔓 terbuka':'🔒 perlu password'}</em></span></button>`}).join('')}</div>${Object.keys(pws).length?'<div style="text-align:center;margin-top:16px"><button type="button" class="in-btn ghost" id="inOut">Kunci semua file</button></div>':''}`;
   document.querySelectorAll('.in-file').forEach(b=>b.onclick=()=>openFile(b.dataset.f));
   if($('inOut'))$('inOut').onclick=()=>{pws={};savePws();viewFiles()};
  }
- async function quietReload(){try{const f0=file,d2=await api({action:'list',file});if(d2&&d2.rows&&f0===file){data=d2;if(file==='2')pushCut();renderList()}}catch(_){}}
+ async function quietReload(){try{const f0=file,d2=await api({action:'list',file});if(d2&&d2.rows&&f0===file){data=d2;if(file==='2')pushCut();if(file==='5')pushProd();renderList()}}catch(_){}}
  async function openFile(k){
   if(!pws[k]){file=k;return viewLogin('',k)}
   file=k;q='';setHead(FILES[k].short,'Memuat data…',['← Pilih file',viewFiles]);
@@ -1128,6 +1130,8 @@ const INPUT_API_URL='https://script.google.com/macros/s/AKfycbzQOdm416C76yS2O6Kf
  }
  const col=name=>data.headers.findIndex(h=>N(h)===name);
  function renderList(){
+  if(file==='2')return renderCutList();
+  if(file==='5')return renderProdList();
   const iL=col('LINE'),iS=col('STYLE'),iB=col('BUYER'),iO=col('ORDER');
   const lk=l=>(String(l).match(/\d+/g)||['9999']).map(Number);
   const cmp=(a,b)=>{const x=lk(a),y=lk(b);for(let k=0;k<Math.max(x.length,y.length);k++){const d=(x[k]??-1)-(y[k]??-1);if(d)return d}return 0};
@@ -1142,7 +1146,7 @@ const INPUT_API_URL='https://script.google.com/macros/s/AKfycbzQOdm416C76yS2O6Kf
   document.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>openForm(data.rows.find(r=>r.row==b.dataset.ed)));
   document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>del(data.rows.find(r=>r.row==b.dataset.del)));
  }
- const keysOf=r=>{const o={};(file==='2'?['STYLE','LOT','PROSES']:['LINE','STYLE']).forEach(k=>{const i=col(k);if(i>=0)o[k]=r.values[i]});return o};
+ const keysOf=r=>{const o={};(file==='2'?['STYLE','LOT','PROSES']:file==='5'?['STYLE','TANGGAL']:['LINE','STYLE']).forEach(k=>{const i=col(k);if(i>=0)o[k]=r.values[i]});return o};
  function openForm(r){
   if(file==='2')return openCutForm(r);
   editing=r;const lines=[...new Set(data.rows.map(x=>x.values[col('LINE')]).filter(Boolean))];
@@ -1155,9 +1159,10 @@ const INPUT_API_URL='https://script.google.com/macros/s/AKfycbzQOdm416C76yS2O6Kf
    return `<div class="${wide.trim()}"><label for="f${i}">${e(h)}${lockd?' <span class="auto">· 🔒 terkunci</span>':auto?' <span class="auto">· otomatis</span>':''}</label><input class="in-input" id="f${i}" data-i="${i}" ${lockd?'data-locked="1"':''} value="${e(val)}" ${auto?'readonly tabindex="-1"':''} ${numeric?'inputmode="decimal"':''} ${nm==='LINE'?'list="inLines"':''} placeholder="${auto?(lockd?'':'Dihitung otomatis'):e(sample?'contoh: '+sample:'')}"></div>`}).join('')+`<datalist id="inLines">${lines.map(l=>`<option value="${e(l)}">`).join('')}</datalist>`;
   $('inSheet').hidden=false;setTimeout(()=>{const f=$('inForm').querySelector('input:not([readonly])');if(f)f.focus()},60);
  }
- function closeForm(){$('inSheet').hidden=true;editing=null;$('inCancel').textContent='Batal'}
+ function closeForm(){$('inSheet').hidden=true;$('inSave').hidden=false;editing=null;$('inCancel').textContent='Batal'}
  async function save(){
   if(file==='2')return saveCut();
+  if(file==='5')return saveProd();
   const out={};let changed=0;
   $('inForm').querySelectorAll('input[data-i]').forEach(inp=>{const i=+inp.dataset.i;if(data.formulaCols[i]||inp.dataset.locked)return;const v=inp.value.trim();if(!editing||v!==String(editing.values[i]).trim()){out[data.headers[i]]=v;changed++}});
   if(!editing){const iL=col('LINE'),iS=col('STYLE');if((iL>=0&&!out[data.headers[iL]])||(iS>=0&&!out[data.headers[iS]])){toast('LINE dan STYLE wajib diisi',true);return}}
@@ -1169,6 +1174,7 @@ const INPUT_API_URL='https://script.google.com/macros/s/AKfycbzQOdm416C76yS2O6Kf
  }
  async function del(r){
   const iS=col('STYLE'),iL=col('LINE');
+  if(file==='5')return;
   if(!confirm(`Hapus data ini dari spreadsheet?\n\n${file==='2'?`${r.values[iS]} · ${r.values[col('PROSES')]} · Lot ${r.values[col('LOT')]} · ${r.values[col('PCS')]} pcs`:`Line ${iL>=0?r.values[iL]:''} · ${iS>=0?r.values[iS]:''}`}\n\nTindakan ini tidak bisa dihapus kembali.`.replace('tidak bisa dihapus kembali','tidak bisa dibatalkan')))return;
   try{const j=await api({action:'delete',file,row:r.row,expect:keysOf(r)});toast('✓ '+j.msg);data.rows=data.rows.filter(x=>x.row!==r.row);if(file==='2')pushCut();renderList();quietReload();setTimeout(afterWrite,400)}
   catch(er){toast(er.message,true);if(!pws[file])viewLogin(er.message,file)}
@@ -1178,45 +1184,181 @@ const INPUT_API_URL='https://script.google.com/macros/s/AKfycbzQOdm416C76yS2O6Kf
  const PROC=['Spreading','Cutting','Numbering','Repining','Gosok','Fuse','Loading'];let lastProc='Cutting';
  const numOf=v=>{const n=parseFloat(String(v??'').replace(',','.'));return isFinite(n)?n:0};
  const cutStyles=()=>{try{return [...new Set(window.getSewRows().map(x=>x.style))]}catch(_){return[]}};
- function pushCut(){if(!window.cutFromRows||!data)return;const iS=col('STYLE'),iL=col('LOT'),iP=col('PROSES'),iQ=col('PCS');window.cutFromRows(data.rows.map(x=>({style:x.values[iS],lot:x.values[iL],proses:x.values[iP],pcs:numOf(x.values[iQ])})))}
- function cutInfo(){const el=$('fInfo');if(!el)return;const st=$('fStyle').value.trim(),p=$('fProses').value;if(!st){el.textContent='';return}
-  const iS=col('STYLE'),iP=col('PROSES'),iQ=col('PCS'),k=N(st);let tot=0,n=0;
-  data.rows.forEach(x=>{if(N(x.values[iS])===k&&String(x.values[iP]).toLowerCase()===p.toLowerCase()&&(!editing||x.row!==editing.row)){tot+=numOf(x.values[iQ]);n++}});
-  el.textContent=n?`Sudah ada ${n} lot ${p} untuk style ini: total ${tot.toLocaleString('id-ID')} pcs`:`Belum ada data ${p} untuk style ini`}
- function openCutForm(r){
-  editing=r;const iS=col('STYLE'),iL=col('LOT'),iP=col('PROSES'),iQ=col('PCS');
-  $('inFormTitle').textContent=r?'Edit data Run in Cutting':'Tambah data Run in Cutting';
-  $('inFormSub').textContent=r?`Baris ${r.row}`:'Satu baris = satu Lot. Tambah beberapa Lot untuk style yang sama; total PCS dijumlahkan otomatis.';
-  const pr=r?(PROC.find(p=>p.toLowerCase()===String(r.values[iP]).toLowerCase())||PROC[1]):lastProc;
-  $('inForm').innerHTML=`<div class="full"><label for="fProses">Proses</label><select class="in-input" id="fProses">${PROC.map(p=>`<option${p===pr?' selected':''}>${p}</option>`).join('')}</select></div>
-   <div class="full"><label for="fStyle">Style</label><input class="in-input" id="fStyle" list="inStyles" value="${e(r?r.values[iS]:'')}" placeholder="Pilih atau ketik style" autocomplete="off"><datalist id="inStyles">${cutStyles().map(x=>`<option value="${e(x)}">`).join('')}</datalist></div>
-   <div><label for="fLot">Lot</label><input class="in-input" id="fLot" value="${e(r?r.values[iL]:'')}" placeholder="contoh: 1 atau A" autocomplete="off"></div>
-   <div><label for="fPcs">PCS</label><input class="in-input" id="fPcs" inputmode="numeric" value="${e(r?r.values[iQ]:'')}" placeholder="jumlah pcs" autocomplete="off"></div>
-   <div class="full in-info" id="fInfo"></div>`;
-  ['fStyle','fProses'].forEach(i=>{$(i).addEventListener('input',cutInfo);$(i).addEventListener('change',cutInfo)});
-  cutInfo();$('inCancel').textContent='Batal';$('inSheet').hidden=false;setTimeout(()=>{const f=$(r?'fPcs':'fStyle');if(f)f.focus()},60);
+ function pushCut(){if(!window.cutFromRows||!data)return;const iS=col('STYLE'),iL=col('LOT'),iP=col('PROSES'),iQ=col('PCS'),iT=col('TANGGAL');window.cutFromRows(data.rows.map(x=>({style:x.values[iS],lot:x.values[iL],proses:x.values[iP],pcs:numOf(x.values[iQ]),d:dOf(x.values[iT])})))}
+ function pushProd(){if(!window.prodFromRows||!data)return;const iS=col('STYLE'),iT=col('TANGGAL'),iQ=col('PCS');window.prodFromRows(data.rows.map(x=>({style:x.values[iS],d:dOf(x.values[iT]),pcs:numOf(x.values[iQ])})))}
+ function doneSheet(title,lines){const o=document.createElement('div');o.className='in-done';o.innerHTML=`<div class="in-done-b"><div class="in-done-ic">✓</div><h3>${e(title)}</h3>${lines.map(l=>`<p>${l}</p>`).join('')}<button type="button" class="in-btn primary">OK</button></div>`;const c=()=>{clearTimeout(t);o.remove()};const t=setTimeout(c,7000);o.onclick=ev=>{if(ev.target===o||ev.target.tagName==='BUTTON')c()};document.body.appendChild(o)}
+ function lotWarn(style,ops){const iS=col('STYLE'),iP=col('PROSES'),iQ=col('PCS'),t={};
+  data.rows.forEach(r=>{if(N(r.values[iS])===N(style)){const p=String(r.values[iP]).trim();t[p]=(t[p]||0)+numOf(r.values[iQ])}});
+  ops.forEach(o=>{t[o.p]=(t[o.p]||0)+(o.t==='add'?numOf(o.v):o.t==='upd'?numOf(o.v)-numOf(o.ex.values[iQ]):-numOf(o.ex.values[iQ]))});
+  const w=[];if((t.Loading||0)>(t.Cutting||0))w.push(`Total Loading (${nfmt(t.Loading)}) lebih besar dari total Cutting (${nfmt(t.Cutting||0)}).`);
+  if(ops.some(o=>o.t!=='del'&&numOf(o.v)>20000))w.push('Ada PCS di atas 20.000. Pastikan tidak ada angka nol yang kelebihan.');return w}
+ function bindDate(r){const b=$('fDate');if(!b||r)return;b.onclick=()=>window.pickDate({sel:b.dataset.d,min:todayStr(),extra:[['today','Hari ini']],onPick:d=>{b.dataset.d=d;b.querySelector('span').textContent=dLbl(d)}})}
+ function lockPast(on){$('inSave').hidden=!!on;if(!on)return;$('inForm').querySelectorAll('input,#fDate').forEach(i=>i.disabled=true);['fDelLot','fDelProd'].forEach(id=>{const b=$(id);if(b)b.hidden=true});$('inFormSub').textContent='🔒 Tanggal sudah lewat · hanya bisa dilihat. Yang bisa diinput dan diubah hanya hari ini dan seterusnya.';$('inCancel').textContent='Tutup'}
+ const dOf=v=>{const s=String(v??'').trim();let m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0');m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);return m?m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0'):''};
+ const MON=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+ const dLbl=d=>{const m=String(d||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?`${+m[3]} ${MON[+m[2]-1]} ${m[1]}`:'Tanpa tanggal'};
+ const todayStr=()=>{const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
+
+ /* ----- Run in Cutting: daftar per Style > Lot, form satu Lot (semua proses sekaligus) ----- */
+ const SHORT={Spreading:'Spread',Cutting:'Cut',Numbering:'Num',Repining:'Repin',Gosok:'Gosok',Fuse:'Fuse',Loading:'Load'};
+ const nfmt=v=>Number(v).toLocaleString('id-ID');
+ let cutOpen=new Set();
+ function cutModel(){
+  const iS=col('STYLE'),iL=col('LOT'),iP=col('PROSES'),iQ=col('PCS'),m=new Map();
+  data.rows.forEach(r=>{const s=String(r.values[iS]).trim();if(!s)return;const k=N(s);let o=m.get(k);if(!o){o={k,name:s,lots:new Map(),tot:{}};m.set(k,o)}
+   const l=String(r.values[iL]).trim(),d=dOf(r.values[col('TANGGAL')]),lk2=l+'|'+d;let lo=o.lots.get(lk2);if(!lo){lo={lot:l,d,p:{}};o.lots.set(lk2,lo)}
+   const p=PROC.find(x=>x.toLowerCase()===String(r.values[iP]).toLowerCase());if(!p)return;const v=numOf(r.values[iQ]);lo.p[p]=(lo.p[p]||0)+v;o.tot[p]=(o.tot[p]||0)+v});
+  return m;
+ }
+ const lotSortC=(a,b)=>String(a).localeCompare(String(b),undefined,{numeric:true});
+ const entSort=(a,b)=>String(b.d).localeCompare(String(a.d))||lotSortC(a.lot,b.lot);
+ function renderCutList(){
+  const m=cutModel(),qq=q.toLowerCase().trim();let list=[...m.values()].sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
+  if(qq)list=list.filter(o=>o.name.toLowerCase().includes(qq)||[...o.lots.keys()].some(l=>('lot '+l).toLowerCase().includes(qq)));
+  const nLot=list.reduce((a,o)=>a+o.lots.size,0);
+  setHead(FILES[file].short,`${m.size} style · ${[...m.values()].reduce((a,o)=>a+new Set([...o.lots.values()].map(x=>x.lot)).size,0)} lot`,['← Pilih file',viewFiles]);
+  const card=o=>{const lots=[...o.lots.values()].sort(entSort),open=qq||list.length===1||cutOpen.has(o.k);
+   return `<details class="cl-st" data-k="${e(o.k)}"${open?' open':''}><summary><span class="cl-n"><strong>${e(o.name)}</strong><small>${new Set(lots.map(x=>x.lot)).size} lot</small></span><span class="cl-t"><i>Cutting <b>${o.tot.Cutting?nfmt(o.tot.Cutting):'–'}</b></i><i>Loading <b>${o.tot.Loading?nfmt(o.tot.Loading):'–'}</b></i></span></summary>
+    <div class="cl-body">${lots.map(l=>`<button type="button" class="cl-lot" data-style="${e(o.name)}" data-lot="${e(l.lot)}" data-d="${e(l.d)}"><span class="cl-lh"><b>${e(dLbl(l.d))} · Lot ${e(l.lot)}</b><u>${l.d&&l.d<todayStr()?'🔒 Lihat':'Ubah ›'}</u></span><span class="cl-v">${PROC.map(p=>`<i class="${l.p[p]?'':'z'}"><em>${SHORT[p]}</em>${l.p[p]?nfmt(l.p[p]):'–'}</i>`).join('')}</span></button>`).join('')}
+    <button type="button" class="in-btn cl-add" data-addlot="${e(o.name)}">＋ Tambah Lot baru</button></div></details>`};
+  $('inBody').innerHTML=`<div class="in-bar"><input class="in-input" id="inQ" type="search" placeholder="Cari style atau lot…" value="${e(q)}"><button type="button" class="in-btn" id="inReload" title="Muat ulang">↻</button><button type="button" class="in-btn primary" id="inAdd">＋ Tambah Lot</button></div>
+   <div class="cl-help">Pilih style → ketuk lot untuk mengubah, atau tambah lot baru. Isi PCS tiap proses dalam satu form.</div>
+   <div class="cl-list">${list.length?list.map(card).join(''):'<div class="in-empty">'+(m.size?'Tidak ada yang cocok.':'Belum ada data. Tekan “＋ Tambah Lot”.')+'</div>'}</div>`;
+  const qi=$('inQ');let qt;qi.oninput=()=>{q=qi.value;clearTimeout(qt);qt=setTimeout(()=>{const pos=qi.selectionStart;renderList();const n=$('inQ');n.focus();try{n.setSelectionRange(pos,pos)}catch(_){}},160)};
+  $('inReload').onclick=()=>openFile(file);$('inAdd').onclick=()=>openCutForm(null,'');
+  document.querySelectorAll('.cl-st').forEach(d=>d.addEventListener('toggle',()=>{d.open?cutOpen.add(d.dataset.k):cutOpen.delete(d.dataset.k)}));
+  document.querySelectorAll('.cl-lot').forEach(b=>b.onclick=()=>openCutForm({style:b.dataset.style,lot:b.dataset.lot,d:b.dataset.d}));
+  document.querySelectorAll('[data-addlot]').forEach(b=>b.onclick=()=>openCutForm(null,b.dataset.addlot));
+ }
+ function cutInfo(){const el=$('fInfo');if(!el)return;const st=$('fStyle').value.trim();if(!st||editing){el.textContent='';return}
+  const o=cutModel().get(N(st));el.textContent=o?`Style ini sudah punya ${new Set([...o.lots.values()].map(x=>x.lot)).size} lot: ${[...new Set([...o.lots.values()].map(x=>x.lot))].sort(lotSortC).join(', ')}`:'Style baru di Run in Cutting'}
+ function lotRows(style,lot,d){const iS=col('STYLE'),iL=col('LOT'),iP=col('PROSES'),iT=col('TANGGAL'),m={};data.rows.forEach(r=>{if(N(r.values[iS])===N(style)&&N(r.values[iL])===N(lot)&&dOf(r.values[iT])===(d||'')){const p=PROC.find(x=>x.toLowerCase()===String(r.values[iP]).toLowerCase());if(p)m[p]=r}});return m}
+ function openCutForm(r,preset){
+  editing=r||null;const iQ=col('PCS'),ex=r?lotRows(r.style,r.lot,r.d):{};
+  let nextLot='';if(!r&&preset){const o=cutModel().get(N(preset));if(o){const ls=[...new Set([...o.lots.values()].map(x=>x.lot))];if(ls.every(x=>/^\d+$/.test(x)))nextLot=String(Math.max(0,...ls.map(Number))+1)}else nextLot='1'}
+  $('inFormTitle').textContent=r?`Lot ${r.lot}`:'Tambah Lot';
+  $('inFormSub').textContent=r?`${r.style} · ${dLbl(r.d)}`:'Pilih tanggal di kalender (tanggal lewat tidak bisa dipilih). Isi PCS proses yang sudah jalan, yang belum kosongkan saja.';
+  $('inForm').innerHTML=`<div class="full"><label for="fStyle">Style</label><input class="in-input" id="fStyle" list="inStyles" value="${e(r?r.style:(preset||''))}" placeholder="Pilih atau ketik style" autocomplete="off"${r?' readonly':''}><datalist id="inStyles">${cutStyles().map(x=>`<option value="${e(x)}">`).join('')}</datalist></div>
+   <div class="full"><label for="fLot">Lot</label><input class="in-input" id="fLot" value="${e(r?r.lot:nextLot)}" placeholder="contoh: 1 atau A" autocomplete="off"${r?' readonly':''}></div>
+   <div class="full"><label for="fDate">Tanggal</label><button type="button" class="in-input cl-datebtn" id="fDate" data-d="${e(r?r.d:todayStr())}"${r?' disabled':''}>📅 <span>${e(dLbl(r?r.d:todayStr()))}</span></button></div>
+   <div class="full in-info" id="fInfo"></div>
+   <div class="full cl-grid">${PROC.map(p=>`<div><label for="fp_${p}">${p}</label><input class="in-input" id="fp_${p}" data-p="${p}" inputmode="numeric" value="${ex[p]?e(ex[p].values[iQ]):''}" placeholder="PCS" autocomplete="off"></div>`).join('')}</div>
+   ${r?'<div class="full"><button type="button" class="in-btn danger" id="fDelLot" style="width:100%">Hapus Lot ini (tanggal ini)</button></div>':''}`;
+  $('fStyle').addEventListener('input',cutInfo);$('fStyle').addEventListener('change',cutInfo);
+  if(r)$('fDelLot').onclick=delLot;
+  bindDate(r);lockPast(r&&r.d&&r.d<todayStr());
+  cutInfo();$('inCancel').textContent=(r&&r.d&&r.d<todayStr())?'Tutup':'Batal';$('inSheet').hidden=false;setTimeout(()=>{const f=!r&&!$('fStyle').value?$('fStyle'):(!r&&!$('fLot').value?$('fLot'):$('fp_Spreading'));if(f)f.focus()},60);
+ }
+ async function runOps(ops,onStep){
+  const iS=col('STYLE'),iL=col('LOT'),iP=col('PROSES'),iQ=col('PCS');let done=0;
+  try{
+   for(const o of ops){onStep&&onStep(done+1,ops.length);
+    if(o.t==='add'){const j=await api({action:'add',file,data:{STYLE:o.style,LOT:o.lot,PROSES:o.p,PCS:o.v,TANGGAL:o.dt}});const v=data.headers.map(()=>'');v[iS]=o.style;v[iL]=o.lot;v[iP]=o.p;v[iQ]=o.v;if(col('TANGGAL')>=0)v[col('TANGGAL')]=o.dt;data.rows.push({row:j.row,values:v})}
+    else if(o.t==='upd'){await api({action:'update',file,row:o.ex.row,expect:keysOf(o.ex),data:{PCS:o.v}});o.ex.values[iQ]=o.v}
+    else{await api({action:'delete',file,row:o.ex.row,expect:keysOf(o.ex)});data.rows=data.rows.filter(x=>x.row!==o.ex.row)}
+    done++}
+   return {done,err:null};
+  }catch(er){return {done,err:er}}
+ }
+ async function finishOps(res,okMsg,b){
+  pushCut();renderList();
+  if(res.err){toast(`${res.done} perubahan tersimpan, lalu gagal: ${res.err.message}`,true);if(!pws[file]){closeForm();viewLogin(res.err.message,file)}else quietReload();return false}
+  toast(okMsg);closeForm();quietReload();setTimeout(afterWrite,400);return true;
  }
  async function saveCut(){
-  const iS=col('STYLE'),iL=col('LOT'),iP=col('PROSES'),iQ=col('PCS');
-  const style=$('fStyle').value.trim(),lot=$('fLot').value.trim(),pcs=$('fPcs').value.trim().replace(',','.'),pr=$('fProses').value;
-  if(!style||!lot||pcs===''){toast('Style, Lot, dan PCS wajib diisi',true);return}
+  const iS=col('STYLE'),iQ=col('PCS'),ed=editing;
+  const styleIn=$('fStyle').value.trim(),lot=$('fLot').value.trim();
+  if(!styleIn||!lot){toast('Style dan Lot wajib diisi',true);return}
+  const list=cutStyles();if(list.length&&!list.some(x=>N(x)===N(styleIn))){toast('Style tidak ada di Run in Sewing. Pilih dari daftar supaya data terhubung.',true);return}
+  const style=list.find(x=>N(x)===N(styleIn))||styleIn,vals={};let bad=false;
+  document.querySelectorAll('#inForm [data-p]').forEach(i=>{const v=i.value.trim().replace(',','.');vals[i.dataset.p]=v;if(v!==''&&!/^\d+(\.\d+)?$/.test(v))bad=true});
+  if(bad){toast('PCS harus berupa angka',true);return}
+  const dt=$('fDate').dataset.d;if(!/^\d{4}-\d{2}-\d{2}$/.test(dt)){toast('Tanggal wajib diisi',true);return}
+  if(dt<todayStr()){toast('Tanggal yang sudah lewat tidak bisa diinput',true);return}
+  const ex=lotRows(style,lot,dt),ops=[];
+  PROC.forEach(p=>{const v=vals[p],x=ex[p];
+   if(v!==''&&!x)ops.push({t:'add',p,v,style,lot,dt});
+   else if(v!==''&&x&&numOf(v)!==numOf(x.values[iQ]))ops.push({t:'upd',p,v,ex:x});
+   else if(v===''&&x&&ed)ops.push({t:'del',p,ex:x})});
+  if(!ops.length){if(!ed&&!Object.values(vals).some(v=>v!==''))toast('Isi minimal satu PCS',true);else closeForm();return}
+  const dels=ops.filter(o=>o.t==='del');
+  const warn=lotWarn(style,ops);if(warn.length&&!confirm('⚠ Periksa lagi:\n\n'+warn.join('\n')+'\n\nTetap simpan?'))return;
+  if(dels.length&&!confirm(`Kosongkan: ${dels.map(o=>o.p).join(', ')}?\n\nData proses itu akan dihapus dari spreadsheet.`))return;
+  const b=$('inSave');b.disabled=true;const res=await runOps(ops,(i,n)=>b.textContent=`Menyimpan ${i}/${n}…`);
+  b.disabled=false;b.textContent='Simpan';
+  const okk=await finishOps(res,`✓ Lot ${lot} tersimpan (${res.done} perubahan)`,b);
+  if(okk)doneSheet('Tersimpan',[`Style <b>${e(style)}</b>`,`Lot <b>${e(lot)}</b> · ${e(dLbl(dt))}`,ops.filter(o=>o.t!=='del').map(o=>`${o.p}: <b>${nfmt(numOf(o.v))}</b> pcs`).join('<br>')].filter(Boolean));
+ }
+ async function delLot(){
+  const ed=editing;if(!ed)return;const ex=lotRows(ed.style,ed.lot,ed.d),ops=Object.entries(ex).map(([p,x])=>({t:'del',p,ex:x}));
+  if(!ops.length){closeForm();return}
+  if(!confirm(`Hapus Lot ${ed.lot} tanggal ${dLbl(ed.d)} untuk style ${ed.style}?\n\n${ops.length} baris akan dihapus dari spreadsheet. Tindakan ini tidak bisa dibatalkan.`))return;
+  const b=$('fDelLot');b.disabled=true;const res=await runOps(ops,(i,n)=>b.textContent=`Menghapus ${i}/${n}…`);
+  await finishOps(res,`✓ Lot ${ed.lot} (${dLbl(ed.d)}) dihapus`,b);
+ }
+
+ /* ----- Produksi Sewing harian: Style > Tanggal > PCS ----- */
+ function prodModel(){const iS=col('STYLE'),iT=col('TANGGAL'),iQ=col('PCS'),m=new Map();
+  data.rows.forEach(r=>{const s=String(r.values[iS]).trim();if(!s)return;const k=N(s);let o=m.get(k);if(!o){o={k,name:s,ents:[],tot:0};m.set(k,o)}
+   const v=numOf(r.values[iQ]);o.ents.push({row:r.row,d:dOf(r.values[iT]),pcs:v});o.tot+=v});
+  m.forEach(o=>o.ents.sort((a,b)=>String(b.d).localeCompare(String(a.d))));return m}
+ function renderProdList(){
+  const m=prodModel(),qq=q.toLowerCase().trim();let list=[...m.values()].sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
+  if(qq)list=list.filter(o=>o.name.toLowerCase().includes(qq));
+  setHead(FILES[file].short,`${m.size} style · produksi sewing per hari`,['← Pilih file',viewFiles]);
+  const card=o=>{const open=qq||list.length===1||cutOpen.has('p'+o.k);
+   return `<details class="cl-st" data-k="p${e(o.k)}"${open?' open':''}><summary><span class="cl-n"><strong>${e(o.name)}</strong><small>${o.ents.length} hari</small></span><span class="cl-t"><i>Total produksi <b>${nfmt(o.tot)}</b></i></span></summary>
+    <div class="cl-body">${o.ents.map(x=>`<button type="button" class="cl-lot" data-row="${x.row}"><span class="cl-lh"><b>${e(dLbl(x.d))}</b><span class="cl-pcs">${nfmt(x.pcs)} pcs</span><u>${x.d&&x.d<todayStr()?'🔒 Lihat':'Ubah ›'}</u></span></button>`).join('')}
+    <button type="button" class="in-btn cl-add" data-addprod="${e(o.name)}">＋ Tambah hari</button></div></details>`};
+  $('inBody').innerHTML=`<div class="in-bar"><input class="in-input" id="inQ" type="search" placeholder="Cari style…" value="${e(q)}"><button type="button" class="in-btn" id="inReload" title="Muat ulang">↻</button><button type="button" class="in-btn primary" id="inAdd">＋ Tambah Produksi</button></div>
+   <div class="cl-help">Catat jumlah produksi sewing tiap hari per style. Cumm Prod di Run in Sewing dihitung otomatis dari total harian.</div>
+   <div class="cl-list">${list.length?list.map(card).join(''):'<div class="in-empty">'+(m.size?'Tidak ada yang cocok.':'Belum ada data. Tekan “＋ Tambah Produksi”.')+'</div>'}</div>`;
+  const qi=$('inQ');let qt;qi.oninput=()=>{q=qi.value;clearTimeout(qt);qt=setTimeout(()=>{const pos=qi.selectionStart;renderList();const n=$('inQ');n.focus();try{n.setSelectionRange(pos,pos)}catch(_){}},160)};
+  $('inReload').onclick=()=>openFile(file);$('inAdd').onclick=()=>openProdForm(null,'');
+  document.querySelectorAll('.cl-st').forEach(d=>d.addEventListener('toggle',()=>{d.open?cutOpen.add(d.dataset.k):cutOpen.delete(d.dataset.k)}));
+  document.querySelectorAll('.cl-lot[data-row]').forEach(b=>b.onclick=()=>{const r=data.rows.find(x=>x.row==b.dataset.row);openProdForm({row:r.row,style:r.values[col('STYLE')],d:dOf(r.values[col('TANGGAL')]),pcs:r.values[col('PCS')]})});
+  document.querySelectorAll('[data-addprod]').forEach(b=>b.onclick=()=>openProdForm(null,b.dataset.addprod));
+ }
+ function openProdForm(r,preset){
+  editing=r||null;
+  $('inFormTitle').textContent=r?'Ubah produksi':'Tambah produksi';
+  $('inFormSub').textContent=r?`${r.style} · ${dLbl(r.d)}`:'Pilih tanggal di kalender (tanggal lewat tidak bisa dipilih). Satu baris = produksi satu style per hari.';
+  $('inForm').innerHTML=`<div class="full"><label for="fStyle">Style</label><input class="in-input" id="fStyle" list="inStyles" value="${e(r?r.style:(preset||''))}" placeholder="Pilih atau ketik style" autocomplete="off"${r?' readonly':''}><datalist id="inStyles">${cutStyles().map(x=>`<option value="${e(x)}">`).join('')}</datalist></div>
+   <div><label for="fDate">Tanggal</label><button type="button" class="in-input cl-datebtn" id="fDate" data-d="${e(r?r.d:todayStr())}"${r?' disabled':''}>📅 <span>${e(dLbl(r?r.d:todayStr()))}</span></button></div>
+   <div><label for="fPcs">PCS produksi</label><input class="in-input" id="fPcs" inputmode="numeric" value="${r?e(r.pcs):''}" placeholder="jumlah pcs" autocomplete="off" style="text-align:center;font-weight:700"></div>
+   ${r?'<div class="full"><button type="button" class="in-btn danger" id="fDelProd" style="width:100%">Hapus produksi hari ini</button></div>':''}`;
+  if(r)$('fDelProd').onclick=delProd;
+  bindDate(r);lockPast(r&&r.d&&r.d<todayStr());
+  $('inCancel').textContent=(r&&r.d&&r.d<todayStr())?'Tutup':'Batal';$('inSheet').hidden=false;setTimeout(()=>{const f=!r&&!$('fStyle').value?$('fStyle'):$('fPcs');if(f)f.focus()},60);
+ }
+ async function saveProd(){
+  const iS=col('STYLE'),iT=col('TANGGAL'),iQ=col('PCS'),ed=editing;
+  const styleIn=$('fStyle').value.trim(),dt=$('fDate').dataset.d,pcs=$('fPcs').value.trim().replace(',','.');
+  if(!styleIn||!dt||pcs===''){toast('Style, Tanggal, dan PCS wajib diisi',true);return}
   if(!/^\d+(\.\d+)?$/.test(pcs)){toast('PCS harus berupa angka',true);return}
-  const list=cutStyles();if(list.length&&!list.some(x=>N(x)===N(style))){toast('Style tidak ada di Run in Sewing. Pilih dari daftar supaya data terhubung.',true);return}
-  const canon=list.find(x=>N(x)===N(style))||style,ed=editing;
-  const dup=data.rows.find(x=>(!ed||x.row!==ed.row)&&N(x.values[iS])===N(canon)&&N(x.values[iL])===N(lot)&&String(x.values[iP]).toLowerCase()===pr.toLowerCase());
-  if(dup){toast(`Lot ${lot} untuk ${pr} sudah ada (baris ${dup.row}). Gunakan Edit untuk mengubah PCS.`,true);return}
-  let body;
-  if(ed){const ch={};if(canon!==ed.values[iS])ch.STYLE=canon;if(lot!==String(ed.values[iL]).trim())ch.LOT=lot;if(pr.toLowerCase()!==String(ed.values[iP]).toLowerCase())ch.PROSES=pr;if(numOf(pcs)!==numOf(ed.values[iQ]))ch.PCS=pcs;
-   if(!Object.keys(ch).length){closeForm();return}body={action:'update',file,row:ed.row,expect:keysOf(ed),data:ch}}
-  else body={action:'add',file,data:{STYLE:canon,LOT:lot,PROSES:pr,PCS:pcs}};
+  if(dt<todayStr()){toast('Tanggal yang sudah lewat tidak bisa diinput',true);return}
+  const list=cutStyles();if(list.length&&!list.some(x=>N(x)===N(styleIn))){toast('Style tidak ada di Run in Sewing. Pilih dari daftar supaya data terhubung.',true);return}
+  const style=list.find(x=>N(x)===N(styleIn))||styleIn;
+  const ex=ed?data.rows.find(x=>x.row===ed.row):data.rows.find(x=>N(x.values[iS])===N(style)&&dOf(x.values[iT])===dt);
+  {const iSS=iS,iQQ=iQ;let tot=0;data.rows.forEach(r=>{if(N(r.values[iSS])===N(style)&&(!ex||r.row!==ex.row))tot+=numOf(r.values[iQQ])});tot+=numOf(pcs);
+   let ld=null;try{window.cutTotals.forEach(o=>{if(N(o.style)===N(style))ld=o.tot.Loading})}catch(_){}
+   const w=[];if(ld!==null&&ld>0&&tot>ld)w.push(`Total produksi (${nfmt(tot)}) lebih besar dari total Loading (${nfmt(ld)}).`);if(numOf(pcs)>20000)w.push('PCS di atas 20.000. Pastikan tidak ada angka nol yang kelebihan.');
+   if(w.length&&!confirm('⚠ Periksa lagi:\n\n'+w.join('\n')+'\n\nTetap simpan?'))return}
   const b=$('inSave');b.disabled=true;b.textContent='Menyimpan…';
-  try{const j=await api(body);toast('✓ '+j.msg);
-   if(ed){const rr=data.rows.find(x=>x.row===ed.row);if(rr){rr.values[iS]=canon;rr.values[iL]=lot;rr.values[iP]=pr;rr.values[iQ]=pcs}closeForm()}
-   else{const v=data.headers.map(()=>'');v[iS]=canon;v[iL]=lot;v[iP]=pr;v[iQ]=pcs;data.rows.push({row:j.row,values:v});lastProc=pr;
-    $('fLot').value='';$('fPcs').value='';$('inCancel').textContent='Selesai';cutInfo();$('fLot').focus()}
-   pushCut();renderList();quietReload();setTimeout(afterWrite,400)}
+  try{
+   if(ex){if(numOf(pcs)===numOf(ex.values[iQ])){closeForm();return}
+    const j=await api({action:'update',file,row:ex.row,expect:keysOf(ex),data:{PCS:pcs}});ex.values[iQ]=pcs;toast('✓ '+j.msg)}
+   else{const j=await api({action:'add',file,data:{STYLE:style,TANGGAL:dt,PCS:pcs}});const v=data.headers.map(()=>'');v[iS]=style;v[iT]=dt;v[iQ]=pcs;data.rows.push({row:j.row,values:v});toast('✓ Produksi '+dLbl(dt)+' tersimpan')}
+   closeForm();doneSheet('Tersimpan',[`Style <b>${e(style)}</b>`,`Produksi sewing · ${e(dLbl(dt))}`,`<b>${nfmt(numOf(pcs))}</b> pcs`]);pushProd();renderList();quietReload();setTimeout(afterWrite,400)}
   catch(er){toast(er.message,true);if(!pws[file]){closeForm();viewLogin(er.message,file)}}
   finally{b.disabled=false;b.textContent='Simpan'}
+ }
+ async function delProd(){
+  const ed=editing;if(!ed)return;const r=data.rows.find(x=>x.row===ed.row);if(!r)return;
+  if(!confirm(`Hapus produksi ${ed.style} tanggal ${dLbl(ed.d)} (${ed.pcs} pcs)?\n\nTindakan ini tidak bisa dibatalkan.`))return;
+  const b=$('fDelProd');b.disabled=true;
+  try{const j=await api({action:'delete',file,row:r.row,expect:keysOf(r)});data.rows=data.rows.filter(x=>x.row!==r.row);toast('✓ '+j.msg);closeForm();pushProd();renderList();quietReload();setTimeout(afterWrite,400)}
+  catch(er){toast(er.message,true);b.disabled=false;if(!pws[file]){closeForm();viewLogin(er.message,file)}}
  }
  $('inCancel').onclick=closeForm;$('inSave').onclick=save;
  $('inSheet').addEventListener('click',ev=>{if(ev.target.id==='inSheet')closeForm()});
@@ -1227,7 +1369,8 @@ const INPUT_API_URL='https://script.google.com/macros/s/AKfycbzQOdm416C76yS2O6Kf
   setNavActive(document.querySelector('.navdropdown .navpill'));
   $('inputView').classList.add('show');viewFiles();window.scrollTo(0,0);
  };
- const hide=()=>{$('inputView').classList.remove('show');closeForm()};
+ const hide=()=>{pws={};file=null;data=null;$('inputView').classList.remove('show');closeForm()};
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&$('inputView').classList.contains('show')){closeForm();viewFiles()}});
  ['showOverview','openStatusView','openFilterView','openLine','openSewingView'].forEach(n=>{const o=window[n];if(typeof o==='function')window[n]=function(){hide();return o.apply(this,arguments)}});
 })();
 </script>
@@ -1424,12 +1567,97 @@ const PLAN_CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vQrcVX5VeJbX
 .cc details{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
 .cc summary{cursor:pointer;text-align:center;font:700 13px/1.2 Inter,sans-serif;color:var(--brand,#1F5FD1);list-style:none}
 .cc summary::-webkit-details-marker{display:none}
-.cc-lot{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin-top:8px;font:500 12.5px/1.3 Inter,sans-serif}
-.cc-lot>b{font:800 13px/1.2 Inter,sans-serif;color:var(--ink);padding:3px 9px;border-radius:7px;background:var(--surface2,#F1F5FB)}
-.cc-lot span{padding:3px 8px;border-radius:7px;border:1px solid var(--line);color:var(--ink)}
-.cc-lot span em{font-style:normal;color:var(--muted);margin-right:3px}
+.cc-lots{display:grid;gap:10px;margin-top:12px}
+.cc-lot{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+.cc-lot-h{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;background:var(--brand-soft,#E3EEFF);font:800 14px/1.2 Inter,sans-serif;color:var(--ink)}
+.cc-lot-h span{font:700 12px/1.2 Inter,sans-serif;color:var(--brand,#1F5FD1)}
+.cc-lot-r{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;border-top:1px solid var(--line);font:600 14px/1.2 Inter,sans-serif;color:var(--ink)}
+.cc-lot-r:nth-child(odd){background:var(--surface2,#F6F9FE)}
+.cc-lot-r em{font-style:normal;color:var(--muted);font-weight:600}
+.cc-lot-r b{font:800 15px/1.2 Inter,sans-serif;font-variant-numeric:tabular-nums}
 .pc-auto{background:#E3F6EC!important;color:#0F6B3E!important}
 .in-info{min-height:18px;margin:-4px 0 0;font:600 12.5px/1.4 Inter,sans-serif;color:var(--muted)}
+
+.cl-help{margin:0 0 12px;font:600 12.5px/1.45 Inter,sans-serif;color:var(--muted);text-align:center}
+.cl-list{display:grid;gap:12px}
+.cl-st{border:1px solid var(--line);border-radius:18px;background:var(--surface);overflow:hidden}
+.cl-st summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;gap:8px;padding:14px 16px}
+.cl-st summary::-webkit-details-marker{display:none}
+.cl-n{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.cl-n strong{font:800 16px/1.3 Inter,sans-serif;color:var(--ink);overflow-wrap:anywhere}
+.cl-n small{flex:none;font:700 12px/1 Inter,sans-serif;color:var(--brand,#1F5FD1);background:var(--brand-soft,#E3EEFF);padding:5px 10px;border-radius:999px}
+.cl-t{display:flex;gap:8px;flex-wrap:wrap}
+.cl-t i{font:600 12px/1 Inter,sans-serif;font-style:normal;color:var(--muted);background:var(--surface2,#F1F5FB);padding:6px 10px;border-radius:9px}
+.cl-t b{color:var(--ink);font-weight:800;margin-left:3px}
+.cl-body{display:grid;gap:10px;padding:2px 12px 14px;border-top:1px solid var(--line);padding-top:12px}
+.cl-lot{all:unset;box-sizing:border-box;cursor:pointer;display:block;padding:11px 12px;border:1px solid var(--line);border-radius:14px;background:var(--surface2,#F6F9FE)}
+.cl-lot:active{transform:scale(.99)}
+.cl-lh{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;font:800 15px/1.2 Inter,sans-serif;color:var(--ink)}
+.cl-lh u{text-decoration:none;font:700 12.5px/1 Inter,sans-serif;color:var(--brand,#1F5FD1)}
+.cl-v{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.cl-v i{font-style:normal;text-align:center;padding:6px 2px;border-radius:9px;background:var(--surface);border:1px solid var(--line);font:800 14px/1.2 Inter,sans-serif;color:var(--ink)}
+.cl-v i.z{color:#A3AEBE;font-weight:600}
+.cl-v em{display:block;font:600 10px/1.2 Inter,sans-serif;font-style:normal;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.cl-add{width:100%;border-style:dashed;color:var(--brand,#1F5FD1)}
+.cl-pcs{font:700 13px/1 Inter,sans-serif;color:var(--muted);margin:0 8px 0 auto}
+.cl-lh .cl-pcs+u{margin-left:0}
+
+.dh-f{flex:1 1 100%;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.dh-f label{display:flex;align-items:center;gap:8px;flex:1 1 180px;font:700 12.5px Inter,sans-serif;color:var(--muted)}
+.dh-in{flex:1;min-width:0;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);font:600 14px Inter,sans-serif}
+.dh-all{height:44px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--brand,#1F5FD1);font:700 13px Inter,sans-serif;cursor:pointer}
+
+.dh-cal{flex:1 1 180px;height:44px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:700 14px Inter,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.dh-pop{position:fixed;inset:0;z-index:10000;display:flex;align-items:flex-end;justify-content:center;background:rgba(18,35,61,.42)}
+@media(min-width:700px){.dh-pop{align-items:center}}
+.cal{width:100%;max-width:420px;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));border-radius:24px 24px 0 0;background:var(--surface,#fff);box-shadow:0 -10px 40px rgba(18,35,61,.25)}
+@media(min-width:700px){.cal{border-radius:24px}}
+.cal-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cal-top strong{font:800 16px Inter,sans-serif;color:var(--ink)}
+.cal-nav{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--surface2,#F6F9FE);font:700 22px Inter,sans-serif;color:var(--ink);cursor:pointer}
+.cal-w,.cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal-w span{font:700 11px Inter,sans-serif;color:var(--muted);padding:4px 0;text-transform:uppercase}
+.cal-d{position:relative;height:44px;border-radius:12px;border:1px solid transparent;background:transparent;color:var(--ink);font:700 14px Inter,sans-serif;cursor:pointer}
+.cal-d.has{background:var(--brand-soft,#E3EEFF)}
+.cal-d.has::after{content:"";position:absolute;left:50%;bottom:5px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--brand,#1F5FD1)}
+.cal-d.today{border-color:var(--brand,#1F5FD1)}
+.cal-d.sel{background:var(--brand,#1F5FD1);color:#fff}.cal-d.sel::after{background:#fff}
+.cal-leg{margin:10px 0 2px;text-align:center;font:600 12px Inter,sans-serif;color:var(--muted)}
+.cal-leg i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--brand,#1F5FD1);margin-right:5px}
+.cal-act{display:flex;gap:8px;margin-top:12px}.cal-act .in-btn{flex:1;min-height:44px;padding:0 8px;font-size:13.5px}
+
+.in-done{position:fixed;inset:0;z-index:10002;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(18,35,61,.45)}
+.in-done-b{width:100%;max-width:360px;padding:24px 22px;border-radius:24px;background:var(--surface,#fff);text-align:center;box-shadow:0 20px 60px rgba(18,35,61,.3)}
+.in-done-ic{width:64px;height:64px;margin:0 auto 12px;display:grid;place-items:center;border-radius:50%;background:#E3F6EC;color:#12915B;font:800 34px Inter,sans-serif}
+.in-done-b h3{margin:0 0 8px;font:800 20px 'Plus Jakarta Sans',Inter,sans-serif;color:var(--ink)}
+.in-done-b p{margin:4px 0;font:600 15px/1.4 Inter,sans-serif;color:var(--muted)}.in-done-b p b{color:var(--ink)}
+.in-done-b .in-btn{width:100%;margin-top:16px}
+.gl-btn{flex:none;height:44px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--brand,#1F5FD1);font:700 13px Inter,sans-serif;cursor:pointer}
+.dh-today{flex:none;height:44px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:700 13px Inter,sans-serif;cursor:pointer}
+.gl-b{width:100%;max-width:440px;max-height:86vh;overflow:auto;padding:20px 18px calc(18px + env(safe-area-inset-bottom,0px));border-radius:24px 24px 0 0;background:var(--surface,#fff)}
+@media(min-width:700px){.gl-b{border-radius:24px}}
+.gl-b h3{margin:0 0 4px;font:800 19px 'Plus Jakarta Sans',Inter,sans-serif;color:var(--ink)}
+.gl-b>p{margin:0 0 12px;font:600 13px Inter,sans-serif;color:var(--muted)}
+.gl-b dl{margin:0;display:grid;gap:8px}.gl-b dt{font:800 14px Inter,sans-serif;color:var(--ink)}.gl-b dd{margin:2px 0 0;font:500 13.5px/1.45 Inter,sans-serif;color:var(--muted)}
+.gl-i{padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--surface2,#F6F9FE)}
+.gl-b .in-btn{width:100%;margin-top:14px}
+
+.cal-d.dis{opacity:.28;cursor:not-allowed}
+.dh-open{width:100%;min-height:46px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface2,#F6F9FE);color:var(--brand,#1F5FD1);font:800 14px Inter,sans-serif;cursor:pointer}
+.dh-open.on{background:var(--brand-soft,#E3EEFF)}
+.dh-calh{margin-top:10px;padding:12px;border:1px solid var(--line);border-radius:18px;background:var(--surface)}
+.dh-det{margin-top:10px}
+.cl-datebtn{display:flex;align-items:center;gap:8px;width:100%;text-align:left;font:700 15px Inter,sans-serif;cursor:pointer}
+.cl-datebtn:disabled{opacity:.7;cursor:default}
+.dh{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.dh-h{margin-bottom:8px;text-align:center;font:700 11.5px Inter,sans-serif;letter-spacing:.03em;color:var(--muted);text-transform:uppercase}
+.dh-chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:thin}
+.dh-chip{flex:none;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface2,#F6F9FE);color:var(--ink);font:700 13px Inter,sans-serif;cursor:pointer}
+.dh-chip.on{background:var(--brand,#1F5FD1);border-color:var(--brand,#1F5FD1);color:#fff}
+.dh-dt{margin-top:6px}.dh-dt>strong{display:block;margin-bottom:8px;text-align:center;font:800 14px Inter,sans-serif;color:var(--ink)}
+.dh-dt p{margin:6px 0;text-align:center;color:var(--muted);font-size:13px}
+.cl-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cl-grid .in-input{text-align:center;font-weight:700}
 #inForm select.in-input{height:44px}
 </style>
 <script id="run-js">
@@ -1440,30 +1668,35 @@ const PLAN_CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vQrcVX5VeJbX
  const sk=s=>String(s??'').toLowerCase().replace(/[\s_\-'’"`]+/g,' ').trim();
  const fmt=v=>v===null||v===undefined?'–':Number(v).toLocaleString('id-ID');
  const toN=v=>{const n=parseFloat(String(v??'').replace(',','.'));return isFinite(n)?n:0};
- let cutRows=[],cutState='idle',cutErr='',cutTime='';
- window.cutTotals=new Map();
+ let cutRows=[],prodRows=[],cutState='idle',cutErr='',cutTime='';
+ window.cutTotals=new Map();window.prodTotals=new Map();window.dayFilter='';
+ const MONS=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+ const dFull=d=>{const m=String(d||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?`${+m[3]} ${MONS[+m[2]-1]} ${m[1]}`:'Tanpa tanggal'};
+ const dShort=d=>{const m=String(d||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);if(!m)return 'Tanpa tgl';return `${+m[3]} ${MONS[+m[2]-1]}`+(+m[1]!==new Date().getFullYear()?' '+m[1]:'')};
+ const nD=v=>{const s=String(v??'').trim();let m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0');m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);return m?m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0'):''};
 
  function aggregate(){
   const m=new Map();
   cutRows.forEach(r=>{const k=sk(r.style);if(!k)return;const p=PROC.find(x=>x.toLowerCase()===String(r.proses).trim().toLowerCase());if(!p)return;
    let o=m.get(k);if(!o){o={style:r.style,tot:{},lots:[]};PROC.forEach(x=>o.tot[x]=0);m.set(k,o)}
-   o.tot[p]+=r.pcs;o.lots.push({lot:String(r.lot).trim(),proses:p,pcs:r.pcs})});
+   o.tot[p]+=r.pcs;o.lots.push({lot:String(r.lot).trim(),proses:p,pcs:r.pcs,d:r.d})});
   window.cutTotals=m;
+  const pm=new Map();prodRows.forEach(r=>{const k=sk(r.style);if(!k)return;let o=pm.get(k);if(!o){o={style:r.style,total:0,days:new Map()};pm.set(k,o)}o.total+=r.pcs;o.days.set(r.d,(o.days.get(r.d)||0)+r.pcs)});window.prodTotals=pm;
  }
  /* Run in Sewing: Cumm Cut = total Cutting, Cumm Load = total Loading (per style); sisa dihitung ulang */
  window.cutApply=function(rows){
-  if(!window.cutTotals.size)return rows;
+  if(!window.cutTotals.size&&!window.prodTotals.size)return rows;
   const seen=new Set();
-  return rows.map(x=>{const k=sk(x.style),t=window.cutTotals.get(k);if(!t)return x;
-   const y=Object.assign({},x);y.cc=t.tot.Cutting;y.cl=t.tot.Loading;
-   if(y.toCut!==null)y.blc=y.toCut-y.cc;
-   y.sc=y.cc-y.cl;
-   if(y.cp!==null)y.ss=y.cl-y.cp;
-   y.auto=true;if(seen.has(k))y.skipTot=true;seen.add(k);return y});
+  return rows.map(x=>{const k=sk(x.style),t=window.cutTotals.get(k),pr=window.prodTotals.get(k);if(!t&&!pr)return x;
+   const y=Object.assign({},x);
+   if(t){y.cc=t.tot.Cutting;y.cl=t.tot.Loading;if(y.toCut!==null)y.blc=y.toCut-y.cc;y.sc=y.cc-y.cl;y.auto=true}
+   if(pr){y.cp=pr.total;y.autoProd=true}
+   if(y.cp!==null&&y.cl!==null&&y.cl!==undefined)y.ss=y.cl-y.cp;
+   if(seen.has(k))y.skipTot=true;seen.add(k);return y});
  };
  function refreshAll(){render();renderHub();if(window.sewRerender)window.sewRerender()}
  window.cutFromRows=function(rows){
-  cutRows=rows.map(r=>({style:String(r.style||'').trim(),lot:r.lot,proses:r.proses,pcs:toN(r.pcs)})).filter(r=>r.style);
+  cutRows=rows.map(r=>({style:String(r.style||'').trim(),lot:r.lot,proses:r.proses,pcs:toN(r.pcs),d:nD(r.d)})).filter(r=>r.style);
   aggregate();cutState='ok';cutTime=new Date().toLocaleTimeString('id-ID');refreshAll();
  };
  async function load(){
@@ -1475,10 +1708,16 @@ const PLAN_CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vQrcVX5VeJbX
    const j=await res.json();
    if(!j.ok)throw new Error(j.error||'Gagal memuat Run in Cutting');
    if(!Array.isArray(j.rows))throw new Error('Apps Script belum diperbarui (deploy "Versi baru")');
-   cutRows=j.rows.map(r=>({style:String(r[0]||'').trim(),lot:r[1],proses:r[2],pcs:toN(r[3])})).filter(r=>r.style);
-   aggregate();cutState='ok';cutTime=new Date().toLocaleTimeString('id-ID');
+   cutRows=j.rows.map(r=>({style:String(r[0]||'').trim(),lot:r[1],proses:r[2],pcs:toN(r[3]),d:nD(r[4])})).filter(r=>r.style);
+   await loadProd();aggregate();cutState='ok';cutTime=new Date().toLocaleTimeString('id-ID');
   }catch(err){if(cutState!=='ok'){cutState='error';cutErr=err.message}}
   refreshAll();
+ }
+ window.prodFromRows=function(rows){prodRows=rows.map(r=>({style:String(r.style||'').trim(),d:nD(r.d),pcs:toN(r.pcs)})).filter(r=>r.style);aggregate();refreshAll()};
+ async function loadProd(){
+  const base=(typeof INPUT_API_URL!=='undefined'&&INPUT_API_URL)||'';if(!base)return;
+  try{const res=await fetch(base+(base.includes('?')?'&':'?')+'data=sewprod&t='+Date.now(),{cache:'no-store'});const j=await res.json();
+   if(j&&j.ok&&Array.isArray(j.rows)){prodRows=j.rows.map(r=>({style:String(r[0]||'').trim(),d:nD(r[1]),pcs:toN(r[2])})).filter(r=>r.style);aggregate()}}catch(_){}
  }
  window.cutReload=load;
 
@@ -1492,19 +1731,89 @@ const PLAN_CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vQrcVX5VeJbX
   let items=[...window.cutTotals.entries()].map(([k,o])=>({k,o,s:info.get(k)}));
   items.sort((a,b)=>(a.s?a.s.i:1e9)-(b.s?b.s.i:1e9)||String(a.o.style).localeCompare(String(b.o.style)));
   if(q)items=items.filter(({o,s})=>sk(o.style+' '+(s?s.line+' '+s.buyer:'')).includes(q));
-  const tot={};PROC.forEach(p=>tot[p]=0);items.forEach(({o})=>PROC.forEach(p=>tot[p]+=o.tot[p]));
+  const D=window.dayFilter;
+  if(D)items=items.filter(({o})=>o.lots.some(l=>l.d===D));
+  const vOf=o=>{if(!D)return {tot:o.tot,lots:o.lots};const ls=o.lots.filter(l=>l.d===D),t={};PROC.forEach(p=>t[p]=0);ls.forEach(l=>t[l.proses]+=l.pcs);return {tot:t,lots:ls}};
+  const tot={};PROC.forEach(p=>tot[p]=0);items.forEach(({o})=>{const v=vOf(o);PROC.forEach(p=>tot[p]+=v.tot[p])});
   const cell=(l,v,lk)=>`<div class="pc-i${lk?' lk':''}"><span>${l}</span><b${v?'':' class="na"'}>${v?fmt(v):'–'}</b></div>`;
   const grid=(t,n)=>PROC.map(p=>cell(p,t[p],p==='Cutting'||p==='Loading')).join('')+`<div class="pc-i"><span>Lot</span><b${n?'':' class="na"'}>${n||'–'}</b></div>`;
   if(cutState==='ok'&&items.length){
-   box.innerHTML=`<article class="cc cc-total"><header><span class="pc-line">Total</span><h3>${items.length} style</h3></header><div class="pc-grid">${grid(tot,items.reduce((a,x)=>a+new Set(x.o.lots.map(l=>l.lot)).size,0))}</div></article>`+
-   items.map(({o,s})=>{const lots=[...new Set(o.lots.map(l=>l.lot))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
-    const det=lots.map(l=>`<div class="cc-lot"><b>Lot ${e(l)}</b>${PROC.map(p=>{const v=o.lots.filter(x=>x.lot===l&&x.proses===p).reduce((a,x)=>a+x.pcs,0);return v?`<span><em>${p}</em>${fmt(v)}</span>`:''}).join('')}</div>`).join('');
-    return `<article class="cc"><header><span class="pc-line">${s?e(s.line):'—'}</span><h3>${e(o.style)}</h3></header><div class="pc-chips">${s&&s.buyer?`<span class="pc-chip"><i>Buyer</i> ${e(s.buyer)}</span>`:''}${s?'':'<span class="pc-chip warn">Style tidak ada di Run in Sewing</span>'}</div><div class="pc-grid">${grid(o.tot,lots.length)}</div><details><summary>Detail Lot (${lots.length})</summary>${det}</details></article>`}).join('');
+   box.innerHTML=`<article class="cc cc-total"><header><span class="pc-line">${D?e(dFull(D)):'Total'}</span><h3>${items.length} style</h3></header><div class="pc-grid">${grid(tot,items.reduce((a,x)=>a+new Set(vOf(x.o).lots.map(l=>l.lot)).size,0))}</div></article>`+
+   items.map(({o,s})=>{const v=vOf(o),nl=new Set(v.lots.map(l=>l.lot)).size;
+    return `<article class="cc"><header><span class="pc-line">${s?e(s.line):'—'}</span><h3>${e(o.style)}</h3></header><div class="pc-chips">${s&&s.buyer?`<span class="pc-chip"><i>Buyer</i> ${e(s.buyer)}</span>`:''}${s?'':'<span class="pc-chip warn">Style tidak ada di Run in Sewing</span>'}</div><div class="pc-grid">${grid(v.tot,nl)}</div>${window.dateHist(o.style)}</article>`}).join('');
   }else box.innerHTML=`<div class="sew-empty" style="padding:24px;text-align:center">${msg||(q?'Tidak ada style yang cocok.':'Belum ada data Run in Cutting. Tambahkan lewat Monitor → ✎ Input Data → Run in Cutting.')}</div>`;
   const n=$('cutSubtitle');if(n)n.textContent=cutState==='ok'?`${window.cutTotals.size} style · ${cutRows.length} baris lot · Update ${cutTime}`:'Proses cutting per style';
-  const nt=$('cutNote');if(nt){nt.hidden=cutState!=='error';nt.textContent=cutState==='error'?'Pastikan Apps Script sudah diperbarui (Terapkan → Kelola deployment → Versi baru) dan tab "Run in Cutting" ada di spreadsheet File 2.':''}
+  const nt=$('cutNote');if(nt){nt.hidden=cutState!=='error';nt.textContent=cutState==='error'?'Data Run in Cutting belum bisa dimuat. Coba tekan Refresh Data. Kalau tetap gagal, hubungi admin (Apps Script perlu diperbarui).':''}
  }
 
+ /* ===== Riwayat tanggal: chip tanggal per style, klik -> detail; filter tanggal di atas halaman ===== */
+ const datesOf=k=>{const s=new Set();const o=window.cutTotals.get(k);if(o)o.lots.forEach(l=>s.add(l.d||''));const pr=window.prodTotals.get(k);if(pr)pr.days.forEach((v,d)=>s.add(d||''));return [...s].sort((a,b)=>b===''?-1:a===''?1:b.localeCompare(a))};
+ window.dayActive=style=>{const k=sk(style),D=window.dayFilter;const o=window.cutTotals.get(k);if(o&&o.lots.some(l=>l.d===D))return true;const pr=window.prodTotals.get(k);return !!(pr&&pr.days.has(D))};
+ const rowOf=new Map();
+ const rr=(l,v)=>`<div class="cc-lot-r"><em>${l}</em><b>${v}</b></div>`;
+ const nv=v=>v===null||v===undefined||v===''?'–':fmt(v);
+ function dayDetail(k,d,mode){
+  const o=window.cutTotals.get(k),pr=window.prodTotals.get(k);
+  if(mode==='sew'){
+   const row=rowOf.get(k)||{};let cc=0,cl=0,dc=0,dl=0,cp=0,dp=0;
+   if(o)o.lots.forEach(l=>{const up=!l.d||l.d<=d,on=l.d===d;if(l.proses==='Cutting'){if(up)cc+=l.pcs;if(on)dc+=l.pcs}if(l.proses==='Loading'){if(up)cl+=l.pcs;if(on)dl+=l.pcs}});
+   if(pr)pr.days.forEach((v,dd)=>{if(!dd||dd<=d)cp+=v;if(dd===d)dp+=v});
+   const tc=row.toCut,blc=(tc===null||tc===undefined||tc==='')?null:tc-cc;
+   return `<div class="dh-dt"><strong>${e(dFull(d))}</strong><div class="cc-lots"><div class="cc-lot"><div class="cc-lot-h">Pada tanggal ini<span>pergerakan hari itu</span></div>${rr('Cutting',dc?'+'+fmt(dc):'–')}${rr('Loading',dl?'+'+fmt(dl):'–')}${rr('Produksi sewing',dp?'+'+fmt(dp):'–')}</div>
+    <div class="cc-lot"><div class="cc-lot-h">Posisi sampai tanggal ini<span>Run in Sewing</span></div>${rr('Order',nv(row.order))}${rr('To Cut',nv(tc))}${rr('Cumm Cut',nv(cc))}${rr('Blc Cut',nv(blc))}${rr('Stock Cut',nv(cc-cl))}${rr('Cumm Load',nv(cl))}${rr('Stock Sew',nv(cl-cp))}${rr('Cumm Prod',nv(cp))}</div></div></div>`;
+  }
+  let out='';
+  const ls=o?o.lots.filter(l=>l.d===d):[];
+  if(ls.length){const lots=[...new Set(ls.map(l=>l.lot))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+   out+='<div class="cc-lots">'+lots.map(l=>{const rows=PROC.map(p=>{const v=ls.filter(x=>x.lot===l&&x.proses===p).reduce((a,x)=>a+x.pcs,0);return v?rr(p,fmt(v)):''}).join('');return `<div class="cc-lot"><div class="cc-lot-h">Lot ${e(l)}<span>${e(dShort(d))}</span></div>${rows}</div>`}).join('')+'</div>'}
+  const pv=pr&&pr.days.get(d);
+  if(pv!==undefined)out+=`<div class="cc-lots"><div class="cc-lot"><div class="cc-lot-h">Produksi Sewing<span>${e(dShort(d))}</span></div>${rr('Produksi hari ini',fmt(pv))}</div></div>`;
+  return `<div class="dh-dt"><strong>${e(dFull(d))}</strong>${out||'<p>Tidak ada data pada tanggal ini.</p>'}</div>`;
+ }
+ window.dateHist=function(style,row){
+  const k=sk(style),ds=datesOf(k).filter(Boolean);if(!ds.length)return '';const D=window.dayFilter;if(row)rowOf.set(k,row);
+  return `<div class="dh" data-k="${e(k)}" data-mode="${row?'sew':'cut'}"><button type="button" class="dh-open">📅 Kalender · ${ds.length} hari ada data</button><div class="dh-calh" hidden></div><div class="dh-det">${D&&ds.includes(D)?dayDetail(k,D,row?'sew':'cut'):''}</div></div>`;
+ };
+ document.addEventListener('click',ev=>{
+  const c=ev.target.closest&&ev.target.closest('.dh-open');
+  if(c){const box=c.closest('.dh'),host=box.querySelector('.dh-calh'),det=box.querySelector('.dh-det'),k=box.dataset.k,mode=box.dataset.mode;
+   if(!host.hidden){host.hidden=true;c.classList.remove('on');return}
+   host.hidden=false;c.classList.add('on');const ds=datesOf(k).filter(Boolean);
+   mountCal(host,{sel:box.dataset.sel||window.dayFilter||ds[0],marks:new Set(ds),onPick:d=>{box.dataset.sel=d;det.innerHTML=dayDetail(k,d,mode);det.scrollIntoView({block:'nearest',behavior:'smooth'})}});return}
+  if(ev.target.closest&&ev.target.closest('.dh-all')){setDay('')}
+ });
+ function setDay(d){window.dayFilter=d||'';document.querySelectorAll('.dh-cal span').forEach(s=>s.textContent=window.dayFilter?dFull(window.dayFilter):'Pilih tanggal');document.querySelectorAll('.dh-all').forEach(b=>b.hidden=!window.dayFilter);refreshAll()}
+ const GL=[['Order','Jumlah pesanan dari buyer.'],['To Cut','Jumlah target yang harus di-cut.'],['Cumm Cut','Total yang sudah selesai di-cut sampai hari ini.'],['Blc Cut','Sisa yang belum di-cut = To Cut − Cumm Cut. Merah berarti sudah lebih dari target.'],['Stock Cut','Sudah di-cut tapi belum masuk sewing = Cumm Cut − Cumm Load.'],['Cumm Load','Total yang sudah dimasukkan (loading) ke sewing.'],['Stock Sew','Sudah masuk sewing tapi belum selesai = Cumm Load − Cumm Prod.'],['Cumm Prod','Total hasil produksi sewing sampai hari ini (dijumlah dari input harian).'],['Lot','Kelompok kain/potongan. Satu style bisa punya banyak lot.'],['Spreading → Loading','Urutan proses: Spreading (gelar kain), Cutting (potong), Numbering (beri nomor), Repining (pasang pin), Gosok (setrika), Fuse (perekat), Loading (kirim ke sewing).']];
+ function openGl(){const n=document.createElement('div');n.className='dh-pop';n.innerHTML=`<div class="gl-b"><h3>Arti istilah</h3><p>Penjelasan singkat angka di halaman ini.</p><dl>${GL.map(g=>`<div class="gl-i"><dt>${e(g[0])}</dt><dd>${e(g[1])}</dd></div>`).join('')}<div class="gl-i"><dt>Warna angka</dt><dd>Hijau = masih ada sisa/plus. Merah = melebihi target/minus. Abu-abu “–” = belum ada data.</dd></div></dl><button type="button" class="in-btn primary">Mengerti</button></div>`;n.onclick=ev=>{if(ev.target===n||ev.target.tagName==='BUTTON')n.remove()};document.body.appendChild(n)}
+ document.addEventListener('click',ev=>{const t=ev.target.closest&&ev.target.closest('.gl-btn,.dh-today');if(!t)return;if(t.classList.contains('gl-btn'))openGl();else setDay(isoT())});
+ const isoT=()=>{const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
+ const MFULL=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+ function dataDays(){const s=new Set();window.cutTotals.forEach(o=>o.lots.forEach(l=>l.d&&s.add(l.d)));window.prodTotals.forEach(o=>o.days.forEach((v,d)=>d&&s.add(d)));return s}
+ function calHTML(st,o){
+  const {y,m}=st,td=isoT(),first=(new Date(y,m,1).getDay()+6)%7,days=new Date(y,m+1,0).getDate();let cells='';
+  for(let i=0;i<first;i++)cells+='<span class="cal-x"></span>';
+  for(let d=1;d<=days;d++){const iso=y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0'),dis=o.min&&iso<o.min;
+   cells+=`<button type="button" class="cal-d${o.marks&&o.marks.has(iso)?' has':''}${iso===td?' today':''}${iso===o.sel?' sel':''}${dis?' dis':''}" data-d="${iso}"${dis?' disabled':''}>${d}</button>`}
+  return `<div class="cal-top"><button type="button" class="cal-nav" data-n="-1" aria-label="Bulan sebelumnya">‹</button><strong>${MFULL[m]} ${y}</strong><button type="button" class="cal-nav" data-n="1" aria-label="Bulan berikutnya">›</button></div><div class="cal-w"><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span></div><div class="cal-g">${cells}</div>${o.marks?'<div class="cal-leg"><i></i> ada data</div>':''}${o.min?'<div class="cal-leg">Tanggal yang sudah lewat tidak bisa dipilih</div>':''}`;
+ }
+ function mountCal(host,o){
+  const b=o.sel||isoT(),st={y:+b.slice(0,4),m:+b.slice(5,7)-1};
+  const draw=()=>{host.innerHTML=calHTML(st,o)};
+  host.onclick=ev=>{const nv=ev.target.closest('.cal-nav');if(nv){st.m+=+nv.dataset.n;if(st.m<0){st.m=11;st.y--}if(st.m>11){st.m=0;st.y++}draw();return}
+   const dd=ev.target.closest('.cal-d');if(dd&&!dd.disabled){o.sel=dd.dataset.d;draw();o.onPick(dd.dataset.d)}};
+  draw();
+ }
+ function closeCal(){const n=$('dhPop');if(n)n.remove()}
+ function openPop(o){
+  closeCal();const n=document.createElement('div');n.id='dhPop';n.className='dh-pop';
+  n.innerHTML=`<div class="cal"><div class="cal-host"></div><div class="cal-act">${(o.extra||[]).map(x=>`<button type="button" class="in-btn" data-a="${x[0]}">${x[1]}</button>`).join('')}<button type="button" class="in-btn primary" data-a="close">Tutup</button></div></div>`;
+  mountCal(n.querySelector('.cal-host'),Object.assign({},o,{onPick:d=>{closeCal();o.onPick(d)}}));
+  n.addEventListener('click',ev=>{if(ev.target===n){closeCal();return}const a=ev.target.closest('[data-a]');if(a){const k=a.dataset.a;closeCal();if(k==='today')o.onPick(isoT());else if(k==='all'&&o.onAll)o.onAll()}});
+  document.body.appendChild(n);
+ }
+ window.pickDate=openPop;
+ document.addEventListener('click',ev=>{if(ev.target.closest&&ev.target.closest('.dh-cal'))openPop({sel:window.dayFilter||isoT(),marks:dataDays(),onPick:setDay,onAll:()=>setDay(''),extra:[['today','Hari ini'],['all','Semua tanggal']]})});
+ 
  function renderHub(){
   const hub=$('runHub');if(!hub)return;
   let sr=[];try{sr=window.getSewRows()}catch(_){}
