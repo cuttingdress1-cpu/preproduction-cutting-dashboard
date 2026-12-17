@@ -1011,7 +1011,7 @@ const SEWING_CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vSh5uGNUMW
 /* ===== VERSI APLIKASI =====
    Setiap kali mengubah file ini, ganti angka versi di bawah (misal 2026.12.04-2).
    Pengguna yang sedang membuka aplikasi akan melihat tombol "Versi baru tersedia". */
-const APP_VERSION='2026.12.17-5';
+const APP_VERSION='2026.12.17-6';
 (function(){
  if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
  const bar=document.createElement('button');bar.id='updateBar';bar.type='button';bar.hidden=true;bar.textContent='✦ Versi baru tersedia — ketuk untuk memperbarui';
@@ -1755,20 +1755,16 @@ const PLAN_CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vQrcVX5VeJbX
  function dayDetail(k,d,mode){
   const o=window.cutTotals.get(k),pr=window.prodTotals.get(k);
   if(mode==='sew'){
-   const row=rowOf.get(k)||{};let cc=0,cl=0,dc=0,dl=0,cp=0,dp=0;
-   if(o)o.lots.forEach(l=>{const up=!l.d||l.d<=d,on=l.d===d;if(l.proses==='Cutting'){if(up)cc+=l.pcs;if(on)dc+=l.pcs}if(l.proses==='Loading'){if(up)cl+=l.pcs;if(on)dl+=l.pcs}});
-   if(pr)pr.days.forEach((v,dd)=>{if(!dd||dd<=d)cp+=v;if(dd===d)dp+=v});
-   const tc=row.toCut,blc=(tc===null||tc===undefined||tc==='')?null:tc-cc;
-   return `<div class="dh-dt"><strong>${e(dFull(d))}</strong><div class="cc-lots"><div class="cc-lot"><div class="cc-lot-h">Pada tanggal ini<span>pergerakan hari itu</span></div>${rr('Cutting',dc?'+'+fmt(dc):'–')}${rr('Loading',dl?'+'+fmt(dl):'–')}${rr('Produksi sewing',dp?'+'+fmt(dp):'–')}</div>
-    <div class="cc-lot"><div class="cc-lot-h">Posisi sampai tanggal ini<span>Run in Sewing</span></div>${rr('Order',nv(row.order))}${rr('To Cut',nv(tc))}${rr('Cumm Cut',nv(cc))}${rr('Blc Cut',nv(blc))}${rr('Stock Cut',nv(cc-cl))}${rr('Cumm Load',nv(cl))}${rr('Stock Sew',nv(cl-cp))}${rr('Cumm Prod',nv(cp))}</div></div></div>`;
+   let dp=0,cp=0,has=false;
+   if(pr)pr.days.forEach((v,dd)=>{if(!dd||dd<=d)cp+=v;if(dd===d){dp+=v;has=true}});
+   if(!has)return `<div class="dh-dt"><strong>${e(dFull(d))}</strong><p>Tidak ada produksi sewing pada tanggal ini.</p></div>`;
+   return `<div class="dh-dt"><strong>${e(dFull(d))}</strong><div class="cc-lots"><div class="cc-lot"><div class="cc-lot-h">Produksi Sewing<span>${e(dShort(d))}</span></div>${rr('Produksi hari ini',fmt(dp))}${rr('Cumm Prod sampai tanggal ini',fmt(cp))}</div></div></div>`;
   }
   let out='';
   const ls=o?o.lots.filter(l=>l.d===d):[];
   if(ls.length){const lots=[...new Set(ls.map(l=>l.lot))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
    out+='<div class="cc-lots">'+lots.map(l=>{const rows=PROC.map(p=>{const v=ls.filter(x=>x.lot===l&&x.proses===p).reduce((a,x)=>a+x.pcs,0);return v?rr(p,fmt(v)):''}).join('');return `<div class="cc-lot"><div class="cc-lot-h">Lot ${e(l)}<span>${e(dShort(d))}</span></div>${rows}</div>`}).join('')+'</div>'}
-  const pv=pr&&pr.days.get(d);
-  if(pv!==undefined)out+=`<div class="cc-lots"><div class="cc-lot"><div class="cc-lot-h">Produksi Sewing<span>${e(dShort(d))}</span></div>${rr('Produksi hari ini',fmt(pv))}</div></div>`;
-  return `<div class="dh-dt"><strong>${e(dFull(d))}</strong>${out||'<p>Tidak ada data pada tanggal ini.</p>'}</div>`;
+  return `<div class="dh-dt"><strong>${e(dFull(d))}</strong>${out||'<p>Tidak ada lot pada tanggal ini.</p>'}</div>`;
  }
  window.dateHist=function(style,row){
   const k=sk(style),ds=datesOf(k).filter(Boolean);if(!ds.length)return '';const D=window.dayFilter;if(row)rowOf.set(k,row);
@@ -1779,7 +1775,9 @@ const PLAN_CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vQrcVX5VeJbX
   if(c){const box=c.closest('.dh'),host=box.querySelector('.dh-calh'),det=box.querySelector('.dh-det'),k=box.dataset.k,mode=box.dataset.mode;
    if(!host.hidden){host.hidden=true;c.classList.remove('on');return}
    host.hidden=false;c.classList.add('on');const ds=datesOf(k).filter(Boolean);
-   mountCal(host,{sel:box.dataset.sel||window.dayFilter||ds[0],marks:new Set(ds),onPick:d=>{box.dataset.sel=d;det.innerHTML=dayDetail(k,d,mode);det.scrollIntoView({block:'nearest',behavior:'smooth'})}});return}
+   const mk=mode==='sew'?new Set(window.prodTotals.get(k)?[...window.prodTotals.get(k).days.keys()].filter(Boolean):[]):new Set(ds);
+   const o={sel:box.dataset.sel||'',marks:mk,onPick:d=>{if(box.dataset.sel===d){box.dataset.sel='';o.sel='';det.innerHTML='';mountCal(host,o);return}box.dataset.sel=d;o.sel=d;det.innerHTML=dayDetail(k,d,mode);mountCal(host,o);det.scrollIntoView({block:'nearest',behavior:'smooth'})}};
+   if(o.sel&&det.innerHTML==='')o.sel='';mountCal(host,o);return}
   if(ev.target.closest&&ev.target.closest('.dh-all')){setDay('')}
  });
  function setDay(d){window.dayFilter=d||'';document.querySelectorAll('.dh-cal span').forEach(s=>s.textContent=window.dayFilter?dFull(window.dayFilter):'Pilih tanggal');document.querySelectorAll('.dh-all').forEach(b=>b.hidden=!window.dayFilter);refreshAll()}
@@ -1797,7 +1795,7 @@ const PLAN_CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vQrcVX5VeJbX
   return `<div class="cal-top"><button type="button" class="cal-nav" data-n="-1" aria-label="Bulan sebelumnya">‹</button><strong>${MFULL[m]} ${y}</strong><button type="button" class="cal-nav" data-n="1" aria-label="Bulan berikutnya">›</button></div><div class="cal-w"><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span></div><div class="cal-g">${cells}</div>${o.marks?'<div class="cal-leg"><i></i> ada data</div>':''}${o.min?'<div class="cal-leg">Tanggal yang sudah lewat tidak bisa dipilih</div>':''}`;
  }
  function mountCal(host,o){
-  const b=o.sel||isoT(),st={y:+b.slice(0,4),m:+b.slice(5,7)-1};
+  const mm=o.marks&&o.marks.size?[...o.marks].sort().pop():'',b=o.sel||mm||isoT(),st={y:+b.slice(0,4),m:+b.slice(5,7)-1};
   const draw=()=>{host.innerHTML=calHTML(st,o)};
   host.onclick=ev=>{const nv=ev.target.closest('.cal-nav');if(nv){st.m+=+nv.dataset.n;if(st.m<0){st.m=11;st.y--}if(st.m>11){st.m=0;st.y++}draw();return}
    const dd=ev.target.closest('.cal-d');if(dd&&!dd.disabled){o.sel=dd.dataset.d;draw();o.onPick(dd.dataset.d)}};
