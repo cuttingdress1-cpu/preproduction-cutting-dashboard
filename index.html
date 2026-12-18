@@ -104,8 +104,8 @@ function get(row,key){if(row[key]!==undefined)return row[key];let keys=Object.ke
 function clean(r){let x={};for(let k in aliases)x[k]=get(r,k);x.line=String(x.line||'').replace(/^line\s*/i,'').trim();return x}
 function filled(v){return v!==''&&v!==null&&v!==undefined&&String(v).trim()!==''&&String(v).trim().toLowerCase()!=='false'}
 function isYes(v){return /^(yes|true|1|✓)$/i.test(String(v??'').trim())}
-function dateVal(v){if(!v)return null;if(v instanceof Date&&!isNaN(v))return new Date(v.getFullYear(),v.getMonth(),v.getDate());let d=new Date(v);if(isNaN(d))return null;return new Date(d.getFullYear(),d.getMonth(),d.getDate())}
-function overdueByTolerance(p,a){let d=dateVal(p);if(!d||filled(a))return false;let today=new Date();today=new Date(today.getFullYear(),today.getMonth(),today.getDate());return Math.floor((today-d)/86400000)>2}
+function dateVal(v){if(v instanceof Date)return isNaN(v)?null:new Date(v.getFullYear(),v.getMonth(),v.getDate());return priorityDateValue(v)}
+function overdueByTolerance(p,a){let d=dateVal(p);if(!d||filled(a))return false;let today=new Date();today=new Date(today.getFullYear(),today.getMonth(),today.getDate());return Math.floor((today-d)/86400000)>0}
 function calcStatus(r){
   const plans=[r.loadP,r.sewP,r.washP,r.ppmP,r.pilotP,r.bulkP];
   const actuals=[r.loadA,r.sewA,r.washA,r.ppmA,r.pilotA,r.bulkA];
@@ -2382,6 +2382,23 @@ window.PDFX=(function(){
    y=table(doc,y,{head:[cols.map(c=>c[0])],body:rows.map(r=>cols.map(c=>c[2]?c[2](r):fmt(r[c[1]]))),widths:fill([o.w0||14,o.w1||56],g.cols.length),left:g.left||[]})});
   return y}
  return {create,head,sub,table,finish,groups,fill,fit,dFmt,fmt,nz,newPage,LH,stampText,get W(){return W},get H(){return H},get M(){return M}}
+})();
+</script>
+
+<script id="status-realtime-js">
+(function(){
+ let day=new Date().toDateString(),reopen=null;
+ const oS=window.openStatusView,oF=window.openFilterView;
+ if(typeof oS==='function')window.openStatusView=function(st){reopen=()=>oS(st);return oS.apply(this,arguments)};
+ if(typeof oF==='function')window.openFilterView=function(k){reopen=()=>oF(k);return oF.apply(this,arguments)};
+ const leave=()=>{reopen=null};
+ ['showOverview','closeStatusView','openLine'].forEach(n=>{const f=window[n];if(typeof f==='function')window[n]=function(){leave();return f.apply(this,arguments)}});
+ function check(){const n=new Date().toDateString();if(n===day)return;day=n;
+  try{render()}catch(e){console.error(e)}
+  const sv=document.getElementById('statusDetail');if(reopen&&sv&&sv.classList.contains('show')){const y=window.scrollY;try{reopen()}catch(e){}window.scrollTo(0,y)}}
+ setInterval(check,30000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
+ window.addEventListener('focus',check);window.addEventListener('pageshow',check);
 })();
 </script>
 </body></html>
