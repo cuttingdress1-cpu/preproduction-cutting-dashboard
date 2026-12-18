@@ -986,7 +986,7 @@ const SEWING_CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vSh5uGNUMW
   fillDownloadScope();$('downloadChoice').classList.add('show');
  };
  document.addEventListener('change',async e=>{if(e.target.id==='downloadType'&&e.target.value==='sewing'){await window.sewEnsure();fillDownloadScope()}});
- const sewScoped=()=>{const v=$('downloadScope').value||'all';return window.getSewRows().filter(r=>(v==='all'||r.line===v)&&(!window.dlDateMatch||window.dlDateMatch(r.style)))};
+ const sewScoped=()=>{const v=$('downloadScope').value||'all';return window.getSewRows().filter(r=>(v==='all'||r.line===v)&&(!window.dlDateMatch||window.dlDateMatch(r.style))).sort((a,b)=>window.numCmp(a.line,b.line)||window.numCmp(a.style,b.style))};
  const stamp=()=>new Date().toISOString().slice(0,10);
  const COLS=[['Line','line'],['Buyer','buyer'],['Style','style'],['TIS','tis'],['Order','order'],['To Cut','toCut'],['Cumm Cut','cc'],['Blc Cut','blc'],['Act Stock Cutting','sc'],['Cumm Loading','cl'],['Act Stock Sewing','ss'],['Cumm Produksi','cp']];
  const NUMK=['order','toCut','cc','blc','sc','cl','ss','cp'];
@@ -1908,7 +1908,7 @@ const PLAN_CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vQrcVX5VeJbX
  /* ===== Download Run in Cutting ===== */
  const dl$=$;
  const cutList=()=>{const info=sewInfo();let items=[...window.cutTotals.entries()].map(([k,o])=>({o,s:info.get(k)}));
-  items.sort((a,b)=>(a.s?a.s.i:1e9)-(b.s?b.s.i:1e9)||String(a.o.style).localeCompare(String(b.o.style)));
+  items.sort((a,b)=>window.numCmp(a.s?a.s.line:'',b.s?b.s.line:'')||window.numCmp(a.o.style,b.o.style));
   const v=dl$('downloadScope').value||'all';
   const dm=(window.dlDate&&window.dlDate.mode)||'all',dd=window.dlDate&&window.dlDate.d;
   return items.filter(x=>v==='all'||(x.s&&String(x.s.line)===v)).map(({o,s})=>{
@@ -2338,6 +2338,7 @@ html:not(#_):not(#_) body #cutLine:focus{border-color:var(--brand)!important;box
 })();
 </script>
 <script id="pdfx-js">
+window.numCmp=function(a,b){const x=String(a==null?'':a).trim(),y=String(b==null?'':b).trim();if(!x!==!y)return x?-1:1;return x.localeCompare(y,undefined,{numeric:true,sensitivity:'base'})};
 window.PDFX=(function(){
  let O='l',W=297,H=210,M=15;const LH=12*0.3528*1.5;
  const nz=v=>(v===null||v===undefined||String(v).trim()==='')?'-':String(v);
