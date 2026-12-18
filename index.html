@@ -1117,7 +1117,7 @@ const INPUT_API_URL='https://script.google.com/macros/s/AKfycbzQOdm416C76yS2O6Kf
  let pws={},file=null,data=null,q='',editing=null;const savePws=()=>{};
  const TTL=10*60*1000;let seen={};
  const touch=k=>{if(k)seen[k]=Date.now()};
- const isOpen=k=>{if(!isOpen(k))return false;if(Date.now()-(seen[k]||0)>TTL){delete pws[k];delete seen[k];return false}return true};
+ const isOpen=k=>{if(!pws[k])return false;if(Date.now()-(seen[k]||0)>TTL){delete pws[k];delete seen[k];return false}return true};
  const lockFile=k=>{delete pws[k];delete seen[k]};
  const lockAll=()=>{pws={};seen={}};
  const minsLeft=k=>Math.max(1,Math.ceil((TTL-(Date.now()-(seen[k]||0)))/60000));
