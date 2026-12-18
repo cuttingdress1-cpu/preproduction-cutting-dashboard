@@ -56,7 +56,6 @@ window.smartMatch=function(query,row){
     <button type="button" id="globalSearchClear" onclick="clearDashboardSearch()" aria-label="Hapus pencarian">×</button>
   </div>
   <div id="globalSearchResults" class="global-search-results" role="listbox" aria-label="Hasil pencarian" hidden></div>
-  <div class="global-search-hint">Contoh: “line 3”, “Zara”, atau nama style</div>
 </div>
 
 <section class="panel" id="linePerformance"><div class="sectionhead"><h2>Line performance</h2><small>Ketuk line untuk melihat detail</small></div><div class="lines" id="lineCards"></div></section>
@@ -1037,7 +1036,7 @@ const SEWING_CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vSh5uGNUMW
 /* ===== VERSI APLIKASI =====
    Setiap kali mengubah file ini, ganti angka versi di bawah (misal 2026.12.04-2).
    Pengguna yang sedang membuka aplikasi akan melihat tombol "Versi baru tersedia". */
-const APP_VERSION='2026.12.17-6';
+const APP_VERSION='2026.12.18-1';
 (function(){
  if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
  const bar=document.createElement('button');bar.id='updateBar';bar.type='button';bar.hidden=true;bar.textContent='✦ Versi baru tersedia — ketuk untuk memperbarui';
@@ -2162,5 +2161,17 @@ html:not(#_) body .hx-date{letter-spacing:.8px!important}
 #sewingView#sewingView .gl-b h3,#cutView#cutView .gl-b h3,#planView#planView .gl-b h3,html:not(#_):not(#_) .dh-pop .gl-b h3{font-size:18px!important}
 #sewingView#sewingView .gl-b dt,#cutView#cutView .gl-b dt,#planView#planView .gl-b dt,html:not(#_):not(#_) .dh-pop .gl-b dt{font-size:15px!important}
 #sewingView#sewingView .gl-b dd,#cutView#cutView .gl-b dd,#planView#planView .gl-b dd,html:not(#_):not(#_) .dh-pop .gl-b dd{font-size:13.5px!important}
+</style>
+<style id="lines-two-col">
+.global-search-hint{display:none!important}
+@media(max-width:699px){
+ html:not(#_):not(#_) body #linePerformance #lineCards.lines{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ html:not(#_):not(#_) body #lineCards .linecard{min-width:0!important;padding:12px!important}
+ html:not(#_):not(#_) body #lineCards .linecard h3{font-size:14px!important}
+ html:not(#_):not(#_) body #lineCards .linecard .count{font-size:28px!important}
+ html:not(#_):not(#_) body #lineCards .linecard .count span{font-size:13px!important}
+ html:not(#_):not(#_) body #lineCards .linecard .sub{font-size:12.5px!important}
+ html:not(#_):not(#_) body #lineCards .linecard .risk-label{font-size:12px!important}
+}
 </style>
 </body></html>
