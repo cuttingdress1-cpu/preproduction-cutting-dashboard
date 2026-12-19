@@ -29,7 +29,8 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Cutting Dress 1" />
-  </head>
+  <script id="device-boot">(function(){try{var d=document.documentElement,w=window.innerWidth,m=null;try{m=new URLSearchParams(location.search).get('view')||localStorage.getItem('cd1DeviceMode')}catch(e){}var ok=/^(phone|tablet|laptop|tv)$/.test(m||'');var tv=/SmartTV|SMART-TV|Tizen|Web0S|WebOS|HbbTV|NetCast|AFTM|AFTT|AFTS|AFTB|BRAVIA|GoogleTV|Android TV|CrKey|Roku|VIDAA|AppleTV|Philips|Hisense/i.test(navigator.userAgent);var v=ok?m:tv?'tv':w<600?'phone':w<1024?'tablet':w>=2200?'tv':'laptop';d.setAttribute('data-device',v);if(v==='tv')d.style.setProperty('--tv-zoom',Math.max(1,Math.min(3,Math.round(w/1400*20)/20)))}catch(e){}})();</script>
+</head>
   <body>
     <div id="appSplash" aria-hidden="true">
       <div class="bar"><i></i></div>
@@ -291,7 +292,6 @@
                 <h2 id="statusDetailTitle">Status detail</h2>
                 <small id="statusDetailSubtitle">Style monitoring</small>
               </div>
-              <button class="btn" onclick="closeStatusView()">← Overview</button>
             </div>
             <div class="list status-detail-list" id="statusDetailList"></div>
           </section>
@@ -4811,6 +4811,8 @@
           const b = $('inBack');
           b.textContent = back[0];
           b.onclick = back[1];
+          if (back === toOverview) b.style.setProperty('display', 'none', 'important');
+          else b.style.removeProperty('display');
         }
         const toOverview = [
           '← Overview',
@@ -5246,7 +5248,7 @@
           $('inSave').hidden = !!on;
           if (!on) return;
           $('inForm')
-            .querySelectorAll('input,select,.cl-st3,#fDate')
+            .querySelectorAll('input,select,.cl-st3,#fDate,.cl-sz-chip')
             .forEach((i) => (i.disabled = true));
           ['fDelLot', 'fDelProd'].forEach((id) => {
             const b = $(id);
@@ -5311,9 +5313,10 @@
               lk2 = l + '|' + d;
             let lo = o.lots.get(lk2);
             if (!lo) {
-              lo = { lot: l, d, p: {} };
+              lo = { lot: l, d, p: {}, size: '' };
               o.lots.set(lk2, lo);
             }
+            if (!lo.size && col('SIZE') >= 0) lo.size = String(r.values[col('SIZE')] ?? '').trim();
             const p = PROC.find((x) => x.toLowerCase() === String(r.values[iP]).toLowerCase());
             if (!p) return;
             const v = numOf(r.values[iQ]);
@@ -5322,6 +5325,17 @@
           });
           return m;
         }
+        const SZ_ORDER = ['XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL'];
+        const sizeNorm = (v) =>
+          String(v ?? '')
+            .toUpperCase()
+            .split(/[,;\s]+/)
+            .filter(Boolean)
+            .join(', ');
+        const szRank = (z) => {
+          const i = SZ_ORDER.indexOf(z);
+          return i < 0 ? 99 : i;
+        };
         const lotSortC = (a, b) => String(a).localeCompare(String(b), undefined, { numeric: true });
         const entSort = (a, b) => String(b.d).localeCompare(String(a.d)) || lotSortC(a.lot, b.lot);
         function renderCutList() {
@@ -5344,7 +5358,7 @@
             const lots = [...o.lots.values()].sort(entSort),
               open = qq || list.length === 1 || cutOpen.has(o.k);
             return `<details class="cl-st" data-k="${e(o.k)}"${open ? ' open' : ''}><summary><span class="cl-n"><strong>${e(o.name)}</strong><small>${new Set(lots.map((x) => x.lot)).size} lot</small></span><span class="cl-t"><i>Cutting <b>${o.tot.Cutting ? nfmt(o.tot.Cutting) : '–'}</b></i><i>Loading <b>${o.tot.Loading ? nfmt(o.tot.Loading) : '–'}</b></i></span></summary>
-    <div class="cl-body">${lots.map((l) => `<button type="button" class="cl-lot" data-style="${e(o.name)}" data-lot="${e(l.lot)}" data-d="${e(l.d)}"><span class="cl-lh"><b>${e(dLbl(l.d))} · Lot ${e(l.lot)}</b><u>${l.d && l.d < todayStr() ? '🔒 Lihat' : 'Ubah ›'}</u></span><span class="cl-v">${PROC.map((p) => `<i class="${l.p[p] ? '' : 'z'}"><em>${SHORT[p]}</em>${CHK.includes(p) ? (l.p[p] > 0 ? '✓' : l.p[p] === 0 ? '…' : '–') : l.p[p] ? nfmt(l.p[p]) : '–'}</i>`).join('')}</span></button>`).join('')}
+    <div class="cl-body">${lots.map((l) => `<button type="button" class="cl-lot" data-style="${e(o.name)}" data-lot="${e(l.lot)}" data-d="${e(l.d)}"><span class="cl-lh"><b>${e(dLbl(l.d))} · Lot ${e(l.lot)}${l.size ? `<span class="cl-sz-b">Size ${e(l.size)}</span>` : ''}</b><u>${l.d && l.d < todayStr() ? '🔒 Lihat' : 'Ubah ›'}</u></span><span class="cl-v">${PROC.map((p) => `<i class="${l.p[p] ? '' : 'z'}"><em>${SHORT[p]}</em>${CHK.includes(p) ? (l.p[p] > 0 ? '✓' : l.p[p] === 0 ? '…' : '–') : l.p[p] ? nfmt(l.p[p]) : '–'}</i>`).join('')}</span></button>`).join('')}
     <button type="button" class="in-btn cl-add" data-addlot="${e(o.name)}">＋ Tambah Lot baru</button></div></details>`;
           };
           $('inBody').innerHTML =
@@ -5430,12 +5444,15 @@
           $('inFormSub').textContent = r
             ? `${r.style} · ${dLbl(r.d)}`
             : 'Pilih tanggal di kalender (tanggal lewat tidak bisa dipilih). Isi PCS proses yang sudah jalan, yang belum kosongkan saja.';
+          const iZ = col('SIZE'),
+            sizeVal = iZ >= 0 ? Object.values(ex).map((x) => String(x.values[iZ] ?? '').trim()).find(Boolean) || '' : '',
+            sizeField = `<div class="full"><label for="fSize">Size garment</label><input class="in-input" id="fSize" value="${e(sizeVal)}" placeholder="Ketik size, contoh: S, M, L atau 38, 40" maxlength="40" autocomplete="off" autocapitalize="characters"${iZ < 0 ? ' disabled' : ''}><div class="cl-sizes" id="fSizes">${SZ_ORDER.map((z) => `<button type="button" class="cl-sz-chip" data-z="${z}"${iZ < 0 ? ' disabled' : ''}>${z}</button>`).join('')}</div>${iZ < 0 ? '<div class="in-info">Kolom <b>SIZE</b> belum ada di spreadsheet Run in Cutting. Tambahkan header kolom “SIZE” agar size bisa tersimpan.</div>' : '<div class="in-info">Ketuk size di atas atau ketik sendiri. Berlaku untuk semua proses di lot ini.</div>'}</div>`;
           $('inForm').innerHTML =
             `<div class="full"><label for="fStyle">Style</label><input class="in-input" id="fStyle" list="inStyles" value="${e(r ? r.style : preset || '')}" placeholder="Pilih atau ketik style" autocomplete="off"${r ? ' readonly' : ''}><datalist id="inStyles">${cutStyles()
               .map((x) => `<option value="${e(x)}">`)
               .join('')}</datalist></div>
    <div class="full"><label for="fLot">Lot</label><input class="in-input" id="fLot" value="${e(r ? r.lot : nextLot)}" placeholder="contoh: 1 atau A" autocomplete="off"${r ? ' readonly' : ''}></div>
-   <div class="full"><label for="fDate">Tanggal</label><button type="button" class="in-input cl-datebtn" id="fDate" data-d="${e(r ? r.d : todayStr())}"${r ? ' disabled' : ''}>📅 <span>${e(dLbl(r ? r.d : todayStr()))}</span></button></div>
+   ${sizeField}<div class="full"><label for="fDate">Tanggal</label><button type="button" class="in-input cl-datebtn" id="fDate" data-d="${e(r ? r.d : todayStr())}"${r ? ' disabled' : ''}>📅 <span>${e(dLbl(r ? r.d : todayStr()))}</span></button></div>
    <div class="full in-info" id="fInfo"></div>
    <div class="full cl-grid">${PROC.map((p) => {
      if (CHK.includes(p)) {
@@ -5452,6 +5469,31 @@
    ${r ? '<div class="full"><button type="button" class="in-btn danger" id="fDelLot" style="width:100%">Hapus Lot ini (tanggal ini)</button></div>' : ''}`;
           $('fStyle').addEventListener('input', cutInfo);
           $('fStyle').addEventListener('change', cutInfo);
+          {
+            const zi = $('fSize'),
+              chips = document.querySelectorAll('#fSizes .cl-sz-chip');
+            const cur = () => sizeNorm(zi.value).split(', ').filter(Boolean);
+            const sync = () => {
+              const c = cur();
+              chips.forEach((b) => b.classList.toggle('on', c.includes(b.dataset.z)));
+            };
+            if (zi) {
+              chips.forEach(
+                (b) =>
+                  (b.onclick = () => {
+                    const c = cur(),
+                      k = c.indexOf(b.dataset.z);
+                    if (k >= 0) c.splice(k, 1);
+                    else c.push(b.dataset.z);
+                    c.sort((a, b2) => szRank(a) - szRank(b2));
+                    zi.value = c.join(', ');
+                    sync();
+                  }),
+              );
+              zi.addEventListener('input', sync);
+              sync();
+            }
+          }
           {
             const dd = $('fDest');
             if (dd)
@@ -5480,7 +5522,8 @@
           const iS = col('STYLE'),
             iL = col('LOT'),
             iP = col('PROSES'),
-            iQ = col('PCS');
+            iQ = col('PCS'),
+            iZ = col('SIZE');
           let done = 0;
           try {
             for (const o of ops) {
@@ -5489,7 +5532,10 @@
                 const j = await api({
                   action: 'add',
                   file,
-                  data: { STYLE: o.style, LOT: o.lot, PROSES: o.p, PCS: o.v, TANGGAL: o.dt },
+                  data: Object.assign(
+                    { STYLE: o.style, LOT: o.lot, PROSES: o.p, PCS: o.v, TANGGAL: o.dt },
+                    iZ >= 0 && o.size ? { SIZE: o.size } : {},
+                  ),
                 });
                 const v = data.headers.map(() => '');
                 v[iS] = o.style;
@@ -5497,10 +5543,18 @@
                 v[iP] = o.p;
                 v[iQ] = o.v;
                 if (col('TANGGAL') >= 0) v[col('TANGGAL')] = o.dt;
+                if (iZ >= 0) v[iZ] = o.size || '';
                 data.rows.push({ row: j.row, values: v });
               } else if (o.t === 'upd') {
-                await api({ action: 'update', file, row: o.ex.row, expect: keysOf(o.ex), data: { PCS: o.v } });
+                await api({
+                  action: 'update',
+                  file,
+                  row: o.ex.row,
+                  expect: keysOf(o.ex),
+                  data: Object.assign({ PCS: o.v }, iZ >= 0 && o.size !== undefined ? { SIZE: o.size } : {}),
+                });
                 o.ex.values[iQ] = o.v;
+                if (iZ >= 0 && o.size !== undefined) o.ex.values[iZ] = o.size;
               } else {
                 await api({ action: 'delete', file, row: o.ex.row, expect: keysOf(o.ex) });
                 data.rows = data.rows.filter((x) => x.row !== o.ex.row);
@@ -5579,13 +5633,24 @@
             toast('Tanggal yang sudah lewat tidak bisa diinput', true);
             return;
           }
+          const iZ = col('SIZE'),
+            size = iZ >= 0 && $('fSize') ? sizeNorm($('fSize').value) : '';
+          if (size && (size.length > 40 || !/^[A-Z0-9 ,.\/+\-]+$/.test(size))) {
+            toast('Size hanya boleh huruf, angka, koma, / atau -', true);
+            return;
+          }
           const ex = lotRows(style, lot, dt),
             ops = [];
           PROC.forEach((p) => {
             const v = vals[p],
               x = ex[p];
-            if (v !== '' && !x) ops.push({ t: 'add', p, v, style, lot, dt });
-            else if (v !== '' && x && numOf(v) !== numOf(x.values[iQ])) ops.push({ t: 'upd', p, v, ex: x });
+            if (v !== '' && !x) ops.push({ t: 'add', p, v, style, lot, dt, size });
+            else if (
+              v !== '' &&
+              x &&
+              (numOf(v) !== numOf(x.values[iQ]) || (iZ >= 0 && size !== String(x.values[iZ] ?? '').trim()))
+            )
+              ops.push({ t: 'upd', p, v, ex: x, size });
             else if (v === '' && x && ed) ops.push({ t: 'del', p, ex: x });
           });
           if (!ops.length) {
@@ -5613,6 +5678,7 @@
               [
                 `Style <b>${e(style)}</b>`,
                 `Lot <b>${e(lot)}</b> · ${e(dLbl(dt))}`,
+                size ? `Size <b>${e(size)}</b>` : '',
                 ops
                   .filter((o) => o.t !== 'del')
                   .map((o) => `${o.p}: <b>${nfmt(numOf(o.v))}</b> pcs`)
@@ -12250,5 +12316,226 @@
         window.addEventListener('scroll', onScroll, { passive: true });
       })();
     </script>
-  </body>
+  <style id="cut-size-css">
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .cl-sizes{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .cl-sz-chip{all:unset;box-sizing:border-box;cursor:pointer;min-width:46px;min-height:38px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;border:1px solid var(--line,#d8d8d8);background:var(--surface,#fff);color:var(--ink,#111);font:700 13px Inter,system-ui,sans-serif}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .cl-sz-chip.on{background:var(--tape,#e87924);border-color:var(--tape,#e87924);color:#fff}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .cl-sz-chip:disabled{opacity:.45;cursor:not-allowed}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .cl-sz-chip:focus-visible{outline:2px solid var(--tape,#e87924);outline-offset:2px}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .cl-sz-b{display:inline-block;margin-left:8px;padding:1px 9px;border-radius:999px;background:var(--surface2,#f1f5f9);border:1px solid var(--line,#d8d8d8);font-size:11px;font-weight:700;color:var(--muted,#64748b);white-space:nowrap}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .cl-sizes + .in-info{margin-top:8px}
+</style>
+<style id="responsive-device-layer">
+/* ===== RESPONSIVE DEVICE LAYER: phone / tablet / laptop / tv ===== */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body *{box-sizing:border-box}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body img,
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body svg,
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body canvas,
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body video{max-width:100%}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .wrap,
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .app-shell,
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .main-content,
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .panel{min-width:0;max-width:100%}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body input,
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body select,
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body textarea,
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body button{max-width:100%}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="phone"] body {padding:0 10px calc(28px + env(safe-area-inset-bottom,0px))!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="phone"] body .wrap{max-width:100%!important;padding:0!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="phone"] body .top-stack{margin:0 -10px 12px!important;border-radius:0!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="phone"] body .hero,
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="phone"] body #heroV7.hero{flex-direction:column!important;align-items:center!important;text-align:center;padding:10px 12px 8px!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="phone"] body .tb-title{font-size:22px!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="phone"] body .tb-sub{font-size:10px!important;letter-spacing:.04em}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="phone"] body .tb-right{width:100%;justify-content:space-between}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="phone"] body .navmenu{max-width:calc(100vw - 24px)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="phone"] body .kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="phone"] body .kpi .value{font-size:26px!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="phone"] body .lines{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;padding:10px!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="phone"] body .detail-cards,
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="phone"] body .status-detail-list,
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="phone"] body .cut-cards,
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="phone"] body .plan-cards{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="phone"] body input,
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="phone"] body select,
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="phone"] body textarea{font-size:16px!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="phone"] body .btn,
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="phone"] body button.btn,
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="phone"] body .in-btn{min-height:44px}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="phone"] body .in-dialog,
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="phone"] body .download-dialog,
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="phone"] body .in-card,
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="phone"] body .cal{width:calc(100vw - 24px)!important;max-width:calc(100vw - 24px)!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="phone"] body .detail-header.sectionhead{flex-wrap:wrap;gap:8px}
+@media (orientation:landscape) and (max-height:480px){
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="phone"] body .top-stack{position:static!important}
+}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="tablet"] body {padding:0 18px 40px!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="tablet"] body .wrap{max-width:100%!important;padding:0!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="tablet"] body .top-stack{margin:0 -18px 14px!important;border-radius:0!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="tablet"] body .tb-title{font-size:26px!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="tablet"] body .kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+@media (min-width:760px){
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="tablet"] body .kpis{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="tablet"] body .kpi .value{font-size:30px!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="tablet"] body .lines{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))!important;gap:12px!important;padding:14px!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="tablet"] body .detail-cards,
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="tablet"] body .status-detail-list{grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))!important;gap:12px!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="tablet"] body .cut-cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="tablet"] body .compact-nav{display:flex!important;flex-wrap:wrap!important;gap:8px!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="tablet"] body .compact-nav .navpill,
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="tablet"] body .btn,
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="tablet"] body button.btn,
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="tablet"] body .in-btn{min-height:44px}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="tablet"] body input,
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="tablet"] body select,
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="tablet"] body textarea{font-size:16px!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="laptop"] body {padding:18px 24px 56px!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="laptop"] body .wrap{max-width:1440px!important;margin:0 auto}
+@media (min-width:1600px){
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="laptop"] body .wrap{max-width:1680px!important}
+}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="laptop"] body .kpis{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="laptop"] body .lines{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))!important;gap:14px!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="laptop"] body .detail-cards,
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="laptop"] body .status-detail-list{grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="laptop"] body .cut-cards{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="tv"] body {padding:2.5vh 3.5vw 4vh!important;cursor:default}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="tv"] body .wrap{max-width:none!important;width:100%;margin:0 auto;zoom:var(--tv-zoom,1.4)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="tv"] body .kpis{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:16px!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="tv"] body .kpi .value{font-size:44px!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="tv"] body .lines{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))!important;gap:16px!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="tv"] body .detail-cards,
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="tv"] body .status-detail-list{grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr))!important;gap:16px!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="tv"] body .cut-cards{grid-template-columns:repeat(auto-fill,minmax(380px,1fr))!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="tv"] body .linecard:hover,
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="tv"] body .kpi.tappable:hover,
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="tv"] body .style-monitor-card:hover{transform:none!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="tv"] body *{scrollbar-width:none}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="tv"] body *::-webkit-scrollbar{display:none}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="tv"] body :focus,
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="tv"] body :focus-visible{outline:4px solid var(--tape,#e87924)!important;outline-offset:4px!important;border-radius:10px}
+
+#devSwitch{position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:2147483000;font:600 12px Inter,system-ui,sans-serif;color:var(--ink,#111)}
+#devSwitch>button{all:unset;box-sizing:border-box;cursor:pointer;min-width:40px;height:40px;padding:0 12px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:20px;background:var(--surface,#fff);color:var(--ink,#111);border:1px solid var(--line,#d8d8d8);box-shadow:0 2px 10px rgba(0,0,0,.18);opacity:.72}
+#devSwitch>button:hover,#devSwitch>button:focus-visible,#devSwitch.open>button{opacity:1}
+#devSwitch .ds-menu{position:absolute;right:0;bottom:48px;min-width:150px;padding:6px;border-radius:12px;background:var(--surface,#fff);border:1px solid var(--line,#d8d8d8);box-shadow:0 8px 28px rgba(0,0,0,.25);display:none}
+#devSwitch.open .ds-menu{display:block}
+#devSwitch .ds-menu button{all:unset;box-sizing:border-box;display:flex;width:100%;gap:8px;align-items:center;padding:10px 12px;border-radius:8px;cursor:pointer;color:var(--ink,#111)}
+#devSwitch .ds-menu button:hover,#devSwitch .ds-menu button:focus-visible{background:var(--line,#eee)}
+#devSwitch .ds-menu button[aria-checked="true"]{font-weight:800;color:var(--tape,#e87924)}
+html[data-device="tv"] #devSwitch{zoom:var(--tv-zoom,1.4)}
+@media print{#devSwitch{display:none!important}}
+</style>
+<script id="responsive-device-js">
+(function () {
+  var root = document.documentElement, KEY = 'cd1DeviceMode';
+  var MODES = ['auto', 'phone', 'tablet', 'laptop', 'tv'];
+  var LABEL = { auto: 'Otomatis', phone: 'HP', tablet: 'Tablet', laptop: 'Laptop', tv: 'TV' };
+  var ICON = { auto: '⟳', phone: '▯', tablet: '▭', laptop: '⌨', tv: '▣' };
+  var ua = navigator.userAgent || '';
+  var isTVua = /SmartTV|SMART-TV|Tizen|Web0S|WebOS|HbbTV|NetCast|AFTM|AFTT|AFTS|AFTB|BRAVIA|GoogleTV|Android TV|CrKey|Roku|VIDAA|AppleTV|Philips|Hisense/i.test(ua);
+  var mode = 'auto';
+  try {
+    var q = new URLSearchParams(location.search).get('view');
+    if (q && MODES.indexOf(q) > 0) mode = q;
+    else mode = localStorage.getItem(KEY) || 'auto';
+  } catch (e) {}
+  if (MODES.indexOf(mode) < 0) mode = 'auto';
+
+  function detect() {
+    var w = window.innerWidth || root.clientWidth, h = window.innerHeight || root.clientHeight;
+    var coarse = window.matchMedia && matchMedia('(hover:none) and (pointer:coarse)').matches;
+    if (isTVua) return 'tv';
+    if (coarse && Math.min(w, h) < 600) return 'phone';
+    if (w < 600) return 'phone';
+    if (coarse && w < 1400) return 'tablet';
+    if (w < 1024) return 'tablet';
+    if (w >= 2200) return 'tv';
+    return 'laptop';
+  }
+  function apply() {
+    var d = mode === 'auto' ? detect() : mode;
+    var w = window.innerWidth || root.clientWidth;
+    var z = d === 'tv' ? Math.max(1, Math.min(3, Math.round(w / 1400 * 20) / 20)) : 1;
+    root.setAttribute('data-device', d);
+    root.style.setProperty('--tv-zoom', z);
+    if (btn) btn.firstChild.nodeValue = ICON[mode] + ' ' + (mode === 'auto' ? LABEL[d] : LABEL[mode]);
+    if (menu) [].forEach.call(menu.children, function (b) { b.setAttribute('aria-checked', b.dataset.m === mode); });
+    if (d === 'tv') focusable();
+  }
+
+  /* TV: elemen yang bisa diklik jadi bisa difokus & dipilih dengan remote (Enter) */
+  var mo;
+  function focusable() {
+    [].forEach.call(document.querySelectorAll('[onclick],.linecard,.kpi.tappable,.style-monitor-card,.rt-card'), function (el) {
+      if (!/^(A|BUTTON|INPUT|SELECT|TEXTAREA)$/.test(el.tagName) && !el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
+    });
+    if (!mo && window.MutationObserver) {
+      var t;
+      mo = new MutationObserver(function () {
+        clearTimeout(t);
+        t = setTimeout(function () { if (root.getAttribute('data-device') === 'tv') focusable(); }, 300);
+      });
+      mo.observe(document.body, { childList: true, subtree: true });
+    }
+  }
+  document.addEventListener('keydown', function (e) {
+    if (root.getAttribute('data-device') !== 'tv') return;
+    var el = e.target;
+    if ((e.key === 'Enter' || e.keyCode === 13) && el && el.getAttribute && el.getAttribute('tabindex') === '0' && !/^(A|BUTTON|INPUT|SELECT|TEXTAREA)$/.test(el.tagName)) {
+      e.preventDefault();
+      el.click();
+    }
+  });
+
+  /* pemilih tampilan */
+  var box = document.createElement('div'), btn, menu;
+  box.id = 'devSwitch';
+  box.innerHTML = '<button type="button" aria-haspopup="true" aria-label="Pilih tampilan perangkat">x</button><div class="ds-menu" role="menu"></div>';
+  btn = box.firstChild; menu = box.lastChild;
+  MODES.forEach(function (m) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.dataset.m = m; b.setAttribute('role', 'menuitemradio');
+    b.textContent = ICON[m] + '  ' + LABEL[m];
+    b.addEventListener('click', function () {
+      mode = m;
+      try { localStorage.setItem(KEY, m); } catch (e) {}
+      box.classList.remove('open');
+      apply();
+    });
+    menu.appendChild(b);
+  });
+  btn.addEventListener('click', function (e) { e.stopPropagation(); box.classList.toggle('open'); });
+  document.addEventListener('click', function () { box.classList.remove('open'); });
+  document.body.appendChild(box);
+
+  var rt;
+  function onResize() { clearTimeout(rt); rt = setTimeout(apply, 120); }
+  window.addEventListener('resize', onResize);
+  window.addEventListener('orientationchange', onResize);
+  apply();
+})();
+</script>
+<style id="align-nav-css">
+/* ===== NAVIGASI: 5 menu sama lebar, seimbang & proporsional ===== */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .compact-nav{display:grid!important;grid-auto-flow:column!important;grid-auto-columns:minmax(0,1fr)!important;align-items:stretch!important;justify-items:stretch!important;gap:0!important;padding:0!important;overflow:visible!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .compact-nav>.navpill,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .compact-nav>.navdropdown{min-width:0!important;width:auto!important;display:flex!important;position:relative}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .compact-nav .navpill{flex:1 1 auto;width:100%!important;min-width:0!important;min-height:56px;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;padding:8px 4px!important;text-align:center!important;white-space:normal!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .compact-nav .navpill span{text-align:center;line-height:1.15;overflow-wrap:anywhere}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="phone"] body .compact-nav .navpill{min-height:54px;padding:7px 2px!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="phone"] body .compact-nav .navpill,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="phone"] body .compact-nav .navpill span{font-size:9.5px!important;letter-spacing:.01em!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="phone"] body .compact-nav .nv-ic{font-size:16px!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="tablet"] body .compact-nav .navpill,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="laptop"] body .compact-nav .navpill,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="tv"] body .compact-nav .navpill{flex-direction:row!important;gap:8px!important;min-height:48px;padding:8px 6px!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .compact-nav>.navpill,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .compact-nav>.navdropdown,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .compact-nav .navpill{box-sizing:border-box!important;height:auto!important}
+/* ===== POSISI TENGAH: Line / Style / Buyer (Run in Sewing, Run in Cutting) dan Line / Style / Order / Alloc / DS / Process (Line Plan) ===== */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .sew-main-wrap .sew-table thead th:nth-child(-n+3),html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .sew-main-wrap .sew-table tbody td:nth-child(-n+3):not(.sew-empty){text-align:center!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .plan-table thead th:nth-child(-n+6),html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .plan-table tbody td:nth-child(-n+6):not(.sew-empty){text-align:center!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .sew-table td.style{margin:0 auto}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .pc>header,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .cc>header{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important;gap:4px!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .pc>header h3,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .cc>header h3,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .pc>header .pc-line,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .cc>header .pc-line{text-align:center!important;margin-left:0!important;margin-right:0!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .pc>.pc-chips,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .cc>.pc-chips{display:flex!important;flex-wrap:wrap;justify-content:center!important;text-align:center}
+</style>
+</body>
 </html>
