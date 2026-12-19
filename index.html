@@ -4262,7 +4262,7 @@
       /* ===== VERSI APLIKASI =====
    Setiap kali mengubah file ini, ganti angka versi di bawah (misal 2026.12.04-2).
    Pengguna yang sedang membuka aplikasi akan melihat tombol "Versi baru tersedia". */
-      const APP_VERSION = '2026.12.19-1';
+      const APP_VERSION = '2026.12.19-2';
       (function () {
         if ('serviceWorker' in navigator && location.protocol === 'https:') {
           navigator.serviceWorker.register('sw.js').catch(() => {});
@@ -4282,13 +4282,33 @@
             const r = await fetch(location.pathname + '?v=' + Date.now(), { cache: 'no-store' });
             const t = await r.text();
             const m = t.match(/const APP_VERSION\s*=\s*'([^']+)'/);
-            if (m && m[1] !== APP_VERSION) bar.hidden = false;
+            if (m && m[1] !== APP_VERSION) {
+              bar.hidden = false;
+              window.__newVersion = m[1];
+            }
           } catch (e) {}
         }
         setInterval(check, 300000);
+        /* saat aplikasi dibuka kembali: cek versi, lalu muat ulang otomatis (sekali per versi, tidak saat sedang input data) */
+        async function checkAndApply() {
+          await check();
+          const nv = window.__newVersion;
+          if (!nv) return;
+          const iv = document.getElementById('inputView');
+          if (iv && iv.classList.contains('show')) return;
+          try {
+            if (sessionStorage.getItem('cd1AutoReload') === nv) return;
+            sessionStorage.setItem('cd1AutoReload', nv);
+          } catch (_) {
+            return;
+          }
+          location.reload();
+        }
         document.addEventListener('visibilitychange', () => {
-          if (!document.hidden) check();
+          if (!document.hidden) checkAndApply();
         });
+        window.addEventListener('pageshow', checkAndApply);
+        window.addEventListener('online', checkAndApply);
       })();
     </script>
     <style id="app-update-css">
@@ -12537,5 +12557,29 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .pc>he
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .pc>header h3,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .cc>header h3,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .pc>header .pc-line,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .cc>header .pc-line{text-align:center!important;margin-left:0!important;margin-right:0!important}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .pc>.pc-chips,html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .cc>.pc-chips{display:flex!important;flex-wrap:wrap;justify-content:center!important;text-align:center}
 </style>
+<script id="auto-refresh-js">
+/* Refresh data otomatis saat aplikasi HP dibuka kembali / layar menyala / internet tersambung lagi
+   (timer 5 menit dibekukan Android & iOS saat aplikasi di latar belakang). */
+(function () {
+  var last = Date.now(), MIN = 45000;
+  var o = window.refreshData;
+  if (typeof o === 'function')
+    window.refreshData = function () {
+      last = Date.now();
+      return o.apply(this, arguments);
+    };
+  function go(force) {
+    if (document.hidden) return;
+    if (!force && Date.now() - last < MIN) return;
+    try {
+      window.refreshData && window.refreshData();
+    } catch (e) {}
+  }
+  document.addEventListener('visibilitychange', function () { go(false); });
+  window.addEventListener('pageshow', function () { go(false); });
+  window.addEventListener('focus', function () { go(false); });
+  window.addEventListener('online', function () { go(true); });
+})();
+</script>
 </body>
 </html>
