@@ -13,10 +13,7 @@ on:
       - "manifest.json"
       - "icon-192.png"
       - "icon-512.png"
-      - "icon.svg"
-      - "logo-header.png"
       - "splash.png"
-      - "splash-screen.jpg"
 
 jobs:
   build:
@@ -53,9 +50,6 @@ jobs:
           cp sw.js www/
           cp icon-192.png www/
           cp icon-512.png www/
-          cp icon.svg www/
-          cp logo-header.png www/
-          cp splash-screen.jpg www/
 
       - name: Install dependencies
         run: npm install --no-audit --no-fund
