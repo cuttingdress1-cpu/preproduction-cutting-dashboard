@@ -5197,6 +5197,7 @@
               proses: x.values[iP],
               pcs: numOf(x.values[iQ]),
               d: dOf(x.values[iT]),
+              size: col('SIZE') >= 0 ? String(x.values[col('SIZE')] ?? '').trim() : '',
             })),
           );
         }
@@ -7666,7 +7667,7 @@
               m.set(k, o);
             }
             o.tot[p] += r.pcs;
-            o.lots.push({ lot: String(r.lot).trim(), proses: p, pcs: r.pcs, d: r.d });
+            o.lots.push({ lot: String(r.lot).trim(), proses: p, pcs: r.pcs, d: r.d, size: r.size || '' });
           });
           window.cutTotals = m;
           const pm = new Map();
@@ -7723,6 +7724,7 @@
               proses: r.proses,
               pcs: toN(r.pcs),
               d: nD(r.d),
+              size: String(r.size || '').trim(),
             }))
             .filter((r) => r.style);
           aggregate();
@@ -7749,7 +7751,14 @@
             if (!j.ok) throw new Error(j.error || 'Gagal memuat Run in Cutting');
             if (!Array.isArray(j.rows)) throw new Error('Apps Script belum diperbarui (deploy "Versi baru")');
             cutRows = j.rows
-              .map((r) => ({ style: String(r[0] || '').trim(), lot: r[1], proses: r[2], pcs: toN(r[3]), d: nD(r[4]) }))
+              .map((r) => ({
+                style: String(r[0] || '').trim(),
+                lot: r[1],
+                proses: r[2],
+                pcs: toN(r[3]),
+                d: nD(r[4]),
+                size: String(r[5] || '').trim(),
+              }))
               .filter((r) => r.style);
             await loadProd();
             aggregate();
@@ -7875,7 +7884,9 @@
           };
           const grid = (t, n, key) =>
             PROC.map((p) => cell(p, t[p], p === 'Cutting' || p === 'Loading', key)).join('') +
-            `<div class="pc-i"><span>Lot</span><b${n ? '' : ' class="na"'}>${n || '–'}</b></div>`;
+            (key && n
+              ? `<div class="pc-i lk lotd" role="button" tabindex="0" data-k="${e(key)}" aria-label="Lihat semua lot"><span>Lot</span><b>${n}</b></div>`
+              : `<div class="pc-i"><span>Lot</span><b${n ? '' : ' class="na"'}>${n || '–'}</b></div>`);
           if (cutState === 'ok' && items.length) {
             box.innerHTML =
               `<article class="cc cc-total"><header><span class="pc-line">${D ? e(dFull(D)) : 'Total'}</span><h3>${items.length} style</h3></header><div class="pc-grid">${grid(
@@ -7960,7 +7971,8 @@
                     const v = ls.filter((x) => x.lot === l && x.proses === p).reduce((a, x) => a + x.pcs, 0);
                     return v ? rr(p, fmt(v)) : '';
                   }).join('');
-                  return `<div class="cc-lot"><div class="cc-lot-h">Lot ${e(l)}<span>${e(dShort(d))}</span></div>${rows}</div>`;
+                  const sz = (ls.find((x) => x.lot === l && x.size) || {}).size || '';
+                  return `<div class="cc-lot"><div class="cc-lot-h"><b class="cc-lot-n">Lot ${e(l)}${sz ? `<em class="cc-sz">Size ${e(sz)}</em>` : ''}</b><span>${e(dShort(d))}</span></div>${rows}</div>`;
                 })
                 .join('') +
               '</div>';
@@ -8234,9 +8246,58 @@
           };
           document.body.appendChild(n);
         }
+        function lotDetail(k) {
+          const o = window.cutTotals.get(k);
+          if (!o) return;
+          const D = window.dayFilter,
+            ls = D ? o.lots.filter((l) => l.d === D) : o.lots;
+          const m = new Map();
+          ls.forEach((l) => {
+            const kk = (l.d || '') + '|' + l.lot;
+            let x = m.get(kk);
+            if (!x) {
+              x = { lot: l.lot, d: l.d || '', size: '', p: {} };
+              m.set(kk, x);
+            }
+            if (!x.size && l.size) x.size = l.size;
+            x.p[l.proses] = (x.p[l.proses] || 0) + l.pcs;
+          });
+          const arr = [...m.values()].sort(
+            (a, b) =>
+              (a.d === '' ? 1 : b.d === '' ? -1 : a.d.localeCompare(b.d)) ||
+              String(a.lot).localeCompare(String(b.lot), undefined, { numeric: true }),
+          );
+          const days = [...new Set(arr.map((x) => x.d))];
+          const body = arr.length
+            ? days
+                .map((d) => {
+                  const g = arr.filter((x) => x.d === d);
+                  return `<div class="lt-d">${e(dFull(d))}<u>${g.length} lot</u></div>${g
+                    .map(
+                      (x) =>
+                        `<div class="lt-r"><b>Lot ${e(x.lot)}</b>${x.size ? `<em class="lt-sz">Size ${e(x.size)}</em>` : ''}<i>${
+                          PROC.filter((pp) => x.p[pp])
+                            .map((pp) => `${pp} ${fmt(x.p[pp])}`)
+                            .join(' · ') || '–'
+                        }</i></div>`,
+                    )
+                    .join('')}`;
+                })
+                .join('')
+            : '<div class="pd-e">Belum ada lot.</div>';
+          const n = document.createElement('div');
+          n.className = 'dh-pop';
+          n.innerHTML = `<div class="gl-b pd-b"><h3>Semua Lot</h3><p>${e(o.style)} · ${arr.length} lot${D ? ' · ' + e(dFull(D)) : ''}</p>${body}<button type="button" class="in-btn primary">Tutup</button></div>`;
+          n.onclick = (ev) => {
+            if (ev.target === n || ev.target.tagName === 'BUTTON') n.remove();
+          };
+          document.body.appendChild(n);
+        }
         document.addEventListener('click', (ev) => {
           const c = ev.target.closest && ev.target.closest('.pc-i.dt');
           if (c) procDetail(c.dataset.k, c.dataset.p);
+          const lt = ev.target.closest && ev.target.closest('.pc-i.lotd');
+          if (lt) lotDetail(lt.dataset.k);
         });
         document.addEventListener('keydown', (ev) => {
           if (ev.key !== 'Enter' && ev.key !== ' ') return;
@@ -8244,6 +8305,11 @@
           if (c) {
             ev.preventDefault();
             procDetail(c.dataset.k, c.dataset.p);
+          }
+          const lt = ev.target.closest && ev.target.closest('.pc-i.lotd');
+          if (lt) {
+            ev.preventDefault();
+            lotDetail(lt.dataset.k);
           }
         });
         function renderHub() {
@@ -12613,6 +12679,19 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
   else start();
 })();
 </script>
+<style id="cd1-patch-size-lot">
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .cc-lot-n{display:inline-flex;align-items:center;flex-wrap:wrap;gap:8px;font:inherit!important;color:inherit!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .cc-lot-n .cc-sz{font:800 10px Inter,sans-serif!important;font-style:normal!important;letter-spacing:.3px;color:var(--ink)!important;background:var(--surface,#fff);border:1px solid var(--line,#d8d8d8);border-radius:999px;padding:2px 9px}
+</style>
+<style id="cd1-patch-lot-detail">
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .lotd{cursor:pointer}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .lt-d{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:12px 0 4px;padding:8px 12px;border-radius:10px;background:var(--surface2,#f1f5f9);color:var(--ink);font:800 12px Inter,sans-serif}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .lt-d u{text-decoration:none;font-weight:700;opacity:.8}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .lt-r{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:9px 6px;border-bottom:1px solid var(--line,#e2e2e2)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .lt-r b{font:800 14px Inter,sans-serif;color:var(--ink)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .lt-r .lt-sz{font:800 10px Inter,sans-serif;font-style:normal;letter-spacing:.3px;color:var(--ink);background:var(--surface,#fff);border:1px solid var(--line,#d8d8d8);border-radius:999px;padding:2px 9px}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .lt-r i{flex-basis:100%;font:600 12px Inter,sans-serif;font-style:normal;color:var(--muted,#667);font-variant-numeric:tabular-nums}
+</style>
 <script id="auto-refresh-js">
 /* Refresh data otomatis saat aplikasi HP dibuka kembali / layar menyala / internet tersambung lagi
    (timer 5 menit dibekukan Android & iOS saat aplikasi di latar belakang). */
