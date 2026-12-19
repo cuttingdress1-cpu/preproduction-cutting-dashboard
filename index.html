@@ -4262,7 +4262,7 @@
       /* ===== VERSI APLIKASI =====
    Setiap kali mengubah file ini, ganti angka versi di bawah (misal 2026.12.04-2).
    Pengguna yang sedang membuka aplikasi akan melihat tombol "Versi baru tersedia". */
-      const APP_VERSION = '2026.12.19-2';
+      const APP_VERSION = '2026.12.19-3';
       (function () {
         if ('serviceWorker' in navigator && location.protocol === 'https:') {
           navigator.serviceWorker.register('sw.js').catch(() => {});
@@ -7750,15 +7750,23 @@
             const j = await res.json();
             if (!j.ok) throw new Error(j.error || 'Gagal memuat Run in Cutting');
             if (!Array.isArray(j.rows)) throw new Error('Apps Script belum diperbarui (deploy "Versi baru")');
+            const oldSz = new Map();
+            cutRows.forEach((r) => {
+              if (r.size) oldSz.set(sk(r.style) + '|' + String(r.lot).trim() + '|' + r.d, r.size);
+            });
             cutRows = j.rows
-              .map((r) => ({
-                style: String(r[0] || '').trim(),
-                lot: r[1],
-                proses: r[2],
-                pcs: toN(r[3]),
-                d: nD(r[4]),
-                size: String(r[5] || '').trim(),
-              }))
+              .map((r) => {
+                const x = {
+                  style: String(r[0] || '').trim(),
+                  lot: r[1],
+                  proses: r[2],
+                  pcs: toN(r[3]),
+                  d: nD(r[4]),
+                  size: String(r[5] || '').trim(),
+                };
+                if (!x.size) x.size = oldSz.get(sk(x.style) + '|' + String(x.lot).trim() + '|' + x.d) || '';
+                return x;
+              })
               .filter((r) => r.style);
             await loadProd();
             aggregate();
@@ -7882,22 +7890,42 @@
             }
             return `<div class="pc-i${lk ? ' lk' : ''}"><span>${l}</span><b${v ? '' : ' class="na"'}>${v ? fmt(v) : '–'}</b></div>`;
           };
-          const grid = (t, n, key) =>
-            PROC.map((p) => cell(p, t[p], p === 'Cutting' || p === 'Loading', key)).join('') +
-            (key && n
-              ? `<div class="pc-i lk lotd" role="button" tabindex="0" data-k="${e(key)}" aria-label="Lihat semua lot"><span>Lot</span><b>${n}</b></div>`
-              : `<div class="pc-i"><span>Lot</span><b${n ? '' : ' class="na"'}>${n || '–'}</b></div>`);
+          const SZR = ['XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL'];
+          const szOf = (lots) => {
+            const set = new Set();
+            (lots || []).forEach((l) =>
+              String(l.size || '')
+                .toUpperCase()
+                .split(/[,;\s]+/)
+                .filter(Boolean)
+                .forEach((z) => set.add(z)),
+            );
+            const rk = (z) => (SZR.indexOf(z) < 0 ? 99 : SZR.indexOf(z));
+            return [...set].sort((a, b) => rk(a) - rk(b) || a.localeCompare(b, undefined, { numeric: true }));
+          };
+          const grid = (t, n, key, lots) => {
+            const zs = szOf(lots),
+              zsub = n ? `<div class="pc-sub"><i class="sz${zs.length ? '' : ' none'}">Size ${zs.length ? e(zs.join(', ')) : '–'}</i></div>` : '';
+            return (
+              PROC.map((p) => cell(p, t[p], p === 'Cutting' || p === 'Loading', key)).join('') +
+              (key && n
+                ? `<div class="pc-i lk lotd" role="button" tabindex="0" data-k="${e(key)}" aria-label="Lihat semua lot"><span>Lot</span><b>${n}</b>${zsub}</div>`
+                : `<div class="pc-i lotd-t"><span>Lot</span><b${n ? '' : ' class="na"'}>${n || '–'}</b>${zsub}</div>`)
+            );
+          };
           if (cutState === 'ok' && items.length) {
             box.innerHTML =
               `<article class="cc cc-total"><header><span class="pc-line">${D ? e(dFull(D)) : 'Total'}</span><h3>${items.length} style</h3></header><div class="pc-grid">${grid(
                 tot,
                 items.reduce((a, x) => a + new Set(vOf(x.o).lots.map((l) => l.lot)).size, 0),
+                undefined,
+                items.flatMap((x) => vOf(x.o).lots),
               )}</div></article>` +
               items
                 .map(({ k, o, s }) => {
                   const v = vOf(o),
                     nl = new Set(v.lots.map((l) => l.lot)).size;
-                  return `<article class="cc"><header><span class="pc-line">${s ? e(s.line) : '—'}</span><h3>${e(o.style)}</h3></header><div class="pc-chips">${s && s.buyer ? `<span class="pc-chip"><i>Buyer</i> ${e(s.buyer)}</span>` : ''}${s && s.toCut !== null && s.toCut !== undefined ? `<span class="pc-chip"><i>To Cut</i> ${fmt(s.toCut)}</span>` : ''}${s ? '' : '<span class="pc-chip warn">Style tidak ada di Run in Sewing</span>'}</div><div class="pc-grid">${grid(v.tot, nl, k)}</div>${window.dateHist(o.style)}</article>`;
+                  return `<article class="cc"><header><span class="pc-line">${s ? e(s.line) : '—'}</span><h3>${e(o.style)}</h3></header><div class="pc-chips">${s && s.buyer ? `<span class="pc-chip"><i>Buyer</i> ${e(s.buyer)}</span>` : ''}${s && s.toCut !== null && s.toCut !== undefined ? `<span class="pc-chip"><i>To Cut</i> ${fmt(s.toCut)}</span>` : ''}${s ? '' : '<span class="pc-chip warn">Style tidak ada di Run in Sewing</span>'}</div><div class="pc-grid">${grid(v.tot, nl, k, v.lots)}</div>${window.dateHist(o.style)}</article>`;
                 })
                 .join('');
           } else
@@ -12716,5 +12744,25 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
   window.addEventListener('online', function () { go(true); });
 })();
 </script>
+<style id="cd1-cut-cards-tidy">
+/* ===== Run in Cutting: kartu rapi untuk HP / Tablet / Laptop / TV ===== */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body #cutView .cut-cards{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))!important;gap:12px!important;align-items:start}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="phone"] body #cutView .cut-cards{grid-template-columns:minmax(0,1fr)!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body #cutView .cc{container-type:inline-size;container-name:cutcard}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body #cutView .cc .pc-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:1fr;align-items:stretch;gap:8px!important}
+@container cutcard (min-width:370px){
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body #cutView .cc .pc-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body #cutView .cc .pc-i{display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;min-height:68px;min-width:0;padding:9px 4px 8px!important;text-align:center}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body #cutView .cc .pc-i>span{display:block;width:100%;font-size:10.5px!important;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body #cutView .cc .pc-i>b{display:block;margin:0!important;font-size:17px!important;line-height:1.2;white-space:nowrap}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body #cutView .cc .pc-i .pc-sub{display:flex;flex-direction:column;align-items:center;gap:2px;margin:0;width:100%}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body #cutView .cc .pc-i .pc-sub i{display:block;max-width:100%;font:700 10.5px/1.25 Inter,sans-serif;font-style:normal;text-align:center;white-space:normal;overflow-wrap:anywhere}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body #cutView .cc .pc-i .pc-sub i.sz{color:var(--ink);background:var(--surface,#fff);border:1px solid var(--line,#d8d8d8);border-radius:999px;padding:1px 8px}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body #cutView .cc .pc-i .pc-sub i.sz.none{color:var(--muted);border-style:dashed;opacity:.7}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="tv"] body #cutView .cc .pc-i{min-height:76px}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="tv"] body #cutView .cc .pc-i>span{font-size:11.5px!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="phone"] body #cutView .cc .pc-i{min-height:64px}
+</style>
 </body>
 </html>
