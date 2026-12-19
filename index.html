@@ -4950,7 +4950,12 @@
             $('inRetry').onclick = () => openFile(k);
           }
         }
-        const col = (name) => data.headers.findIndex((h) => N(h) === name);
+        const col = (name) => {
+          let i = data.headers.findIndex((h) => N(h) === name);
+          if (i < 0 && name === 'SIZE') i = data.headers.findIndex((h) => /^(SIZE|UKURAN)/.test(N(h)));
+          return i;
+        };
+        const sizeKey = () => data.headers[col('SIZE')];
         function renderList() {
           if (file === '2') return renderCutList();
           if (file === '5') return renderProdList();
@@ -5466,7 +5471,7 @@
             : 'Pilih tanggal di kalender (tanggal lewat tidak bisa dipilih). Isi PCS proses yang sudah jalan, yang belum kosongkan saja.';
           const iZ = col('SIZE'),
             sizeVal = iZ >= 0 ? Object.values(ex).map((x) => String(x.values[iZ] ?? '').trim()).find(Boolean) || '' : '',
-            sizeField = `<div class="full"><label for="fSize">Size garment</label><input class="in-input" id="fSize" value="${e(sizeVal)}" placeholder="Ketik size, contoh: S, M, L atau 38, 40" maxlength="40" autocomplete="off" autocapitalize="characters"${iZ < 0 ? ' disabled' : ''}><div class="cl-sizes" id="fSizes">${SZ_ORDER.map((z) => `<button type="button" class="cl-sz-chip" data-z="${z}"${iZ < 0 ? ' disabled' : ''}>${z}</button>`).join('')}</div>${iZ < 0 ? '<div class="in-info">Kolom <b>SIZE</b> belum ada di spreadsheet Run in Cutting. Tambahkan header kolom “SIZE” agar size bisa tersimpan.</div>' : '<div class="in-info">Ketuk size di atas atau ketik sendiri. Berlaku untuk semua proses di lot ini.</div>'}</div>`;
+            sizeField = `<div class="full"><label for="fSize">Size garment</label><input class="in-input" id="fSize" value="${e(sizeVal)}" placeholder="Ketik size, contoh: S, M, L atau 38, 40" maxlength="40" autocomplete="off" autocapitalize="characters"${iZ < 0 ? ' disabled' : ''}><div class="cl-sizes" id="fSizes">${SZ_ORDER.map((z) => `<button type="button" class="cl-sz-chip" data-z="${z}"${iZ < 0 ? ' disabled' : ''}>${z}</button>`).join('')}</div>${iZ < 0 ? '<div class="in-info">Size belum bisa diisi karena spreadsheet Run in Cutting belum punya kolom <b>SIZE</b>. Tambahkan kolom baru dengan judul <b>SIZE</b> di baris header, lalu tutup form ini dan tekan ↻ (muat ulang).</div>' : '<div class="in-info">Ketuk size di atas atau ketik sendiri. Berlaku untuk semua proses di lot ini.</div>'}</div>`;
           $('inForm').innerHTML =
             `<div class="full"><label for="fStyle">Style</label><input class="in-input" id="fStyle" list="inStyles" value="${e(r ? r.style : preset || '')}" placeholder="Pilih atau ketik style" autocomplete="off"${r ? ' readonly' : ''}><datalist id="inStyles">${cutStyles()
               .map((x) => `<option value="${e(x)}">`)
@@ -5554,7 +5559,7 @@
                   file,
                   data: Object.assign(
                     { STYLE: o.style, LOT: o.lot, PROSES: o.p, PCS: o.v, TANGGAL: o.dt },
-                    iZ >= 0 && o.size ? { SIZE: o.size } : {},
+                    iZ >= 0 && o.size ? { [sizeKey()]: o.size } : {},
                   ),
                 });
                 const v = data.headers.map(() => '');
@@ -5571,7 +5576,7 @@
                   file,
                   row: o.ex.row,
                   expect: keysOf(o.ex),
-                  data: Object.assign({ PCS: o.v }, iZ >= 0 && o.size !== undefined ? { SIZE: o.size } : {}),
+                  data: Object.assign({ PCS: o.v }, iZ >= 0 && o.size !== undefined ? { [sizeKey()]: o.size } : {}),
                 });
                 o.ex.values[iQ] = o.v;
                 if (iZ >= 0 && o.size !== undefined) o.ex.values[iZ] = o.size;
@@ -7788,7 +7793,7 @@
           try {
             window.getSewRows().forEach((x, i) => {
               const k = sk(x.style);
-              if (!m.has(k)) m.set(k, { line: x.line, buyer: x.buyer, i });
+              if (!m.has(k)) m.set(k, { line: x.line, buyer: x.buyer, toCut: x.toCut, i });
             });
           } catch (_) {}
           return m;
@@ -7881,7 +7886,7 @@
                 .map(({ k, o, s }) => {
                   const v = vOf(o),
                     nl = new Set(v.lots.map((l) => l.lot)).size;
-                  return `<article class="cc"><header><span class="pc-line">${s ? e(s.line) : '—'}</span><h3>${e(o.style)}</h3></header><div class="pc-chips">${s && s.buyer ? `<span class="pc-chip"><i>Buyer</i> ${e(s.buyer)}</span>` : ''}${s ? '' : '<span class="pc-chip warn">Style tidak ada di Run in Sewing</span>'}</div><div class="pc-grid">${grid(v.tot, nl, k)}</div>${window.dateHist(o.style)}</article>`;
+                  return `<article class="cc"><header><span class="pc-line">${s ? e(s.line) : '—'}</span><h3>${e(o.style)}</h3></header><div class="pc-chips">${s && s.buyer ? `<span class="pc-chip"><i>Buyer</i> ${e(s.buyer)}</span>` : ''}${s && s.toCut !== null && s.toCut !== undefined ? `<span class="pc-chip"><i>To Cut</i> ${fmt(s.toCut)}</span>` : ''}${s ? '' : '<span class="pc-chip warn">Style tidak ada di Run in Sewing</span>'}</div><div class="pc-grid">${grid(v.tot, nl, k)}</div>${window.dateHist(o.style)}</article>`;
                 })
                 .join('');
           } else
