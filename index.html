@@ -2297,6 +2297,7 @@
           sans-serif;
       }
       #cutView .sew-tools,
+      #chkRepView .sew-tools,
       #planView .sew-tools {
         display: flex;
         flex-wrap: wrap;
@@ -3695,6 +3696,7 @@
       /* ===== Run Production · tampilan profesional ===== */
       html:not(#_):not(#_):not(#_) body #runView > .detail-header,
       html:not(#_):not(#_):not(#_) body #runView.show ~ #cutView > .detail-header,
+      html:not(#_):not(#_):not(#_) body #runView.show ~ #chkRepView > .detail-header,
       html:not(#_):not(#_):not(#_) body #runView.show ~ #sewingView > .detail-header {
         display: none !important;
       }
@@ -3707,6 +3709,7 @@
         box-shadow: none !important;
       }
       html:not(#_):not(#_) body #runView.show ~ #cutView.detail-view,
+      html:not(#_):not(#_) body #runView.show ~ #chkRepView.detail-view,
       html:not(#_):not(#_) body #runView.show ~ #sewingView.detail-view {
         min-height: 0 !important;
         padding-left: 0 !important;
@@ -4823,6 +4826,7 @@
       }
       html:not(#_):not(#_):not(#_):not(#_) body #sewingView .sew-tools,
       html:not(#_):not(#_):not(#_):not(#_) body #cutView .sew-tools,
+      html:not(#_):not(#_):not(#_):not(#_) body #chkRepView .sew-tools,
       html:not(#_):not(#_):not(#_):not(#_) body #planView .sew-tools {
         gap: 8px !important;
         margin: 0 0 12px !important;
@@ -5945,6 +5949,7 @@
         }
         html:not(#_):not(#_):not(#_):not(#_) body #sewingView .sew-tools,
         html:not(#_):not(#_):not(#_):not(#_) body #cutView .sew-tools,
+        html:not(#_):not(#_):not(#_):not(#_) body #chkRepView .sew-tools,
         html:not(#_):not(#_):not(#_):not(#_) body #planView .sew-tools {
           padding: 8px;
         }
@@ -6385,12 +6390,13 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .lt-r .lt-p{flex:0 0 auto;flex-basis:auto;margin-left:auto;font:800 14px Inter,sans-serif;color:var(--ink);font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap}
 
 /* ===== chk-rep-css ===== */
-.rt-card.rt-wide{grid-column:1/-1}
+html:not(#_):not(#_):not(#_):not(#_):not(#_) body #chkRepView .sew-q{flex:1 1 0;min-width:0;width:auto}
+html:not(#_):not(#_):not(#_):not(#_):not(#_) body .rt{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+@media (max-width:640px){html:not(#_):not(#_):not(#_):not(#_):not(#_) body .rt-card .rt-head{flex-direction:column;text-align:center;gap:6px}html:not(#_):not(#_):not(#_):not(#_):not(#_) body .rt-card .rt-ttl small{display:none}html:not(#_):not(#_):not(#_):not(#_):not(#_) body .rt-card{padding:10px 6px}}
 .cr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px;margin-top:12px}
 .cr-card{background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:12px;min-width:0}
 .cr-card header{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .cr-card h3{margin:0;font-size:18px}
-.cr-add{all:unset;cursor:pointer;padding:8px 14px;border-radius:10px;background:var(--brand,#0c6478);color:var(--on-brand,#fff);font:700 12px Inter,system-ui,sans-serif;letter-spacing:.04em}
 .cr-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .cr-tiles>div{border:1px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center;min-width:0}
 .cr-tiles i,.cr-kv i{display:block;font-style:normal;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.7}
@@ -6848,20 +6854,19 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
             <div class="sew-note" id="sewNote" hidden></div>
           </section>
           <section class="panel detail detail-view" id="chkRepView">
-            <div class="detail-header sectionhead">
-              <div>
-                <h2>Check &amp; Replacement</h2>
-                <small id="crSubtitle">Semua tanggal</small>
-              </div>
-              <button class="btn" onclick="openRunView()">← Run Production</button>
-            </div>
             <div class="sew-tools">
-              <input id="crQ" class="sew-q" type="search" placeholder="Cari style…" aria-label="Cari style" autocomplete="off" />
-              <div class="dh-f cr-f">
-                <input id="crDate" class="cr-date" type="date" aria-label="Pilih tanggal" />
-                <button type="button" class="dh-today" id="crToday">Hari ini</button>
-                <button type="button" class="dh-all" id="crAll" hidden>Semua tanggal</button>
-                <button type="button" class="gl-btn" id="crReload">⟳ Muat ulang</button>
+              <input
+                id="crQ"
+                class="sew-q"
+                type="search"
+                placeholder="Cari style atau buyer…"
+                aria-label="Cari style atau buyer"
+                autocomplete="off"
+              />
+              <div class="dh-f">
+                <button type="button" class="dh-cal" aria-label="Pilih tanggal">📅 <span>Pilih tanggal</span></button
+                ><button type="button" class="dh-today">Hari ini</button
+                ><button type="button" class="dh-all" hidden>Semua tanggal</button>
               </div>
             </div>
             <div class="cr-grid" id="crCards"></div>
@@ -8765,7 +8770,7 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
       /* ===== VERSI APLIKASI =====
    Setiap kali mengubah file ini, ganti angka versi di bawah (misal 2026.12.04-2).
    Pengguna yang sedang membuka aplikasi akan melihat tombol "Versi baru tersedia". */
-      const APP_VERSION = '2026.12.20-7';
+      const APP_VERSION = '2026.12.20-8';
       (function () {
         if ('serviceWorker' in navigator && location.protocol === 'https:') {
           navigator.serviceWorker.register('sw.js').catch(() => {});
@@ -10719,6 +10724,7 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
           render();
           renderHub();
           if (window.sewRerender) window.sewRerender();
+          if (window.chkRepRerender) window.chkRepRerender();
         }
         window.cutFromRows = function (rows) {
           cutRows = rows
@@ -12023,7 +12029,7 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
         bar.innerHTML =
           '<button type="button" class="rt-card" role="tab" data-t="cut"><div class="rt-head"><span class="rt-ic">✂</span><span class="rt-ttl"><b>Run in Cutting</b><small>Proses per style</small></span></div></button>' +
           '<button type="button" class="rt-card" role="tab" data-t="sew"><div class="rt-head"><span class="rt-ic">≋</span><span class="rt-ttl"><b>Run in Sewing</b><small>Monitoring per line</small></span></div></button>' +
-          '<button type="button" class="rt-card rt-wide" role="tab" data-t="chk"><div class="rt-head"><span class="rt-ic">✓</span><span class="rt-ttl"><b>Check &amp; Replacement</b><small>Sewing &amp; Washing</small></span></div></button>';
+          '<button type="button" class="rt-card" role="tab" data-t="chk"><div class="rt-head"><span class="rt-ic">✓</span><span class="rt-ttl"><b>Check &amp; Replacement</b><small>Sewing &amp; Washing</small></span></div></button>';
         const hub = $('runHub');
         rv.insertBefore(bar, hub || null);
         const set = (k, v) => {
@@ -12150,14 +12156,13 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
         const areaOf = (v) => AREAS.find((a) => a.toLowerCase() === String(v || '').trim().toLowerCase()) || '';
         let rows = [],
           state = 'idle',
-          date = '',
           q = '';
         /* dialog dipindah ke body agar tampil juga dari halaman Input Data */
         const dlg = $('crDlg');
         document.body.appendChild(dlg);
         async function load() {
           if (typeof INPUT_API_URL === 'undefined' || !INPUT_API_URL) return;
-          state = 'loading';
+          state = state === 'ok' ? 'ok' : 'loading';
           draw();
           try {
             const r = await fetch(INPUT_API_URL + (INPUT_API_URL.includes('?') ? '&' : '?') + 'data=chkrep&t=' + Date.now());
@@ -12184,12 +12189,12 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
               '<br><small>Pastikan Code.gs versi 13 sudah di-deploy (New version).</small></div>';
             return;
           }
-          const qq = norm(q);
+          const qq = norm(q),
+            date = window.dayFilter || '';
           const list = rows.filter(
-            (r) => (!date || r.masuk === date) && (!qq || norm(r.style + r.line + r.buyer).includes(qq)),
+            (r) =>
+              (!date || r.masuk === date || r.keluar === date) && (!qq || norm(r.style + r.buyer).includes(qq)),
           );
-          const sub = $('crSubtitle');
-          if (sub) sub.textContent = date ? 'Masuk cutting ' + fd(date) : 'Semua tanggal';
           box.innerHTML = AREAS.map((A) => {
             const a = list
               .filter((r) => areaOf(r.area) === A)
@@ -12204,12 +12209,8 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
                   )
                   .join('')
               : '<div class="cr-empty">Belum ada data' + (date ? ' pada tanggal ini' : '') + '.</div>';
-            return `<article class="cr-card"><header><h3>${A}</h3><button type="button" class="cr-add" data-add="${A}">+ Input</button></header><div class="cr-tiles"><div><i>Data</i><b>${nf(a.length)}</b></div><div><i>Total Pcs</i><b>${nf(tot)}</b></div><div><i>Belum keluar</i><b>${nf(wait)}</b></div></div><div class="cr-list">${items}</div></article>`;
+            return `<article class="cr-card"><header><h3>${A}</h3></header><div class="cr-tiles"><div><i>Data</i><b>${nf(a.length)}</b></div><div><i>Total Pcs</i><b>${nf(tot)}</b></div><div><i>Belum keluar</i><b>${nf(wait)}</b></div></div><div class="cr-list">${items}</div></article>`;
           }).join('');
-          const dc = $('crDate');
-          if (dc && dc.value !== date) dc.value = date;
-          const al = $('crAll');
-          if (al) al.hidden = !date;
         }
         /* ----- dialog ----- */
         const api = (b) => window.__cdApi(Object.assign({ file: FILE }, b));
@@ -12331,31 +12332,17 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
           const t = ev.target.closest('button');
           if (!t) return;
           const find = (n) => rows.find((x) => x.row == n);
-          if (t.dataset.add) need(() => formDlg(t.dataset.add));
           if (t.dataset.ed) need(() => formDlg('', find(t.dataset.ed)));
           if (t.dataset.del) need(() => del(find(t.dataset.del)));
-        });
-        $('crDate').addEventListener('change', (ev) => {
-          date = ev.target.value || '';
-          draw();
-        });
-        $('crToday').addEventListener('click', () => {
-          date = isoT();
-          draw();
-        });
-        $('crAll').addEventListener('click', () => {
-          date = '';
-          draw();
         });
         $('crQ').addEventListener('input', (ev) => {
           q = ev.target.value;
           draw();
         });
-        $('crReload').addEventListener('click', load);
         window.openChkRepView = function () {
-          if (state !== 'ok') load();
-          else draw();
+          load();
         };
+        window.chkRepRerender = draw;
         window.chkRepForm = (area) => need(() => formDlg(area));
         window.chkRepReload = load;
         draw();
