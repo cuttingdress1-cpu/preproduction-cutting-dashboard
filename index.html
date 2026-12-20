@@ -6462,6 +6462,12 @@ body.dark-mode .cr-pill{color:#ffc266}body.dark-mode .cr-item.ok .cr-pill{color:
 .crx-f{display:flex;flex-direction:column;gap:6px;min-width:0;margin-top:12px}
 .crx-grid2>.crx-f,.crx-grid3>.crx-f,.crx-sec h4+.crx-f{margin-top:0}
 .crx-l{font-size:12px;font-weight:700;opacity:.85}
+.cr-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin-top:12px;border:1px solid var(--line);border-radius:14px;background:rgba(127,140,160,.08)}
+.cr-tabs button{all:unset;cursor:pointer;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 12px;border-radius:10px;font:700 14px Inter,system-ui,sans-serif;opacity:.75}
+.cr-tabs button b{font:800 11px Inter,system-ui,sans-serif;min-width:22px;padding:2px 7px;border-radius:999px;text-align:center;background:rgba(127,140,160,.2)}
+.cr-tabs button[aria-selected="true"]{background:var(--surface);opacity:1;color:var(--brand,#e87924);box-shadow:0 1px 5px rgba(5,12,24,.18)}
+.cr-tabs button[aria-selected="true"] b{background:rgba(232,121,36,.16)}
+.cr-tabs button:focus-visible{outline:2px solid var(--brand,#e87924);outline-offset:1px}
 .cr-box.crx label.crx-l{display:block}
 .crx-dt:has(.crx-x:not([hidden])) .crx-ico{display:none}
 .crx-l em{color:#e5484d;font-style:normal;margin-left:2px}
@@ -6961,6 +6967,7 @@ body.dark-mode .crm-a{color:#ffb77a}body.dark-mode .crm-a.w{color:#9dbdff}
                 ><button type="button" class="dh-all" hidden>Semua tanggal</button>
               </div>
             </div>
+            <div class="cr-tabs" id="crTabs" role="tablist" aria-label="Area"></div>
             <div class="cr-grid" id="crCards"></div>
             <div class="cr-dlg" id="crDlg" hidden></div>
           </section>
@@ -9142,14 +9149,9 @@ body.dark-mode .crm-a{color:#ffb77a}body.dark-mode .crm-a.w{color:#9dbdff}
                   `<button type="button" class="in-file" data-a="${m[0]}"><b>${m[1]}</b><span><strong>${m[0]}</strong><small>${m[2]}</small></span></button>`,
               )
               .join('') +
-            '</div><div id="inCrList" class="crm"></div><div style="text-align:center;margin-top:16px"><button type="button" class="in-btn ghost" id="inCrView">Lihat data di Run Production</button></div>';
+            '</div><div id="inCrList" class="crm"></div>';
           if (window.chkRepManage) window.chkRepManage();
           document.querySelectorAll('[data-a]').forEach((b) => (b.onclick = () => window.chkRepForm && window.chkRepForm(b.dataset.a)));
-          $('inCrView').onclick = () => {
-            try {
-              openRunView('chk');
-            } catch (_) {}
-          };
         }
         window.__cdApi = api;
         window.__cdOpen = isOpen;
@@ -12183,7 +12185,7 @@ body.dark-mode .crm-a{color:#ffb77a}body.dark-mode .crm-a.w{color:#9dbdff}
               kv = $('chkRepView');
             if (cv) cv.classList.remove('show');
             if (kv) kv.classList.add('show');
-            if (window.openChkRepView) window.openChkRepView();
+            if (window.openChkRepView) window.openChkRepView(!!keepScroll);
           } else if (t === 'sew') {
             if (typeof baseSew === 'function') baseSew();
           } else {
@@ -12250,7 +12252,17 @@ body.dark-mode .crm-a{color:#ffb77a}body.dark-mode .crm-a.w{color:#9dbdff}
         const areaOf = (v) => AREAS.find((a) => a.toLowerCase() === String(v || '').trim().toLowerCase()) || '';
         let rows = [],
           state = 'idle',
-          q = '';
+          q = '',
+          tab = 'Sewing',
+          cnt = {};
+        const renderTabs = () => {
+          const t = $('crTabs');
+          if (!t) return;
+          t.innerHTML = AREAS.map(
+            (A) =>
+              `<button type="button" role="tab" data-tab="${A}" aria-selected="${A === tab}" tabindex="${A === tab ? 0 : -1}">${A}<b>${nf(cnt[A] || 0)}</b></button>`,
+          ).join('');
+        };
         /* dialog dipindah ke body agar tampil juga dari halaman Input Data */
         const dlg = $('crDlg');
         document.body.appendChild(dlg);
@@ -12276,6 +12288,7 @@ body.dark-mode .crm-a{color:#ffb77a}body.dark-mode .crm-a.w{color:#9dbdff}
         function draw() {
           const box = $('crCards');
           if (!box) return;
+          renderTabs();
           if (state === 'loading' && !rows.length) {
             box.innerHTML = '<div class="sew-empty" style="padding:24px;text-align:center">Memuat data…</div>';
             return;
@@ -12284,7 +12297,7 @@ body.dark-mode .crm-a{color:#ffb77a}body.dark-mode .crm-a.w{color:#9dbdff}
             box.innerHTML =
               '<div class="sew-empty" style="padding:24px;text-align:center">' +
               e(state.slice(6)) +
-              '<br><small>Pastikan Code.gs versi 13 sudah di-deploy (New version).</small></div>';
+              '<br><small>Pastikan Code.gs versi 14 sudah di-deploy (New version).</small></div>';
             return;
           }
           const ls = $('crLine');
@@ -12308,7 +12321,9 @@ body.dark-mode .crm-a{color:#ffb77a}body.dark-mode .crm-a.w{color:#9dbdff}
               (lf === 'all' || String(r.line) === lf) &&
               (!date || r.masuk === date || r.keluar === date) && (!qq || norm(r.style + r.buyer).includes(qq)),
           );
-          box.innerHTML = AREAS.map((A) => {
+          AREAS.forEach((A) => (cnt[A] = list.filter((r) => areaOf(r.area) === A).length));
+          renderTabs();
+          box.innerHTML = AREAS.filter((A) => A === tab).map((A) => {
             const a = list
               .filter((r) => areaOf(r.area) === A)
               .sort((x, y) => (y.masuk || '').localeCompare(x.masuk || '') || y.row - x.row);
@@ -12592,7 +12607,14 @@ body.dark-mode .crm-a{color:#ffb77a}body.dark-mode .crm-a.w{color:#9dbdff}
           q = ev.target.value;
           draw();
         });
-        window.openChkRepView = function () {
+        $('crTabs').addEventListener('click', (ev) => {
+          const b = ev.target.closest('[data-tab]');
+          if (!b || b.dataset.tab === tab) return;
+          tab = b.dataset.tab;
+          draw();
+        });
+        window.openChkRepView = function (keep) {
+          if (!keep) tab = 'Sewing'; /* setiap membuka Check & Replacement selalu mulai dari Sewing */
           load();
         };
         window.chkRepRerender = draw;
