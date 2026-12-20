@@ -6383,6 +6383,39 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .lt-r{display:flex;flex-wrap:nowrap;align-items:center;gap:8px}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .lt-r b{flex:0 1 auto;min-width:0;overflow-wrap:anywhere}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .lt-r .lt-p{flex:0 0 auto;flex-basis:auto;margin-left:auto;font:800 14px Inter,sans-serif;color:var(--ink);font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* ===== chk-rep-css ===== */
+.rt-card.rt-wide{grid-column:1/-1}
+.cr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px;margin-top:12px}
+.cr-card{background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.cr-card header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cr-card h3{margin:0;font-size:18px}
+.cr-add{all:unset;cursor:pointer;padding:8px 14px;border-radius:10px;background:var(--brand,#0c6478);color:var(--on-brand,#fff);font:700 12px Inter,system-ui,sans-serif;letter-spacing:.04em}
+.cr-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cr-tiles>div{border:1px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center;min-width:0}
+.cr-tiles i,.cr-kv i{display:block;font-style:normal;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+.cr-tiles b{font-size:20px}
+.cr-list{display:flex;flex-direction:column;gap:8px;max-height:70vh;overflow:auto}
+.cr-item{border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.cr-top{display:flex;align-items:center;gap:8px;min-width:0}
+.cr-top b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+.cr-pcs{font-weight:800;white-space:nowrap}
+.cr-kv{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;font-size:13px}
+.cr-kv .w{grid-column:1/-1}
+.cr-kv span{overflow-wrap:anywhere}
+.cr-act{display:flex;gap:6px;justify-content:flex-end}
+.cr-ic{all:unset;cursor:pointer;padding:6px 10px;border-radius:8px;border:1px solid var(--line);font:700 11px Inter,system-ui,sans-serif}
+.cr-empty{padding:18px;text-align:center;opacity:.7}
+.cr-date{min-height:40px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--surface);color:inherit;font:inherit}
+.cr-dlg{position:fixed;inset:0;z-index:9999;background:rgba(5,12,24,.6);display:grid;place-items:center;padding:16px;overflow:auto}
+.cr-dlg[hidden]{display:none}
+.cr-box{width:min(100%,440px);max-height:94vh;overflow:auto;background:var(--surface);color:inherit;border:1.5px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px;box-sizing:border-box}
+.cr-box h3{margin:0}
+.cr-box p{margin:0;opacity:.75;font-size:13px}
+.cr-box label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;min-width:0}
+.cr-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cr-err{color:#e5484d;font-size:13px;min-height:1em}
+.cr-btns{display:flex;justify-content:flex-end;gap:8px}
     </style>
 
     <div id="appSplash" aria-hidden="true">
@@ -6813,6 +6846,26 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
               </table>
             </div>
             <div class="sew-note" id="sewNote" hidden></div>
+          </section>
+          <section class="panel detail detail-view" id="chkRepView">
+            <div class="detail-header sectionhead">
+              <div>
+                <h2>Check &amp; Replacement</h2>
+                <small id="crSubtitle">Semua tanggal</small>
+              </div>
+              <button class="btn" onclick="openRunView()">← Run Production</button>
+            </div>
+            <div class="sew-tools">
+              <input id="crQ" class="sew-q" type="search" placeholder="Cari style…" aria-label="Cari style" autocomplete="off" />
+              <div class="dh-f cr-f">
+                <input id="crDate" class="cr-date" type="date" aria-label="Pilih tanggal" />
+                <button type="button" class="dh-today" id="crToday">Hari ini</button>
+                <button type="button" class="dh-all" id="crAll" hidden>Semua tanggal</button>
+                <button type="button" class="gl-btn" id="crReload">⟳ Muat ulang</button>
+              </div>
+            </div>
+            <div class="cr-grid" id="crCards"></div>
+            <div class="cr-dlg" id="crDlg" hidden></div>
           </section>
           <div id="downloadChoice" class="download-modal" onclick="if (event.target === this) closeDownloadChoice();">
             <div class="download-dialog">
@@ -8409,7 +8462,7 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
                 rows
                   .map(
                     (x) =>
-                      `<article class="pc"><header><span class="pc-line">${e(x.line)}</span><h3>${e(x.style)}</h3></header><div class="pc-chips">${x.buyer ? `<span class="pc-chip"><i>Buyer</i> ${e(x.buyer)}</span>` : ''}${x.tis ? `<span class="pc-chip"><i>TIS</i> ${e(x.tis)}</span>` : ''}${x.auto ? `<span class="pc-chip pc-auto" title="Cumm Cut dan Cumm Load dihitung otomatis dari Run in Cutting">⚙ Cutting &amp; Loading otomatis</span>` : ''}${x.autoProd ? `<span class="pc-chip pc-auto" title="Cumm Prod dijumlah dari produksi harian">⚙ Produksi harian</span>` : ''}</div><div class="pc-grid">${grid(x)}</div>${window.dateHist ? window.dateHist(x.style, x) : ''}</article>`,
+                      `<article class="pc"><header><span class="pc-line">${e(x.line)}</span><h3>${e(x.style)}</h3></header><div class="pc-chips">${x.buyer ? `<span class="pc-chip"><i>Buyer</i> ${e(x.buyer)}</span>` : ''}${x.tis ? `<span class="pc-chip"><i>TIS</i> ${e(x.tis)}</span>` : ''}${x.autoProd ? `<span class="pc-chip pc-auto" title="Cumm Prod dijumlah dari produksi harian">⚙ Produksi harian</span>` : ''}</div><div class="pc-grid">${grid(x)}</div>${window.dateHist ? window.dateHist(x.style, x) : ''}</article>`,
                   )
                   .join('')
               : `<div class="sew-empty pc-empty">${msg || 'Belum ada data di File 2.'}</div>`;
@@ -8712,7 +8765,7 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
       /* ===== VERSI APLIKASI =====
    Setiap kali mengubah file ini, ganti angka versi di bawah (misal 2026.12.04-2).
    Pengguna yang sedang membuka aplikasi akan melihat tombol "Versi baru tersedia". */
-      const APP_VERSION = '2026.12.20-3';
+      const APP_VERSION = '2026.12.20-7';
       (function () {
         if ('serviceWorker' in navigator && location.protocol === 'https:') {
           navigator.serviceWorker.register('sw.js').catch(() => {});
@@ -8782,6 +8835,7 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
           3: { name: 'File 3 · Line Plan', short: 'Line Plan' },
           4: { name: 'File 4 · Data Order Sewing', short: 'Data Order Sewing' },
           5: { name: 'File 5 · Run in Sewing', short: 'Run in Sewing' },
+          6: { name: 'File 6 · Check & Replacement', short: 'Check & Replacement' },
         };
         let pws = {},
           file = null,
@@ -8935,15 +8989,16 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
             1: ['▦', 'Detail Monitoring', 'Isi tanggal plan tiap style'],
             3: ['☰', 'Line Plan', 'Atur rencana tiap line'],
             4: ['⚙', 'Data Order Sewing', 'Ubah order dan to cut tiap style'],
+            6: ['✓', 'Check & Replacement', 'Catat barang yang dikembalikan ke cutting · Sewing / Washing'],
           };
-          $('inBody').innerHTML = `<div class="in-files">${['2', '5', '1', '3', '4']
+          $('inBody').innerHTML = `<div class="in-files">${['2', '5', '6', '1', '3', '4']
             .map((k) => {
               const m = MENU[k];
               return `<button type="button" class="in-file" data-f="${k}"><b>${m[0]}</b><span><strong>${e(m[1])}</strong><small>${e(m[2])}</small><em>${isOpen(k) ? `🔓 terbuka · kunci otomatis ±${minsLeft(k)} mnt` : '🔒 perlu password'}</em></span>${isOpen(k) ? `<span class="in-lockbtn" role="button" tabindex="0" data-lock="${k}" aria-label="Kunci file ini">🔒 Kunci</span>` : ''}</button>`;
             })
             .join(
               '',
-            )}</div>${['2', '5', '1', '3', '4'].some(isOpen) ? '<div style="text-align:center;margin-top:16px"><button type="button" class="in-btn ghost" id="inOut">Kunci semua file</button></div>' : ''}`;
+            )}</div>${['2', '5', '6', '1', '3', '4'].some(isOpen) ? '<div style="text-align:center;margin-top:16px"><button type="button" class="in-btn ghost" id="inOut">Kunci semua file</button></div>' : ''}`;
           document.querySelectorAll('.in-file').forEach((b) => (b.onclick = () => openFile(b.dataset.f)));
           document.querySelectorAll('[data-lock]').forEach((b) => {
             const go = (ev) => {
@@ -8977,6 +9032,39 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
             }
           } catch (_) {}
         }
+        function viewChkRep() {
+          setHead('Check & Replacement', 'Pilih area yang mengembalikan barang ke cutting', ['← Pilih file', viewFiles]);
+          $('inBody').innerHTML =
+            '<div class="in-files">' +
+            [
+              ['Sewing', '≋', 'Line, Buyer, Style, tanggal, qty, kerusakan, kesulitan'],
+              ['Washing', '◌', 'Line, Buyer, Style, tanggal, qty, kerusakan, kesulitan'],
+            ]
+              .map(
+                (m) =>
+                  `<button type="button" class="in-file" data-a="${m[0]}"><b>${m[1]}</b><span><strong>${m[0]}</strong><small>${m[2]}</small></span></button>`,
+              )
+              .join('') +
+            '</div><div style="text-align:center;margin-top:16px"><button type="button" class="in-btn ghost" id="inCrView">Lihat data di Run Production</button></div>';
+          document.querySelectorAll('[data-a]').forEach((b) => (b.onclick = () => window.chkRepForm && window.chkRepForm(b.dataset.a)));
+          $('inCrView').onclick = () => {
+            try {
+              openRunView('chk');
+            } catch (_) {}
+          };
+        }
+        window.__cdApi = api;
+        window.__cdOpen = isOpen;
+        window.__cdToast = (m) => toast(m);
+        window.__cdLogin = async (k, p) => {
+          pws[k] = p;
+          try {
+            await api({ action: 'login', file: k });
+          } catch (er) {
+            delete pws[k];
+            throw er;
+          }
+        };
         async function openFile(k) {
           if (!isOpen(k)) {
             file = k;
@@ -8984,6 +9072,7 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
           }
           file = k;
           q = '';
+          if (k === '6') return viewChkRep();
           setHead(FILES[k].short, 'Memuat data…', ['← Pilih file', viewFiles]);
           $('inBody').innerHTML = '<div class="in-empty">Memuat data dari spreadsheet…</div>';
           try {
@@ -11270,7 +11359,7 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
         }
         window.runHubRender = renderHub;
 
-        const VIEWS = ['sewingView', 'planView', 'inputView', 'cutView', 'runView', 'detail', 'statusDetail'];
+        const VIEWS = ['sewingView', 'planView', 'inputView', 'cutView', 'chkRepView', 'runView', 'detail', 'statusDetail'];
         const hideAll = () =>
           VIEWS.forEach((id) => {
             const v = $(id);
@@ -11310,7 +11399,7 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
           window.scrollTo(0, 0);
         };
         const hideRun = () =>
-          ['runView', 'cutView'].forEach((id) => {
+          ['runView', 'cutView', 'chkRepView'].forEach((id) => {
             const v = $(id);
             if (v) v.classList.remove('show');
           });
@@ -11933,7 +12022,8 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
         bar.setAttribute('aria-label', 'Run Production');
         bar.innerHTML =
           '<button type="button" class="rt-card" role="tab" data-t="cut"><div class="rt-head"><span class="rt-ic">✂</span><span class="rt-ttl"><b>Run in Cutting</b><small>Proses per style</small></span></div></button>' +
-          '<button type="button" class="rt-card" role="tab" data-t="sew"><div class="rt-head"><span class="rt-ic">≋</span><span class="rt-ttl"><b>Run in Sewing</b><small>Monitoring per line</small></span></div></button>';
+          '<button type="button" class="rt-card" role="tab" data-t="sew"><div class="rt-head"><span class="rt-ic">≋</span><span class="rt-ttl"><b>Run in Sewing</b><small>Monitoring per line</small></span></div></button>' +
+          '<button type="button" class="rt-card rt-wide" role="tab" data-t="chk"><div class="rt-head"><span class="rt-ic">✓</span><span class="rt-ttl"><b>Check &amp; Replacement</b><small>Sewing &amp; Washing</small></span></div></button>';
         const hub = $('runHub');
         rv.insertBefore(bar, hub || null);
         const set = (k, v) => {
@@ -11988,7 +12078,14 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
         function show(t, keepScroll) {
           tab = t;
           const y = window.scrollY;
-          if (t === 'sew') {
+          if (t === 'chk') {
+            if (typeof baseCut === 'function') baseCut();
+            const cv = $('cutView'),
+              kv = $('chkRepView');
+            if (cv) cv.classList.remove('show');
+            if (kv) kv.classList.add('show');
+            if (window.openChkRepView) window.openChkRepView();
+          } else if (t === 'sew') {
             if (typeof baseSew === 'function') baseSew();
           } else {
             if (typeof baseCut === 'function') baseCut();
@@ -12006,14 +12103,16 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
         bar.addEventListener('keydown', (ev) => {
           if (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight') {
             ev.preventDefault();
-            show(tab === 'cut' ? 'sew' : 'cut', true);
+            const ord = ['cut', 'sew', 'chk'],
+              k = ord.indexOf(tab) + (ev.key === 'ArrowRight' ? 1 : ord.length - 1);
+            show(ord[k % ord.length], true);
             const a = bar.querySelector('[aria-selected="true"]');
             a && a.focus();
           }
         });
         /* Klik menu "Run Production" → langsung tampil detail (tab terakhir, default Cutting) */
         window.openRunView = function (t) {
-          show(t === 'sew' || t === 'cut' ? t : tab, false);
+          show(t === 'sew' || t === 'cut' || t === 'chk' ? t : tab, false);
         };
         /* Dari tempat lain (mis. tombol lama) tetap diarahkan ke halaman gabungan */
         window.openCutView = function () {
@@ -12023,6 +12122,243 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
           show('sew', false);
         };
         mark();
+      })();
+    </script>
+    <script id="chk-rep-js">
+      /* ===== Check & Replacement (Run Production) · kartu Sewing & Washing.
+         Data: Apps Script File 6. Input lewat menu Input Data → Check & Replacement (password sama dengan file lain). ===== */
+      (function () {
+        const $ = (id) => document.getElementById(id);
+        const view = $('chkRepView');
+        if (!view) return;
+        const FILE = '6',
+          AREAS = ['Sewing', 'Washing'];
+        const e = (s) =>
+          String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+        const nf = (n) => Number(n || 0).toLocaleString('id-ID');
+        const pad = (n) => String(n).padStart(2, '0');
+        const isoT = () => {
+          const d = new Date();
+          return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+        };
+        const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+        const fd = (iso) => {
+          const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || '');
+          return m ? +m[3] + ' ' + MON[+m[2] - 1] + ' ' + m[1] : '–';
+        };
+        const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+        const areaOf = (v) => AREAS.find((a) => a.toLowerCase() === String(v || '').trim().toLowerCase()) || '';
+        let rows = [],
+          state = 'idle',
+          date = '',
+          q = '';
+        /* dialog dipindah ke body agar tampil juga dari halaman Input Data */
+        const dlg = $('crDlg');
+        document.body.appendChild(dlg);
+        async function load() {
+          if (typeof INPUT_API_URL === 'undefined' || !INPUT_API_URL) return;
+          state = 'loading';
+          draw();
+          try {
+            const r = await fetch(INPUT_API_URL + (INPUT_API_URL.includes('?') ? '&' : '?') + 'data=chkrep&t=' + Date.now());
+            const j = await r.json();
+            if (!j.ok) throw new Error(j.error || 'Gagal memuat');
+            rows = (j.rows || []).map((x) => Object.assign({}, x, { pcs: +x.pcs || 0 }));
+            state = 'ok';
+          } catch (er) {
+            state = 'error:' + (er.message || er);
+          }
+          draw();
+        }
+        function draw() {
+          const box = $('crCards');
+          if (!box) return;
+          if (state === 'loading' && !rows.length) {
+            box.innerHTML = '<div class="sew-empty" style="padding:24px;text-align:center">Memuat data…</div>';
+            return;
+          }
+          if (state.indexOf('error:') === 0) {
+            box.innerHTML =
+              '<div class="sew-empty" style="padding:24px;text-align:center">' +
+              e(state.slice(6)) +
+              '<br><small>Pastikan Code.gs versi 13 sudah di-deploy (New version).</small></div>';
+            return;
+          }
+          const qq = norm(q);
+          const list = rows.filter(
+            (r) => (!date || r.masuk === date) && (!qq || norm(r.style + r.line + r.buyer).includes(qq)),
+          );
+          const sub = $('crSubtitle');
+          if (sub) sub.textContent = date ? 'Masuk cutting ' + fd(date) : 'Semua tanggal';
+          box.innerHTML = AREAS.map((A) => {
+            const a = list
+              .filter((r) => areaOf(r.area) === A)
+              .sort((x, y) => (y.masuk || '').localeCompare(x.masuk || '') || y.row - x.row);
+            const tot = a.reduce((s, r) => s + r.pcs, 0),
+              wait = a.filter((r) => !r.keluar).length;
+            const items = a.length
+              ? a
+                  .map(
+                    (r) =>
+                      `<div class="cr-item"><div class="cr-top"><span class="pc-line">${e(r.line || '–')}</span><b title="${e(r.style)}">${e(r.style)}</b><span class="cr-pcs">${nf(r.pcs)} pcs</span></div><div class="cr-kv"><div><i>Buyer</i><span>${e(r.buyer || '–')}</span></div><div><i>Tgl masuk cutting</i><span>${fd(r.masuk)}</span></div><div><i>Tgl keluar cutting</i><span>${r.keluar ? fd(r.keluar) : 'Belum'}</span></div><div><i>Tgl Dely</i><span>${r.dely ? fd(r.dely) : '–'}</span></div><div class="w"><i>Kerusakan</i><span>${e(r.rusak || '–')}</span></div><div class="w"><i>Kesulitan</i><span>${e(r.sulit || '–')}</span></div></div><div class="cr-act"><button type="button" class="cr-ic" data-ed="${r.row}" aria-label="Edit">✎ Edit</button><button type="button" class="cr-ic del" data-del="${r.row}" aria-label="Hapus">🗑 Hapus</button></div></div>`,
+                  )
+                  .join('')
+              : '<div class="cr-empty">Belum ada data' + (date ? ' pada tanggal ini' : '') + '.</div>';
+            return `<article class="cr-card"><header><h3>${A}</h3><button type="button" class="cr-add" data-add="${A}">+ Input</button></header><div class="cr-tiles"><div><i>Data</i><b>${nf(a.length)}</b></div><div><i>Total Pcs</i><b>${nf(tot)}</b></div><div><i>Belum keluar</i><b>${nf(wait)}</b></div></div><div class="cr-list">${items}</div></article>`;
+          }).join('');
+          const dc = $('crDate');
+          if (dc && dc.value !== date) dc.value = date;
+          const al = $('crAll');
+          if (al) al.hidden = !date;
+        }
+        /* ----- dialog ----- */
+        const api = (b) => window.__cdApi(Object.assign({ file: FILE }, b));
+        function close() {
+          dlg.hidden = true;
+          dlg.innerHTML = '';
+        }
+        function loginDlg(next, msg) {
+          dlg.innerHTML = `<form class="cr-box" id="crLogin"><h3>🔒 Password Check &amp; Replacement</h3><p>Diperlukan untuk menambah, mengubah, dan menghapus data.</p><input class="in-input" id="crPw" type="password" autocomplete="current-password" placeholder="Password" required><div class="cr-err" id="crErr">${e(msg || '')}</div><div class="cr-btns"><button type="button" class="in-btn ghost" data-x>Batal</button><button class="in-btn primary" id="crGo">Masuk</button></div></form>`;
+          dlg.hidden = false;
+          dlg.querySelector('[data-x]').onclick = close;
+          setTimeout(() => $('crPw') && $('crPw').focus(), 50);
+          $('crLogin').onsubmit = async (ev) => {
+            ev.preventDefault();
+            const b = $('crGo');
+            b.disabled = true;
+            b.textContent = 'Memeriksa…';
+            try {
+              await window.__cdLogin(FILE, $('crPw').value);
+              next();
+            } catch (er) {
+              $('crErr').textContent = er.message;
+              b.disabled = false;
+              b.textContent = 'Masuk';
+            }
+          };
+        }
+        const need = (fn) => (window.__cdOpen && window.__cdOpen(FILE) ? fn() : loginDlg(fn));
+        function sewInfo(style) {
+          try {
+            const k = norm(style);
+            return window.getSewRows().find((x) => norm(x.style) === k) || null;
+          } catch (_) {
+            return null;
+          }
+        }
+        function styles() {
+          try {
+            return [...new Set(window.getSewRows().map((x) => x.style))].filter(Boolean);
+          } catch (_) {
+            return [];
+          }
+        }
+        function formDlg(area, r) {
+          const dv = (v) => (v ? e(v) : '');
+          dlg.innerHTML = `<form class="cr-box" id="crForm"><h3>${r ? 'Edit' : 'Input'} Check &amp; Replacement</h3><label>Area<select class="in-input" id="crArea">${AREAS.map((a) => `<option${a === (r ? areaOf(r.area) : area) ? ' selected' : ''}>${a}</option>`).join('')}</select></label><label>Style<input class="in-input" id="crStyle" list="crStyles" autocomplete="off" required value="${r ? e(r.style) : ''}"></label><datalist id="crStyles">${styles().map((s) => `<option value="${e(s)}">`).join('')}</datalist><div class="cr-two"><label>Line<input class="in-input" id="crLine" autocomplete="off" value="${r ? e(r.line) : ''}"></label><label>Buyer<input class="in-input" id="crBuyer" autocomplete="off" value="${r ? e(r.buyer) : ''}"></label></div><div class="cr-two"><label>Tgl masuk ke cutting<input class="in-input" id="crIn" type="date" required value="${r ? dv(r.masuk) : isoT()}"></label><label>Tgl keluar dari cutting<input class="in-input" id="crOut" type="date" value="${r ? dv(r.keluar) : ''}"></label></div><div class="cr-two"><label>Quantity (pcs)<input class="in-input" id="crPcs" type="number" inputmode="numeric" min="0" step="1" required value="${r ? r.pcs : ''}"></label><label>Tgl Dely<input class="in-input" id="crDely" type="date" value="${r ? dv(r.dely) : ''}"></label></div><label>Kerusakan<input class="in-input" id="crRusak" autocomplete="off" value="${r ? e(r.rusak) : ''}"></label><label>Kesulitan<input class="in-input" id="crSulit" autocomplete="off" value="${r ? e(r.sulit) : ''}"></label><div class="cr-err" id="crErr"></div><div class="cr-btns"><button type="button" class="in-btn ghost" data-x>Batal</button><button class="in-btn primary" id="crSave">Simpan</button></div></form>`;
+          dlg.hidden = false;
+          dlg.querySelector('[data-x]').onclick = close;
+          const fill = () => {
+            const s = sewInfo($('crStyle').value);
+            if (!s) return;
+            if (!$('crLine').dataset.man) $('crLine').value = s.line || '';
+            if (!$('crBuyer').dataset.man) $('crBuyer').value = s.buyer || '';
+          };
+          /* Line/Buyer: otomatis mengikuti Run in Sewing, kecuali diketik manual (kolom dikosongkan = otomatis lagi) */
+          ['crLine', 'crBuyer'].forEach((id) => {
+            const el = $(id);
+            if (r && el.value) el.dataset.man = '1';
+            el.addEventListener('input', () => {
+              if (el.value.trim()) el.dataset.man = '1';
+              else delete el.dataset.man;
+            });
+          });
+          $('crStyle').addEventListener('input', fill);
+          $('crStyle').addEventListener('change', fill);
+          $('crStyle').addEventListener('blur', fill);
+          setTimeout(() => $('crStyle').focus(), 50);
+          $('crForm').onsubmit = async (ev) => {
+            ev.preventDefault();
+            fill();
+            const b = $('crSave');
+            const data = {
+              AREA: $('crArea').value,
+              LINE: $('crLine').value.trim(),
+              BUYER: $('crBuyer').value.trim(),
+              STYLE: $('crStyle').value.trim(),
+              'MASUK CUTTING': $('crIn').value,
+              'KELUAR CUTTING': $('crOut').value,
+              PCS: $('crPcs').value,
+              KERUSAKAN: $('crRusak').value.trim(),
+              KESULITAN: $('crSulit').value.trim(),
+              DELY: $('crDely').value,
+            };
+            b.disabled = true;
+            b.textContent = 'Menyimpan…';
+            try {
+              await api(
+                r
+                  ? { action: 'update', row: r.row, expect: { AREA: r.area, LINE: r.line, STYLE: r.style }, data }
+                  : { action: 'add', data },
+              );
+              close();
+              await load();
+              if (window.__cdToast) window.__cdToast('✓ Check & Replacement tersimpan');
+            } catch (er) {
+              $('crErr').textContent = er.message;
+              b.disabled = false;
+              b.textContent = 'Simpan';
+              if (!window.__cdOpen(FILE)) loginDlg(() => formDlg(area, r), er.message);
+            }
+          };
+        }
+        async function del(r) {
+          if (
+            !confirm(
+              'Hapus data ini?\n\n' + r.area + ' · Line ' + r.line + ' · ' + r.style + ' · ' + nf(r.pcs) + ' pcs\n\nCadangan tersimpan di file log.',
+            )
+          )
+            return;
+          try {
+            await api({ action: 'delete', row: r.row, expect: { AREA: r.area, LINE: r.line, STYLE: r.style } });
+            await load();
+          } catch (er) {
+            if (!window.__cdOpen(FILE)) loginDlg(() => del(r), er.message);
+            else alert(er.message);
+          }
+        }
+        $('crCards').addEventListener('click', (ev) => {
+          const t = ev.target.closest('button');
+          if (!t) return;
+          const find = (n) => rows.find((x) => x.row == n);
+          if (t.dataset.add) need(() => formDlg(t.dataset.add));
+          if (t.dataset.ed) need(() => formDlg('', find(t.dataset.ed)));
+          if (t.dataset.del) need(() => del(find(t.dataset.del)));
+        });
+        $('crDate').addEventListener('change', (ev) => {
+          date = ev.target.value || '';
+          draw();
+        });
+        $('crToday').addEventListener('click', () => {
+          date = isoT();
+          draw();
+        });
+        $('crAll').addEventListener('click', () => {
+          date = '';
+          draw();
+        });
+        $('crQ').addEventListener('input', (ev) => {
+          q = ev.target.value;
+          draw();
+        });
+        $('crReload').addEventListener('click', load);
+        window.openChkRepView = function () {
+          if (state !== 'ok') load();
+          else draw();
+        };
+        window.chkRepForm = (area) => need(() => formDlg(area));
+        window.chkRepReload = load;
+        draw();
       })();
     </script>
     <script id="pdfx-js">
@@ -12461,6 +12797,8 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
             orderQty: String(p.orderQty || '').trim(),
             psd:
               String(p.psd || '').trim() || String((l.find((r) => String(r.psd || '').trim()) || {}).psd || '').trim(),
+            tis:
+              String(p.tis || '').trim() || String((l.find((r) => String(r.tis || '').trim()) || {}).tis || '').trim(),
           };
         }
         window.planFollowRecs = function (arr) {
@@ -12497,6 +12835,7 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
               const n = pn(p.orderQty);
               if (n !== null) y.order = n;
             }
+            if (p.tis) y.tis = p.tis;
             return y;
           });
         };
