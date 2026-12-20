@@ -10477,7 +10477,7 @@ body.dark-mode .crm-a{color:#ffb77a}body.dark-mode .crm-a.w{color:#9dbdff}
               (sel.value === 'all' || r.line === sel.value) &&
               (!q || window.styleBuyerMatch(q, Object.assign({}, r, { buyer: r.order || buyerOfStyle(r.style) }))),
           );
-          d.sort((a, b) => cmp(a.line, b.line));
+          /* urutan baris mengikuti spreadsheet File 3 (tidak diurutkan ulang) */
           const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
           const fd = (v) => {
             const x = String(v ?? '').trim();
@@ -10540,7 +10540,7 @@ body.dark-mode .crm-a{color:#ffb77a}body.dark-mode .crm-a.w{color:#9dbdff}
                 ? 'Kolom belum ditemukan di data: ' + miss.join(', ') + '.'
                 : '';
         }
-        window.getPlanRows = () => rows.slice().sort((a, b) => cmp(a.line, b.line));
+        window.getPlanRows = () => rows.slice();
         window.planEnsure = async () => {
           if (state !== 'ok') await load();
           return state;
