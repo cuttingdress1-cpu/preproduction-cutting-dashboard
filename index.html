@@ -6413,6 +6413,9 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_) body .rt{grid-template-columns:repe
 .cr-qty{text-align:right;line-height:1}
 .cr-qty b{display:block;font-size:22px}
 .cr-qty small{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.65}
+.cr-stat{display:flex;flex-wrap:wrap;gap:6px}
+.cr-pill.carry{background:rgba(56,132,255,.14)!important;color:#2a5fc4!important}
+body.dark-mode .cr-pill.carry{color:#9dbdff!important}
 .cr-pill{display:inline-block;padding:3px 10px;border-radius:999px;font:700 11px Inter,system-ui,sans-serif;letter-spacing:.02em;background:rgba(245,165,36,.16);color:#a76400}
 .cr-item.ok .cr-pill{background:rgba(23,166,115,.15);color:#0d7a54}
 body.dark-mode .cr-pill{color:#ffc266}body.dark-mode .cr-item.ok .cr-pill{color:#4fd8a4}
@@ -6421,7 +6424,7 @@ body.dark-mode .cr-pill{color:#ffc266}body.dark-mode .cr-item.ok .cr-pill{color:
 .cr-notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .cr-notes span{display:block;margin-top:2px;font-size:13px;overflow-wrap:anywhere}
 .cr-act{display:flex;gap:6px;justify-content:flex-end;border-top:1px solid var(--line);padding-top:8px}
-@media (max-width:480px){.cr-dates{grid-template-columns:repeat(2,minmax(0,1fr))}.cr-notes{grid-template-columns:1fr}}
+@media (max-width:480px){.cr-notes{grid-template-columns:1fr}}
 .cr-ic{all:unset;cursor:pointer;padding:6px 10px;border-radius:8px;border:1px solid var(--line);font:700 11px Inter,system-ui,sans-serif}
 .cr-empty{padding:18px;text-align:center;opacity:.7}
 .cr-date{min-height:40px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--surface);color:inherit;font:inherit}
@@ -6468,6 +6471,62 @@ body.dark-mode .cr-pill{color:#ffc266}body.dark-mode .cr-item.ok .cr-pill{color:
 .cr-tabs button[aria-selected="true"]{background:var(--surface);opacity:1;color:var(--brand,#e87924);box-shadow:0 1px 5px rgba(5,12,24,.18)}
 .cr-tabs button[aria-selected="true"] b{background:rgba(232,121,36,.16)}
 .cr-tabs button:focus-visible{outline:2px solid var(--brand,#e87924);outline-offset:1px}
+
+.cr-dates{grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:10px 0}
+.cr-dates>div{padding:0 12px;min-width:0}
+.cr-dates>div+div{border-left:1px solid var(--line)}
+.cr-dates i{line-height:1.25}
+.cr-dates span{white-space:nowrap;font-size:13px;font-variant-numeric:tabular-nums}
+@media (max-width:480px){.cr-dates>div{padding:0 8px}.cr-dates i{font-size:9px;letter-spacing:.03em;min-height:2.5em}.cr-dates span{font-size:12px}}
+.cr-tiles>button{all:unset;cursor:pointer;box-sizing:border-box;display:block;min-width:0;padding:10px 6px;text-align:center;border:1.5px solid rgba(245,165,36,.65);border-radius:12px;background:rgba(245,165,36,.1);transition:transform .12s,box-shadow .12s}
+.cr-tiles>button:hover{box-shadow:0 3px 12px rgba(232,121,36,.25);transform:translateY(-1px)}
+.cr-tiles>button:focus-visible{outline:2px solid var(--brand,#e87924);outline-offset:2px}
+.cr-tiles>button i{display:block;font-style:normal;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+.cr-tiles>button b{display:block;font-size:20px}
+.cr-tiles>button em{display:block;margin-top:2px;font-style:normal;font-size:10px;font-weight:800;color:var(--brand,#e87924)}
+.cr-box.crs{width:min(100%,720px)}
+.crs-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px 22px 0}
+.crs-sum>div{border:1px solid var(--line);border-radius:12px;padding:8px 6px;text-align:center;min-width:0}
+.crs-sum i{display:block;font-style:normal;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+.crs-sum b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.crs-list{display:flex;flex-direction:column;gap:8px;padding:12px 22px 14px}
+.crs-row{display:grid;grid-template-columns:34px minmax(0,1fr) auto;grid-template-areas:"n m q" "n d d";gap:6px 12px;align-items:center;border:1px solid var(--line);border-left:4px solid #94a3b8;border-radius:12px;padding:10px 12px;background:var(--surface)}
+.crs-row.late{border-left-color:#e5484d}.crs-row.soon{border-left-color:#f5a524}.crs-row.ok{border-left-color:#17a673}
+.crs-n{grid-area:n;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:800 14px Inter,system-ui,sans-serif;background:rgba(127,140,160,.18)}
+.crs-row:first-child .crs-n{background:#0f172a;color:#fff}
+body.dark-mode .crs-row:first-child .crs-n{background:var(--brand,#e87924)}
+.crs-m{grid-area:m;min-width:0}
+.crs-m b{display:block;font-size:14.5px;overflow-wrap:anywhere}
+.crs-m small{display:block;margin-top:2px;opacity:.7;font-size:12px}
+.crs-q{grid-area:q;text-align:right;line-height:1}
+.crs-q b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.crs-q small{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.6}
+.crs-d{grid-area:d;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px}
+.crs-d span{font-weight:700}
+.crs-t{display:inline-block;padding:2px 9px;border-radius:999px;font:700 11px Inter,system-ui,sans-serif;background:rgba(127,140,160,.18)}
+.crs-row.late .crs-t{background:rgba(229,72,77,.15);color:#c4262b}
+.crs-row.soon .crs-t{background:rgba(245,165,36,.18);color:#a76400}
+.crs-row.ok .crs-t{background:rgba(23,166,115,.15);color:#0d7a54}
+body.dark-mode .crs-row.late .crs-t{color:#ff8b8f}body.dark-mode .crs-row.soon .crs-t{color:#ffc266}body.dark-mode .crs-row.ok .crs-t{color:#4fd8a4}
+@media (min-width:600px){.crs-row{grid-template-columns:34px minmax(0,1fr) auto auto;grid-template-areas:"n m d q"}.crs-d{justify-content:flex-end}}
+@media (max-width:520px){.crs-sum,.crs-list{padding-left:16px;padding-right:16px}}
+
+.crx-dt.locked{background:rgba(127,140,160,.1);cursor:not-allowed}
+.crx-lock{font-weight:600;opacity:.6;font-size:11px;margin-left:4px}
+.crx-empty{padding:12px;border:1px dashed var(--line);border-radius:10px;font-size:13px;opacity:.75;text-align:center;line-height:1.4}
+.crx-eh,.crx-er{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 42px;gap:8px;align-items:center}
+.crx-eh{font-size:11px;font-weight:700;opacity:.65;margin-bottom:6px;padding:0 2px}
+.crx-er+.crx-er{margin-top:8px}
+.crx-edel{all:unset;cursor:pointer;width:42px;height:46px;border-radius:10px;border:1px solid var(--line);display:grid;place-items:center;font-size:20px;color:#e5484d;box-sizing:border-box}
+.crx-edel:hover{background:rgba(229,72,77,.1)}
+.crx-add{all:unset;cursor:pointer;box-sizing:border-box;display:block;margin-top:10px;width:100%;text-align:center;padding:13px;border:1.5px dashed var(--brand,#e87924);border-radius:10px;color:var(--brand,#e87924);font:800 13px Inter,system-ui,sans-serif}
+.crx-add:hover{background:rgba(232,121,36,.08)}
+.crx-tot{margin-top:10px;font-size:12.5px;opacity:.8;text-align:right}
+.cr-hist{border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.cr-hist>i{display:block;font-style:normal;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.7;margin-bottom:4px}
+.cr-hist>div{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:4px 0}
+.cr-hist>div+div{border-top:1px dashed var(--line)}
+.cr-hist b{font-variant-numeric:tabular-nums}
 .cr-box.crx label.crx-l{display:block}
 .crx-dt:has(.crx-x:not([hidden])) .crx-ico{display:none}
 .crx-l em{color:#e5484d;font-style:normal;margin-left:2px}
@@ -6986,6 +7045,7 @@ body.dark-mode .crm-a{color:#ffb77a}body.dark-mode .crm-a.w{color:#9dbdff}
                 <option value="attention">Attention (perlu tindak lanjut)</option>
                 <option value="sewing">Run in Sewing</option>
                 <option value="cutting">Run in Cutting</option>
+                <option value="chkrep">Check &amp; Replacement</option>
                 <option value="plan">Line Plan</option></select
               ><label for="downloadScope" style="font-weight: 700; font-size: 15px">Lines to download</label
               ><select id="downloadScope" class="btn" style="width: 100%; padding: 12px">
@@ -11950,7 +12010,7 @@ body.dark-mode .crm-a{color:#ffb77a}body.dark-mode .crm-a.w{color:#9dbdff}
         window.dlDate = { mode: 'all', d: '', from: '', to: '' };
         const appliesType = () => {
           const t = ($('downloadType') || {}).value;
-          return t === 'sewing' || t === 'cutting';
+          return t === 'sewing' || t === 'cutting' || t === 'chkrep';
         };
         /* apakah tanggal d termasuk pilihan unduhan */
         window.dlDateHas = function (d) {
@@ -12248,13 +12308,16 @@ body.dark-mode .crm-a{color:#ffb77a}body.dark-mode .crm-a.w{color:#9dbdff}
           return m ? +m[3] + ' ' + MON[+m[2] - 1] + ' ' + m[1] : '–';
         };
         const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
-        const isDone = (r) => !!r.keluar || (r.qin > 0 && r.sisa <= 0);
+        const balAt = (r, date) => r.qin - r.hist.reduce((t, h) => t + (h.d && h.d <= date ? h.q : 0), 0);
+        const carried = (r, date) => !!r.masuk && r.masuk < date && balAt(r, date) > 0;
+        const isDone = (r) => (r.qin > 0 ? r.sisa <= 0 : !!r.keluar);
         const areaOf = (v) => AREAS.find((a) => a.toLowerCase() === String(v || '').trim().toLowerCase()) || '';
         let rows = [],
           state = 'idle',
           q = '',
           tab = 'Sewing',
-          cnt = {};
+          cnt = {},
+          lastList = [];
         const renderTabs = () => {
           const t = $('crTabs');
           if (!t) return;
@@ -12277,7 +12340,11 @@ body.dark-mode .crm-a{color:#ffb77a}body.dark-mode .crm-a.w{color:#9dbdff}
             rows = (j.rows || []).map((x) => {
               const qin = +(x.qin != null ? x.qin : x.qtyMasuk != null ? x.qtyMasuk : x.pcs) || 0,
                 qout = +(x.qout != null ? x.qout : x.qtyKeluar != null ? x.qtyKeluar : 0) || 0;
-              return Object.assign({}, x, { pcs: qin, qin, qout, sisa: Math.max(qin - qout, 0) });
+              let hist = (Array.isArray(x.hist) ? x.hist : [])
+                .map((h) => ({ d: String(h.d || ''), q: +h.q || 0, legacy: !!h.legacy }))
+                .sort((a, b) => a.d.localeCompare(b.d));
+              if (!hist.length && qout > 0) hist = [{ d: x.keluar || '', q: qout, legacy: true }];
+              return Object.assign({}, x, { pcs: qin, qin, qout, sisa: Math.max(qin - qout, 0), hist });
             });
             state = 'ok';
           } catch (er) {
@@ -12297,7 +12364,7 @@ body.dark-mode .crm-a{color:#ffb77a}body.dark-mode .crm-a.w{color:#9dbdff}
             box.innerHTML =
               '<div class="sew-empty" style="padding:24px;text-align:center">' +
               e(state.slice(6)) +
-              '<br><small>Pastikan Code.gs versi 14 sudah di-deploy (New version).</small></div>';
+              '<br><small>Pastikan Code.gs versi 15 sudah di-deploy (New version).</small></div>';
             return;
           }
           const ls = $('crLine');
@@ -12319,8 +12386,9 @@ body.dark-mode .crm-a{color:#ffb77a}body.dark-mode .crm-a.w{color:#9dbdff}
           const list = rows.filter(
             (r) =>
               (lf === 'all' || String(r.line) === lf) &&
-              (!date || r.masuk === date || r.keluar === date) && (!qq || norm(r.style + r.buyer).includes(qq)),
+              (!date || r.masuk === date || r.keluar === date || r.hist.some((h) => h.d === date) || carried(r, date)) && (!qq || norm(r.style + r.buyer).includes(qq)),
           );
+          lastList = list;
           AREAS.forEach((A) => (cnt[A] = list.filter((r) => areaOf(r.area) === A).length));
           renderTabs();
           box.innerHTML = AREAS.filter((A) => A === tab).map((A) => {
@@ -12334,11 +12402,11 @@ body.dark-mode .crm-a{color:#ffb77a}body.dark-mode .crm-a.w{color:#9dbdff}
               ? a
                   .map(
                     (r) =>
-                      `<div class="cr-item ${isDone(r) ? 'ok' : 'wait'}"><div class="cr-top"><span class="pc-line">${e(r.line || '–')}</span><div class="cr-ti"><b title="${e(r.style)}">${e(r.style)}</b><small>Buyer · ${e(r.buyer || '–')}</small></div><div class="cr-qty"><b>${nf(r.sisa)}</b><small>sisa</small></div></div><div class="cr-stat"><span class="cr-pill">${isDone(r) ? '✓ Sudah dikerjakan' : '● Belum dikerjakan'}</span></div><div class="cr-qrow"><div><i>Qty Masuk</i><b>${nf(r.qin)}</b></div><div><i>Qty Keluar</i><b>${nf(r.qout)}</b></div><div class="${r.sisa > 0 ? 'bal' : 'zero'}"><i>Sisa</i><b>${nf(r.sisa)}</b></div></div><div class="cr-dates"><div><i>Date In Cutting</i><span>${fd(r.masuk)}</span></div><div><i>Date Out Cutting</i><span>${r.keluar ? fd(r.keluar) : 'Not yet'}</span></div><div><i>Delivery Date</i><span>${r.dely ? fd(r.dely) : '–'}</span></div></div><div class="cr-notes"><div><i>Kerusakan</i><span>${e(r.rusak || '–')}</span></div><div><i>Kesulitan</i><span>${e(r.sulit || '–')}</span></div></div></div>`,
+                      `<div class="cr-item ${isDone(r) ? 'ok' : 'wait'}"><div class="cr-top"><span class="pc-line">${e(r.line || '–')}</span><div class="cr-ti"><b title="${e(r.style)}">${e(r.style)}</b><small>Buyer · ${e(r.buyer || '–')}</small></div><div class="cr-qty"><b>${nf(r.sisa)}</b><small>sisa</small></div></div><div class="cr-stat"><span class="cr-pill">${isDone(r) ? '✓ Sudah dikerjakan' : '● Belum dikerjakan'}</span>${date && r.masuk && r.masuk < date && balAt(r, date) > 0 ? `<span class="cr-pill carry">↪ Sisa terbawa dari ${fd(r.masuk)}</span>` : ''}</div><div class="cr-qrow"><div><i>Qty Masuk</i><b>${nf(r.qin)}</b></div><div><i>Qty Keluar</i><b>${nf(r.qout)}</b></div><div class="${r.sisa > 0 ? 'bal' : 'zero'}"><i>Sisa</i><b>${nf(r.sisa)}</b></div></div><div class="cr-dates"><div><i>Date In Cutting</i><span>${fd(r.masuk)}</span></div><div><i>Date Out Cutting</i><span>${r.keluar ? fd(r.keluar) : 'Not yet'}</span></div><div><i>Delivery Date</i><span>${r.dely ? fd(r.dely) : '–'}</span></div></div>${r.hist.length ? `<div class="cr-hist"><i>Riwayat Keluar</i>${r.hist.map((h) => `<div><span>${h.d ? fd(h.d) : '–'}</span><b>${nf(h.q)} pcs</b></div>`).join('')}</div>` : ''}<div class="cr-notes"><div><i>Kerusakan</i><span>${e(r.rusak || '–')}</span></div><div><i>Kesulitan</i><span>${e(r.sulit || '–')}</span></div></div></div>`,
                   )
                   .join('')
               : '<div class="cr-empty">Belum ada data' + (date ? ' pada tanggal ini' : '') + '.</div>';
-            return `<article class="cr-card"><header><h3>${A}</h3></header><div class="cr-tiles"><div><i>Total Data</i><b>${nf(a.length)}</b></div><div><i>Qty Masuk</i><b>${nf(tin)}</b></div><div><i>Qty Keluar</i><b>${nf(tout)}</b></div><div><i>Sisa</i><b>${nf(bal)}</b></div></div><div class="cr-list">${items}</div></article>`;
+            return `<article class="cr-card"><header><h3>${A}</h3></header><div class="cr-tiles"><div><i>Total Data</i><b>${nf(a.length)}</b></div><div><i>Qty Masuk</i><b>${nf(tin)}</b></div><div><i>Qty Keluar</i><b>${nf(tout)}</b></div><button type="button" class="cr-sisa-tile" data-sisa="${A}" aria-label="Lihat prioritas sisa ${A}"><i>Sisa</i><b>${nf(bal)}</b><em>Lihat prioritas ›</em></button></div><div class="cr-list">${items}</div></article>`;
           }).join('');
         }
         /* ----- dialog ----- */
@@ -12346,6 +12414,8 @@ body.dark-mode .crm-a{color:#ffb77a}body.dark-mode .crm-a.w{color:#9dbdff}
         function close() {
           dlg.hidden = true;
           dlg.innerHTML = '';
+          dlg.onclick = null;
+          dlg.onkeydown = null;
         }
         function loginDlg(next, msg) {
           dlg.innerHTML = `<form class="cr-box" id="crLogin"><h3>🔒 Password Check &amp; Replacement</h3><p>Diperlukan untuk menambah, mengubah, dan menghapus data.</p><input class="in-input" id="crPw" type="password" autocomplete="current-password" placeholder="Password" required><div class="cr-err" id="crErr">${e(msg || '')}</div><div class="cr-btns"><button type="button" class="in-btn ghost" data-x>Batal</button><button class="in-btn primary" id="crGo">Masuk</button></div></form>`;
@@ -12386,10 +12456,12 @@ body.dark-mode .crm-a{color:#ffb77a}body.dark-mode .crm-a.w{color:#9dbdff}
         const ICO =
           '<svg class="crx-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>';
         function formDlg(area, r) {
-          const dv = (v) => (v ? e(v) : '');
           const A0 = r ? areaOf(r.area) || AREAS[0] : area || AREAS[0];
+          const TD = isoT();
+          const orig = { crIn: r ? r.masuk || '' : '', crDely: r ? r.dely || '' : '' };
+          const ents = ((r && r.hist) || []).map((h) => ({ d: h.d || '', q: h.q, o: h.d || '', legacy: !!h.legacy }));
           const dtf = (id, label, val, req, clr) =>
-            `<div class="crx-f"><label class="crx-l" for="${id}">${label}${req ? '<em>*</em>' : ''}</label><div class="crx-dt" id="${id}W"><span class="crx-dtxt" id="${id}T"></span>${clr ? `<button type="button" class="crx-x" data-clr="${id}" aria-label="Clear date" hidden>×</button>` : ''}${ICO}<input class="crx-dn" type="date" id="${id}" value="${val}"></div></div>`;
+            `<div class="crx-f"><label class="crx-l" for="${id}">${label}${req ? '<em>*</em>' : ''}</label><div class="crx-dt" id="${id}W"><span class="crx-dtxt" id="${id}T"></span>${clr ? `<button type="button" class="crx-x" data-clr="${id}" aria-label="Clear date" hidden>×</button>` : ''}${ICO}<input class="crx-dn" type="date" id="${id}" min="${TD}" value="${e(val)}"></div></div>`;
           dlg.innerHTML = `<form class="cr-box crx" id="crForm" novalidate>
             <header class="crx-hd"><div><h3>${r ? 'Edit' : 'Input'} Check &amp; Replacement</h3><p>Catat barang yang dikembalikan ke cutting</p></div><button type="button" class="crx-close" data-x aria-label="Tutup">×</button></header>
             <div class="crx-body">
@@ -12399,14 +12471,19 @@ body.dark-mode .crm-a{color:#ffb77a}body.dark-mode .crm-a.w{color:#9dbdff}
                 <div class="crx-grid2"><div class="crx-f"><label class="crx-l" for="crFLine">Line</label><input class="crx-in" id="crFLine" autocomplete="off" value="${r ? e(r.line) : ''}"></div><div class="crx-f"><label class="crx-l" for="crBuyer">Buyer</label><input class="crx-in" id="crBuyer" autocomplete="off" value="${r ? e(r.buyer) : ''}"></div></div>
               </section>
               <section class="crx-sec"><h4>Tanggal</h4>
-                <div class="crx-grid3">${dtf('crIn', 'Date In Cutting', r ? dv(r.masuk) : isoT(), true, false)}${dtf('crOut', 'Date Out Cutting', r ? dv(r.keluar) : '', false, true)}${dtf('crDely', 'Delivery Date', r ? dv(r.dely) : '', false, true)}</div>
+                <div class="crx-grid3">${dtf('crIn', 'Date In Cutting', orig.crIn || TD, true, false)}<div class="crx-f"><span class="crx-l">Date Out Cutting<small class="crx-lock" title="Terisi otomatis dari tanggal pengeluaran terakhir">🔒</small></span><div class="crx-dt locked" id="crOutW" aria-disabled="true"><span class="crx-dtxt ph" id="crOutT">–</span>${ICO}</div></div>${dtf('crDely', 'Delivery Date', orig.crDely, false, true)}</div>
               </section>
               <section class="crx-sec"><h4>Kuantitas</h4>
                 <div class="crx-grid3">
                   <div class="crx-f"><label class="crx-l" for="crQin">Qty Masuk (pcs)<em>*</em></label><input class="crx-in crx-num" id="crQin" type="number" inputmode="numeric" min="0" step="1" value="${r ? r.qin : ''}"></div>
-                  <div class="crx-f"><label class="crx-l" for="crQout">Qty Keluar (pcs)</label><input class="crx-in crx-num" id="crQout" type="number" inputmode="numeric" min="0" step="1" value="${r && r.qout ? r.qout : ''}"></div>
+                  <div class="crx-f"><label class="crx-l" for="crQout">Qty Keluar (pcs) · otomatis</label><input class="crx-in crx-num" id="crQout" readonly tabindex="-1" value="0"></div>
                   <div class="crx-f"><span class="crx-l">Sisa (pcs) · otomatis</span><div class="crx-sisa" id="crSisa" data-s="pos" aria-live="polite"><span id="crSisaV">0</span><small id="crSisaH"></small></div></div>
                 </div>
+              </section>
+              <section class="crx-sec"><h4>Pengeluaran dari cutting</h4>
+                <div id="crEnts"></div>
+                <button type="button" class="crx-add" id="crAdd">+ Tambah pengeluaran</button>
+                <div class="crx-tot" id="crTot"></div>
               </section>
               <section class="crx-sec"><h4>Catatan</h4>
                 <div class="crx-grid2 crx-notes"><div class="crx-f"><label class="crx-l" for="crRusak">Kerusakan</label><textarea class="crx-in" id="crRusak" rows="2">${r ? e(r.rusak) : ''}</textarea></div><div class="crx-f"><label class="crx-l" for="crSulit">Kesulitan</label><textarea class="crx-in" id="crSulit" rows="2">${r ? e(r.sulit) : ''}</textarea></div></div>
@@ -12421,7 +12498,6 @@ body.dark-mode .crm-a{color:#ffb77a}body.dark-mode .crm-a.w{color:#9dbdff}
           };
           const body = dlg.querySelector('.crx-body');
           if (body) body.scrollTop = 0;
-          /* Area (segmented) */
           dlg.querySelectorAll('[data-area]').forEach((b) => {
             b.onclick = () => {
               $('crArea').value = b.dataset.area;
@@ -12432,7 +12508,9 @@ body.dark-mode .crm-a{color:#ffb77a}body.dark-mode .crm-a.w{color:#9dbdff}
               });
             };
           });
-          /* Tanggal: tampil bahasa Inggris (20 Dec 2026), nilai tetap ISO */
+          const err = (m) => ($('crErr').textContent = m || '');
+          const PAST = 'Tanggal yang sudah lewat tidak bisa dipilih. Pilih hari ini atau setelahnya.';
+          /* Date In & Delivery: tampil bahasa Inggris, nilai tetap ISO, tanggal lewat ditolak */
           const dtSync = (id) => {
             const v = $(id).value,
               t = $(id + 'T');
@@ -12442,9 +12520,20 @@ body.dark-mode .crm-a{color:#ffb77a}body.dark-mode .crm-a.w{color:#9dbdff}
             if (x) x.hidden = !v;
             $(id + 'W').classList.remove('bad');
           };
-          ['crIn', 'crOut', 'crDely'].forEach((id) => {
+          ['crIn', 'crDely'].forEach((id) => {
             const i = $(id);
-            ['change', 'input'].forEach((ev) => i.addEventListener(ev, () => dtSync(id)));
+            ['change', 'input'].forEach((ev) =>
+              i.addEventListener(ev, () => {
+                if (i.value && i.value < TD && i.value !== orig[id]) {
+                  i.value = orig[id];
+                  dtSync(id);
+                  err(PAST);
+                  return;
+                }
+                err('');
+                dtSync(id);
+              }),
+            );
             i.addEventListener('click', () => {
               try {
                 if (i.showPicker) i.showPicker();
@@ -12458,18 +12547,93 @@ body.dark-mode .crm-a{color:#ffb77a}body.dark-mode .crm-a.w{color:#9dbdff}
               dtSync(b.dataset.clr);
             };
           });
-          /* Sisa otomatis = Qty Masuk − Qty Keluar */
+          /* Qty Keluar, Date Out (terakhir) & Sisa dihitung otomatis dari daftar pengeluaran */
           const calc = () => {
             const i = parseInt($('crQin').value, 10) || 0,
-              o = parseInt($('crQout').value, 10) || 0,
+              o = ents.reduce((t, x) => t + (Number(x.q) || 0), 0),
               s = i - o,
-              box = $('crSisa');
+              box = $('crSisa'),
+              latest = ents.map((x) => x.d).filter(Boolean).sort().pop() || '';
+            $('crQout').value = o;
+            $('crOutT').textContent = latest ? fd(latest) : '–';
+            $('crOutT').classList.toggle('ph', !latest);
             $('crSisaV').textContent = nf(Math.max(s, 0));
             box.dataset.s = s < 0 ? 'neg' : s === 0 && i > 0 ? 'zero' : 'pos';
             $('crSisaH').textContent = s < 0 ? 'Keluar > Masuk' : s === 0 && i > 0 ? 'Selesai' : '';
-            return { i, o, s };
+            $('crTot').textContent = ents.length ? 'Total keluar: ' + nf(o) + ' pcs dari ' + nf(i) + ' pcs' : '';
+            return { i, o, s, latest };
           };
-          ['crQin', 'crQout'].forEach((id) => $(id).addEventListener('input', () => { calc(); $(id).classList.remove('bad'); }));
+          const renderEnts = () => {
+            const box = $('crEnts');
+            if (!ents.length) {
+              box.innerHTML =
+                '<div class="crx-empty">Belum ada pengeluaran.<br>Tambahkan tanggal dan qty setiap barang keluar dari cutting. Date Out Cutting &amp; Qty Keluar terisi otomatis.</div>';
+              return;
+            }
+            box.innerHTML =
+              '<div class="crx-eh"><span>Tanggal keluar</span><span>Qty (pcs)</span><span></span></div>' +
+              ents
+                .map(
+                  (x, i) =>
+                    `<div class="crx-er"><div class="crx-dt" id="crE${i}W"><span class="crx-dtxt ${x.d ? '' : 'ph'}" id="crE${i}T">${x.d ? fd(x.d) : 'Select date'}</span>${ICO}<input class="crx-dn" type="date" data-ed="${i}" ${x.legacy ? '' : 'min="' + TD + '"'} value="${e(x.d)}" aria-label="Tanggal keluar ${i + 1}"></div><input class="crx-in crx-num" type="number" inputmode="numeric" min="1" step="1" data-eq="${i}" value="${x.q === '' || x.q == null ? '' : x.q}" aria-label="Qty keluar ${i + 1}"><button type="button" class="crx-edel" data-edel="${i}" aria-label="Hapus pengeluaran ${i + 1}">×</button></div>`,
+                )
+                .join('');
+          };
+          const eb = $('crEnts');
+          const onDate = (ev) => {
+            const t = ev.target.closest('[data-ed]');
+            if (!t) return;
+            const i = +t.dataset.ed,
+              x = ents[i];
+            if (t.value && t.value < TD && t.value !== x.o && !x.legacy) {
+              t.value = x.d;
+              err(PAST);
+              return;
+            }
+            err('');
+            x.d = t.value;
+            $('crE' + i + 'T').textContent = x.d ? fd(x.d) : 'Select date';
+            $('crE' + i + 'T').classList.toggle('ph', !x.d);
+            $('crE' + i + 'W').classList.remove('bad');
+            calc();
+          };
+          eb.addEventListener('input', (ev) => {
+            const q = ev.target.closest('[data-eq]');
+            if (q) {
+              ents[+q.dataset.eq].q = q.value;
+              q.classList.remove('bad');
+              err('');
+              calc();
+            } else onDate(ev);
+          });
+          eb.addEventListener('change', onDate);
+          eb.addEventListener('click', (ev) => {
+            const d = ev.target.closest('[data-edel]');
+            if (d) {
+              ents.splice(+d.dataset.edel, 1);
+              renderEnts();
+              calc();
+              return;
+            }
+            const t = ev.target.closest('[data-ed]');
+            if (t) {
+              try {
+                if (t.showPicker) t.showPicker();
+              } catch (_) {}
+            }
+          });
+          $('crAdd').onclick = () => {
+            ents.push({ d: TD, q: '', o: '', legacy: false });
+            renderEnts();
+            calc();
+            const q = eb.querySelector('[data-eq="' + (ents.length - 1) + '"]');
+            if (q) q.focus();
+          };
+          $('crQin').addEventListener('input', () => {
+            $('crQin').classList.remove('bad');
+            calc();
+          });
+          renderEnts();
           calc();
           const fill = () => {
             const s = sewInfo($('crStyle').value);
@@ -12491,7 +12655,7 @@ body.dark-mode .crm-a{color:#ffb77a}body.dark-mode .crm-a.w{color:#9dbdff}
           $('crStyle').addEventListener('blur', fill);
           if (!r) setTimeout(() => $('crStyle').focus({ preventScroll: true }), 80);
           const fail = (msg, el) => {
-            $('crErr').textContent = msg;
+            err(msg);
             if (el) {
               el.classList.add('bad');
               if (el.focus) el.focus();
@@ -12502,25 +12666,36 @@ body.dark-mode .crm-a{color:#ffb77a}body.dark-mode .crm-a.w{color:#9dbdff}
             ev.preventDefault();
             fill();
             const b = $('crSave'),
-              { i, o, s } = calc();
-            $('crErr').textContent = '';
+              { i, o, latest } = calc();
+            err('');
             if (!$('crStyle').value.trim()) return fail('Style wajib diisi.', $('crStyle'));
             if (!$('crIn').value) return fail('Date In Cutting wajib diisi.', $('crInW'));
+            for (const [id, lb] of [['crIn', 'Date In Cutting'], ['crDely', 'Delivery Date']])
+              if ($(id).value && $(id).value < TD && $(id).value !== orig[id])
+                return fail(lb + ' tidak boleh tanggal yang sudah lewat.', $(id + 'W'));
             if ($('crQin').value === '' || i < 0) return fail('Qty Masuk wajib diisi.', $('crQin'));
-            if (o < 0 || o > i) return fail('Qty Keluar tidak boleh lebih besar dari Qty Masuk.', $('crQout'));
-            if ($('crOut').value && $('crOut').value < $('crIn').value)
-              return fail('Date Out Cutting tidak boleh sebelum Date In Cutting.', $('crOutW'));
+            for (let k = 0; k < ents.length; k++) {
+              const x = ents[k],
+                n = 'Pengeluaran ' + (k + 1) + ': ';
+              if (!x.d) return fail(n + 'tanggal keluar wajib diisi.', $('crE' + k + 'W'));
+              if (!(Number(x.q) > 0)) return fail(n + 'qty harus lebih dari 0.', eb.querySelector('[data-eq="' + k + '"]'));
+              if (x.d < $('crIn').value) return fail(n + 'tanggal tidak boleh sebelum Date In Cutting.', $('crE' + k + 'W'));
+              if (x.d < TD && x.d !== x.o && !x.legacy) return fail(n + 'tanggal yang sudah lewat tidak bisa dipilih.', $('crE' + k + 'W'));
+            }
+            if (o > i) return fail('Total Qty Keluar (' + nf(o) + ') tidak boleh lebih besar dari Qty Masuk (' + nf(i) + ').', $('crQin'));
+            const es = ents.slice().sort((x, y) => x.d.localeCompare(y.d));
             const data = {
               AREA: $('crArea').value,
               LINE: $('crFLine').value.trim(),
               BUYER: $('crBuyer').value.trim(),
               STYLE: $('crStyle').value.trim(),
               'MASUK CUTTING': $('crIn').value,
-              'KELUAR CUTTING': $('crOut').value,
+              'KELUAR CUTTING': latest,
               PCS: String(i),
               'QTY MASUK': String(i),
               'QTY KELUAR': String(o),
-              SISA: String(Math.max(s, 0)),
+              SISA: String(Math.max(i - o, 0)),
+              'RIWAYAT KELUAR': es.map((x) => x.d + ':' + Number(x.q)).join('; '),
               KERUSAKAN: $('crRusak').value.trim(),
               KESULITAN: $('crSulit').value.trim(),
               DELY: $('crDely').value,
@@ -12607,6 +12782,53 @@ body.dark-mode .crm-a{color:#ffb77a}body.dark-mode .crm-a.w{color:#9dbdff}
           q = ev.target.value;
           draw();
         });
+        /* ----- Sisa: urutan prioritas pengerjaan berdasarkan Delivery Date ----- */
+        const utc = (iso) => {
+          const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || '');
+          return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) : null;
+        };
+        function openSisa(A) {
+          const items = lastList
+            .filter((r) => areaOf(r.area) === A && r.sisa > 0)
+            .sort(
+              (x, y) =>
+                (x.dely || '9999-99-99').localeCompare(y.dely || '9999-99-99') ||
+                (x.masuk || '').localeCompare(y.masuk || '') ||
+                x.row - y.row,
+            );
+          const total = items.reduce((t, r) => t + r.sisa, 0),
+            today = utc(isoT());
+          const rowHtml = (r, i) => {
+            let cls = 'none',
+              tag = 'Belum ada delivery date';
+            if (r.dely) {
+              const d = Math.round((utc(r.dely) - today) / 864e5);
+              if (d < 0) (cls = 'late'), (tag = 'Terlambat ' + -d + ' hari');
+              else if (d === 0) (cls = 'soon'), (tag = 'Hari ini');
+              else (cls = d <= 3 ? 'soon' : 'ok'), (tag = 'H-' + d);
+            }
+            return `<div class="crs-row ${cls}"><div class="crs-n">${i + 1}</div><div class="crs-m"><b title="${e(r.style)}">${e(r.style)}</b><small>Line ${e(r.line || '–')} · Buyer ${e(r.buyer || '–')}</small></div><div class="crs-d"><span>${r.dely ? fd(r.dely) : '–'}</span><em class="crs-t" style="font-style:normal">${tag}</em></div><div class="crs-q"><b>${nf(r.sisa)}</b><small>sisa</small></div></div>`;
+          };
+          dlg.innerHTML = `<div class="cr-box crx crs" role="dialog" aria-modal="true" aria-label="Sisa ${A}">
+            <header class="crx-hd"><div><h3>Sisa ${A}</h3><p>Urutan prioritas pengerjaan berdasarkan Delivery Date · yang paling dekat dikerjakan lebih dulu</p></div><button type="button" class="crx-close" data-x aria-label="Tutup">×</button></header>
+            <div class="crx-body" style="padding:0"><div class="crs-sum"><div><i>Total Sisa</i><b>${nf(total)}</b></div><div><i>Jumlah Style</i><b>${nf(items.length)}</b></div><div><i>Terlambat</i><b>${nf(items.filter((r) => r.dely && utc(r.dely) < today).length)}</b></div></div>
+            <div class="crs-list">${items.length ? items.map(rowHtml).join('') : '<div class="cr-empty">Tidak ada sisa. Semua sudah dikerjakan 🎉</div>'}</div></div>
+            <footer class="crx-ft"><button type="button" class="crx-btn" data-x>Tutup</button></footer></div>`;
+          dlg.hidden = false;
+          dlg.querySelectorAll('[data-x]').forEach((b) => (b.onclick = close));
+          dlg.onclick = (ev) => {
+            if (ev.target === dlg) close();
+          };
+          dlg.onkeydown = (ev) => {
+            if (ev.key === 'Escape') close();
+          };
+          const cb = dlg.querySelector('.crx-close');
+          if (cb) cb.focus({ preventScroll: true });
+        }
+        $('crCards').addEventListener('click', (ev) => {
+          const t = ev.target.closest('[data-sisa]');
+          if (t) openSisa(t.dataset.sisa);
+        });
         $('crTabs').addEventListener('click', (ev) => {
           const b = ev.target.closest('[data-tab]');
           if (!b || b.dataset.tab === tab) return;
@@ -12619,6 +12841,347 @@ body.dark-mode .crm-a{color:#ffb77a}body.dark-mode .crm-a.w{color:#9dbdff}
         };
         window.chkRepRerender = draw;
         window.chkRepForm = (area) => need(() => formDlg(area));
+
+        /* ===== Download Check & Replacement (Excel / PDF) · filter: Semua hari / Satu hari / Rentang ===== */
+        const dq = (id) => document.getElementById(id);
+        const dlType = () => (dq('downloadType') || {}).value;
+        const dlRg = () => {
+          const D = window.dlDate || { mode: 'all' };
+          if (D.mode === 'one' && D.d) return [D.d, D.d];
+          if (D.mode === 'range' && D.from && D.to) return [D.from, D.to];
+          return null;
+        };
+        const lineCmp = (a, b) => (window.numCmp ? window.numCmp(a, b) : String(a).localeCompare(String(b), undefined, { numeric: true }));
+        /* data yang masuk pilihan: masuk di periode, ada pengeluaran di periode, atau sisa terbawa dari sebelum periode */
+        function chkDlRows() {
+          const v = (dq('downloadScope') || {}).value || 'all',
+            rg = dlRg(),
+            inR = (d) => !rg || (d >= rg[0] && d <= rg[1]);
+          return rows
+            .filter((r) => v === 'all' || String(r.line) === v)
+            .map((r) => {
+              const hp = r.hist.filter((h) => h.d && inR(h.d));
+              return {
+                area: areaOf(r.area) || r.area || '',
+                line: r.line || '',
+                buyer: r.buyer || '',
+                style: r.style || '',
+                masuk: r.masuk || '',
+                keluar: r.keluar || '',
+                dely: r.dely || '',
+                qin: r.qin,
+                qout: r.qout,
+                sisa: r.sisa,
+                period: hp.reduce((t, h) => t + h.q, 0),
+                hp,
+                hist: r.hist,
+                done: isDone(r),
+                rusak: r.rusak || '',
+                sulit: r.sulit || '',
+                keep: !rg || (r.masuk && inR(r.masuk)) || hp.length > 0 || (r.masuk && r.masuk < rg[0] && balAt(r, rg[0]) > 0),
+              };
+            })
+            .filter((r) => r.keep)
+            .sort(
+              (a, b) =>
+                AREAS.indexOf(a.area) - AREAS.indexOf(b.area) || lineCmp(a.line, b.line) || String(a.style).localeCompare(String(b.style)),
+            );
+        }
+        async function chkReady() {
+          const D = window.dlDate || { mode: 'all' };
+          if (D.mode === 'one' && !D.d) {
+            alert('Pilih tanggal dulu di kalender, atau pilih Semua hari.');
+            return null;
+          }
+          if (D.mode === 'range' && (!D.from || !D.to || D.to < D.from)) {
+            alert('Pilih tanggal awal dan tanggal akhir dulu di kalender.');
+            return null;
+          }
+          if (state !== 'ok') await load();
+          if (state !== 'ok') {
+            alert('Data Check & Replacement belum berhasil dimuat. Periksa koneksi, lalu coba lagi.');
+            return null;
+          }
+          const d = chkDlRows();
+          if (!d.length) {
+            alert('Tidak ada data Check & Replacement pada pilihan ini.');
+            return null;
+          }
+          return d;
+        }
+        const chkScope = () => {
+          const v = (dq('downloadScope') || {}).value || 'all',
+            rg = dlRg();
+          return (v === 'all' ? 'All Lines' : 'Line ' + v) + (rg ? ' - ' + (rg[0] === rg[1] ? fd(rg[0]) : fd(rg[0]) + ' to ' + fd(rg[1])) : '');
+        };
+        const chkStamp = () => new Date().toISOString().slice(0, 10);
+        const chkStatus = (r) => (r.done ? 'Sudah dikerjakan' : r.qout > 0 ? 'Sebagian' : 'Belum dikerjakan');
+        const sum = (a, k) => a.reduce((t, r) => t + (r[k] || 0), 0);
+        const histTxt = (r) => r.hist.map((h) => (h.d ? fd(h.d) : '–') + ': ' + nf(h.q) + ' pcs').join('; ');
+        async function chkExcel() {
+          const d = await chkReady();
+          if (!d) return;
+          if (!window.ExcelJS) {
+            alert('Komponen Excel belum berhasil dimuat. Periksa koneksi internet, lalu coba lagi.');
+            return;
+          }
+          try {
+            const scope = chkScope(),
+              now = new Date(),
+              rg = dlRg(),
+              wb = new ExcelJS.Workbook();
+            wb.creator = 'Garment Production Tracker';
+            wb.created = now;
+            const ws = wb.addWorksheet('Check & Replacement', {
+              pageSetup: { orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 0, paperSize: 9, margins: { left: 0.4, right: 0.4, top: 0.5, bottom: 0.5, header: 0.3, footer: 0.3 } },
+            });
+            const navy = 'FF0E1B33', band = 'FFD9E6FB', soft = 'FFF3F7FD', amber = 'FFFFF3D6', green = 'FFE3F6EE';
+            const cols = [
+              ['Line', 8, 'c'], ['Buyer', 16, 'l'], ['Style', 26, 'l'], ['Date In Cutting', 15, 'c'], ['Date Out Cutting', 15, 'c'], ['Delivery Date', 15, 'c'],
+              ['Qty Masuk', 11, 'n'], ['Qty Keluar', 11, 'n'],
+            ];
+            if (rg) cols.push(['Keluar Periode Ini', 13, 'n']);
+            cols.push(['Sisa', 10, 'n'], ['Status', 18, 'c'], ['Kerusakan', 26, 'l'], ['Kesulitan', 26, 'l']);
+            const n = cols.length;
+            ws.columns = cols.map((c) => ({ width: c[1] }));
+            const fill = (a) => ({ type: 'pattern', pattern: 'solid', fgColor: { argb: a } });
+            const thin = { style: 'thin', color: { argb: 'FF9AA7B8' } },
+              bd = { top: thin, left: thin, bottom: thin, right: thin };
+            const S = (c, o) => {
+              c.font = { name: 'Arial', size: o.size || 10, bold: !!o.bold, color: { argb: o.color || 'FF0E1B33' } };
+              c.alignment = { vertical: 'middle', horizontal: o.h || 'center', wrapText: true, indent: o.indent || 0 };
+              c.border = bd;
+              if (o.fill) c.fill = fill(o.fill);
+              if (o.num) c.numFmt = '#,##0';
+            };
+            ws.mergeCells(1, 1, 1, n);
+            const t = ws.getCell('A1');
+            t.value = 'CHECK & REPLACEMENT · CUTTING DRESS 1';
+            t.font = { name: 'Arial', bold: true, size: 16, color: { argb: 'FFFFFFFF' } };
+            t.fill = fill(navy);
+            t.alignment = { horizontal: 'center', vertical: 'middle' };
+            ws.getRow(1).height = 34;
+            ws.mergeCells(2, 1, 2, n);
+            const m = ws.getCell('A2');
+            m.value = 'Scope: ' + scope + '  |  ' + d.length + ' data  |  ' + now.toLocaleString('en-GB');
+            m.font = { name: 'Arial', italic: true, size: 10, color: { argb: 'FF687784' } };
+            m.alignment = { horizontal: 'center', vertical: 'middle' };
+            ws.getRow(2).height = 20;
+            let rn = 4;
+            const fields = rg
+              ? ['line', 'buyer', 'style', 'masuk', 'keluar', 'dely', 'qin', 'qout', 'period', 'sisa', 'status', 'rusak', 'sulit']
+              : ['line', 'buyer', 'style', 'masuk', 'keluar', 'dely', 'qin', 'qout', 'sisa', 'status', 'rusak', 'sulit'];
+            AREAS.forEach((A) => {
+              const a = d.filter((r) => r.area === A);
+              if (!a.length) return;
+              ws.mergeCells(rn, 1, rn, n);
+              const tc = ws.getCell(rn, 1);
+              tc.value = A.toUpperCase() + '  ·  ' + a.length + ' data  ·  Sisa ' + nf(sum(a, 'sisa')) + ' pcs';
+              S(tc, { bold: true, size: 12, fill: band, h: 'left', indent: 1 });
+              for (let c = 2; c <= n; c++) ws.getCell(rn, c).border = bd;
+              ws.getRow(rn).height = 26;
+              rn++;
+              cols.forEach((c, i) => {
+                const cell = ws.getCell(rn, i + 1);
+                cell.value = c[0];
+                S(cell, { bold: true, size: 10, color: 'FFFFFFFF', fill: navy });
+              });
+              ws.getRow(rn).height = 24;
+              rn++;
+              a.forEach((r, ri) => {
+                const base = ri % 2 ? soft : null;
+                fields.forEach((f, i) => {
+                  const cell = ws.getCell(rn, i + 1),
+                    k = cols[i][2];
+                  let val = r[f];
+                  if (f === 'masuk' || f === 'keluar' || f === 'dely') val = val ? fd(val) : f === 'keluar' ? 'Not yet' : '–';
+                  if (f === 'status') val = chkStatus(r);
+                  if (f === 'rusak' || f === 'sulit') val = val || '–';
+                  cell.value = val;
+                  let fl = base,
+                    bold = false;
+                  if (f === 'sisa') (fl = r.sisa > 0 ? amber : green), (bold = true);
+                  if (f === 'style') bold = true;
+                  S(cell, { fill: fl, bold, num: k === 'n', h: k === 'l' ? 'left' : 'center', indent: k === 'l' ? 1 : 0 });
+                });
+                ws.getRow(rn).height = 22;
+                rn++;
+              });
+              /* subtotal per area */
+              ws.mergeCells(rn, 1, rn, 6);
+              const sc = ws.getCell(rn, 1);
+              sc.value = 'TOTAL ' + A.toUpperCase();
+              S(sc, { bold: true, fill: 'FFE3EEFF', h: 'right', indent: 1 });
+              for (let c = 2; c <= 6; c++) ws.getCell(rn, c).border = bd;
+              const tv = rg ? [sum(a, 'qin'), sum(a, 'qout'), sum(a, 'period'), sum(a, 'sisa')] : [sum(a, 'qin'), sum(a, 'qout'), sum(a, 'sisa')];
+              tv.forEach((v, i) => {
+                const cell = ws.getCell(rn, 7 + i);
+                cell.value = v;
+                S(cell, { bold: true, size: 11, fill: 'FFE3EEFF', num: true });
+              });
+              for (let c = 7 + tv.length; c <= n; c++) S(ws.getCell(rn, c), { fill: 'FFE3EEFF' });
+              ws.getRow(rn).height = 24;
+              rn += 2;
+            });
+            /* total keseluruhan */
+            ws.mergeCells(rn, 1, rn, 6);
+            const gt = ws.getCell(rn, 1);
+            gt.value = 'TOTAL SEMUA AREA';
+            S(gt, { bold: true, size: 12, color: 'FFFFFFFF', fill: navy, h: 'right', indent: 1 });
+            for (let c = 2; c <= 6; c++) ws.getCell(rn, c).border = bd;
+            const gv = rg ? [sum(d, 'qin'), sum(d, 'qout'), sum(d, 'period'), sum(d, 'sisa')] : [sum(d, 'qin'), sum(d, 'qout'), sum(d, 'sisa')];
+            gv.forEach((v, i) => {
+              const cell = ws.getCell(rn, 7 + i);
+              cell.value = v;
+              S(cell, { bold: true, size: 12, color: 'FFFFFFFF', fill: navy, num: true });
+            });
+            for (let c = 7 + gv.length; c <= n; c++) S(ws.getCell(rn, c), { fill: navy });
+            ws.getRow(rn).height = 28;
+            /* sheet 2: riwayat keluar (tanggal & pcs) */
+            const w2 = wb.addWorksheet('Riwayat Keluar', {
+              pageSetup: { orientation: 'portrait', fitToPage: true, fitToWidth: 1, fitToHeight: 0, paperSize: 9 },
+            });
+            const h2 = ['Area', 'Line', 'Buyer', 'Style', 'Tanggal Keluar', 'Qty (pcs)'];
+            w2.columns = [12, 8, 16, 28, 16, 12].map((width) => ({ width }));
+            w2.mergeCells(1, 1, 1, h2.length);
+            const t2 = w2.getCell('A1');
+            t2.value = 'RIWAYAT KELUAR · CHECK & REPLACEMENT';
+            t2.font = { name: 'Arial', bold: true, size: 14, color: { argb: 'FFFFFFFF' } };
+            t2.fill = fill(navy);
+            t2.alignment = { horizontal: 'center', vertical: 'middle' };
+            w2.getRow(1).height = 30;
+            h2.forEach((h, i) => {
+              const c = w2.getCell(3, i + 1);
+              c.value = h;
+              S(c, { bold: true, color: 'FFFFFFFF', fill: navy });
+            });
+            let r2 = 4;
+            const ev = [];
+            d.forEach((r) => r.hp.forEach((h) => ev.push({ r, h })));
+            ev.sort((x, y) => x.h.d.localeCompare(y.h.d) || AREAS.indexOf(x.r.area) - AREAS.indexOf(y.r.area) || lineCmp(x.r.line, y.r.line));
+            ev.forEach(({ r, h }, i) => {
+              [r.area, r.line, r.buyer || '–', r.style, fd(h.d), h.q].forEach((v, ci) => {
+                const c = w2.getCell(r2, ci + 1);
+                c.value = v;
+                S(c, { fill: i % 2 ? soft : null, num: ci === 5, h: ci === 3 || ci === 2 ? 'left' : 'center' });
+              });
+              r2++;
+            });
+            if (!ev.length) {
+              w2.mergeCells(r2, 1, r2, h2.length);
+              const c = w2.getCell(r2, 1);
+              c.value = 'Belum ada pengeluaran pada pilihan ini.';
+              S(c, { fill: soft });
+            } else {
+              w2.mergeCells(r2, 1, r2, 5);
+              const c = w2.getCell(r2, 1);
+              c.value = 'TOTAL KELUAR';
+              S(c, { bold: true, fill: 'FFE3EEFF', h: 'right', indent: 1 });
+              const c6 = w2.getCell(r2, 6);
+              c6.value = ev.reduce((t, x) => t + x.h.q, 0);
+              S(c6, { bold: true, fill: 'FFE3EEFF', num: true });
+            }
+            const buf = await wb.xlsx.writeBuffer();
+            await saveReportFile(
+              'Check_Replacement_' + scope.replace(/\W+/g, '_') + '_' + chkStamp() + '.xlsx',
+              new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }),
+            );
+            closeDownloadChoice();
+          } catch (err) {
+            console.error(err);
+            alert('Download Excel gagal: ' + ((err && err.message) || err));
+          }
+        }
+        async function chkPdf() {
+          const d = await chkReady();
+          if (!d) return;
+          if (!window.jspdf || !window.jspdf.jsPDF) {
+            alert('Komponen PDF belum berhasil dimuat. Periksa koneksi internet, lalu coba lagi.');
+            return;
+          }
+          try {
+            const X = window.PDFX,
+              doc = X.create('l'),
+              scope = chkScope(),
+              rg = dlRg(),
+              f = (v) => nf(v);
+            let y = X.head(doc, 'LAPORAN PRODUKSI: CHECK & REPLACEMENT', scope, [['Jumlah data', String(d.length)]]);
+            y = X.sub(doc, y, 'A. Ringkasan per Area', X.LH * 6);
+            const H1 = ['Area', 'Jumlah Data', 'Qty Masuk', 'Qty Keluar'].concat(rg ? ['Keluar Periode Ini'] : []).concat(['Sisa']);
+            const rowOf = (name, a) =>
+              [name, String(a.length), f(sum(a, 'qin')), f(sum(a, 'qout'))].concat(rg ? [f(sum(a, 'period'))] : []).concat([f(sum(a, 'sisa'))]);
+            const b1 = AREAS.filter((A) => d.some((r) => r.area === A)).map((A) => rowOf(A, d.filter((r) => r.area === A)));
+            const f1 = [rowOf('TOTAL', d)];
+            y = X.table(doc, y, { head: [H1], body: b1, foot: f1, fs: X.fit(doc, { head: [H1], body: b1, foot: f1 }) });
+            y = X.newPage(doc);
+            y = X.sub(doc, y, 'B. Rincian per Style (urut Area, Line)', X.LH * 6);
+            const H2 = ['Area', 'Line', 'Buyer', 'Style', 'Date In', 'Date Out', 'Delivery', 'Qty Masuk', 'Qty Keluar'].concat(rg ? ['Periode Ini'] : []).concat(['Sisa', 'Status']);
+            const b2 = d.map((r) =>
+              [r.area, X.nz(r.line), X.nz(r.buyer), X.nz(r.style), r.masuk ? fd(r.masuk) : '-', r.keluar ? fd(r.keluar) : 'Not yet', r.dely ? fd(r.dely) : '-', f(r.qin), f(r.qout)]
+                .concat(rg ? [f(r.period)] : [])
+                .concat([f(r.sisa), chkStatus(r)]),
+            );
+            y = X.table(doc, y, { head: [H2], body: b2, fs: X.fit(doc, { head: [H2], body: b2 }) });
+            const ev = [];
+            d.forEach((r) => r.hp.forEach((h) => ev.push({ r, h })));
+            ev.sort((a, b) => a.h.d.localeCompare(b.h.d) || lineCmp(a.r.line, b.r.line));
+            if (ev.length) {
+              y = X.newPage(doc);
+              y = X.sub(doc, y, 'C. Riwayat Keluar (tanggal & pcs)', X.LH * 6);
+              const H3 = ['Tanggal Keluar', 'Area', 'Line', 'Buyer', 'Style', 'Qty (pcs)'];
+              const b3 = ev.map(({ r, h }) => [fd(h.d), r.area, X.nz(r.line), X.nz(r.buyer), X.nz(r.style), f(h.q)]);
+              const f3 = [['TOTAL', '', '', '', '', f(ev.reduce((t, x) => t + x.h.q, 0))]];
+              X.table(doc, y, { head: [H3], body: b3, foot: f3, fs: X.fit(doc, { head: [H3], body: b3, foot: f3 }) });
+            }
+            X.finish(doc);
+            await saveReportFile('Check_Replacement_' + scope.replace(/\W+/g, '_') + '_' + chkStamp() + '.pdf', doc.output('blob'));
+            closeDownloadChoice();
+          } catch (err) {
+            console.error(err);
+            alert('Download PDF gagal: ' + ((err && err.message) || err));
+          }
+        }
+        {
+          const fo = window.fillDownloadScope;
+          window.fillDownloadScope = function () {
+            if (dlType() !== 'chkrep') return fo.apply(this, arguments);
+            const sel = dq('downloadScope'),
+              cur = sel.value,
+              lines = [...new Set(rows.map((r) => String(r.line || '').trim()).filter(Boolean))].sort(lineCmp);
+            sel.innerHTML =
+              '<option value="all">All Lines</option>' + lines.map((l) => `<option value="${e(l)}">Line ${e(l)}</option>`).join('');
+            sel.value = lines.includes(cur) ? cur : 'all';
+          };
+          const x = window.downloadExcelChoice,
+            pf = window.downloadPdfChoice;
+          window.downloadExcelChoice = function () {
+            return dlType() === 'chkrep' ? chkExcel() : x.apply(this, arguments);
+          };
+          window.downloadPdfChoice = function () {
+            return dlType() === 'chkrep' ? chkPdf() : pf.apply(this, arguments);
+          };
+          document.addEventListener('change', async (ev) => {
+            if (ev.target.id === 'downloadType' && ev.target.value === 'chkrep') {
+              if (state !== 'ok') await load();
+              window.fillDownloadScope();
+            }
+          });
+          /* dibuka dari halaman Check & Replacement: otomatis memilih laporan ini */
+          const od = window.downloadReport;
+          if (od)
+            window.downloadReport = async function () {
+              const r = await od.apply(this, arguments);
+              const v = dq('chkRepView');
+              if (v && v.classList.contains('show')) {
+                dq('downloadType').value = 'chkrep';
+                if (state !== 'ok') await load();
+                window.fillDownloadScope();
+                dq('downloadType').dispatchEvent(new Event('change', { bubbles: true }));
+              }
+              return r;
+            };
+        }
+        window.chkRepDlRows = chkDlRows;
         window.chkRepReload = load;
         draw();
       })();
