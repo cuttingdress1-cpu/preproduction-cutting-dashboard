@@ -6434,6 +6434,84 @@ body.dark-mode .cr-pill{color:#ffc266}body.dark-mode .cr-item.ok .cr-pill{color:
 .cr-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .cr-err{color:#e5484d;font-size:13px;min-height:1em}
 .cr-btns{display:flex;justify-content:flex-end;gap:8px}
+
+/* ===== Check & Replacement · form & daftar (v2) ===== */
+.cr-qrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cr-qrow>div{border:1px solid var(--line);border-radius:10px;padding:7px 10px;text-align:center;min-width:0}
+.cr-qrow i{display:block;font-style:normal;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+.cr-qrow b{display:block;margin-top:2px;font-size:16px;font-variant-numeric:tabular-nums}
+.cr-qrow .bal{border-color:rgba(245,165,36,.55);background:rgba(245,165,36,.1)}
+.cr-qrow .zero{border-color:rgba(23,166,115,.45);background:rgba(23,166,115,.1)}
+.cr-box.crx{width:min(100%,640px);max-height:calc(100dvh - 32px);padding:0;gap:0;overflow:hidden;container-type:inline-size;container-name:crx;border-radius:20px;box-shadow:0 24px 60px rgba(5,12,24,.35)}
+.crx-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:18px 22px 14px;border-bottom:1px solid var(--line)}
+.crx-hd h3{margin:0;font-size:19px;line-height:1.25;letter-spacing:-.01em}
+.crx-hd p{margin:3px 0 0;font-size:13px;opacity:.7}
+.crx-close{all:unset;cursor:pointer;flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:22px;line-height:1;border:1px solid var(--line);box-sizing:border-box}
+.crx-close:hover{background:rgba(127,140,160,.12)}
+.crx-body{flex:1;min-height:0;overflow:auto;padding:6px 22px 14px;-webkit-overflow-scrolling:touch}
+.crx-sec{padding:14px 0 4px}
+.crx-sec+.crx-sec{border-top:1px dashed var(--line);margin-top:10px}
+.crx-sec h4{margin:0 0 10px;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--brand,#e87924)}
+.crx-grid2,.crx-grid3{display:grid;gap:12px;margin-top:12px}
+.crx-sec h4+.crx-grid2,.crx-sec h4+.crx-grid3{margin-top:0}
+.crx-grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.crx-grid3{grid-template-columns:repeat(2,minmax(0,1fr))}
+.crx-grid3>:last-child{grid-column:1/-1}
+.crx-notes{grid-template-columns:1fr}
+@container crx (min-width:520px){.crx-grid3{grid-template-columns:repeat(3,minmax(0,1fr))}.crx-grid3>:last-child{grid-column:auto}.crx-notes{grid-template-columns:repeat(2,minmax(0,1fr))}.crx-hd,.crx-body,.crx-ft{padding-left:28px;padding-right:28px}}
+.crx-f{display:flex;flex-direction:column;gap:6px;min-width:0;margin-top:12px}
+.crx-grid2>.crx-f,.crx-grid3>.crx-f,.crx-sec h4+.crx-f{margin-top:0}
+.crx-l{font-size:12px;font-weight:700;opacity:.85}
+.cr-box.crx label.crx-l{display:block}
+.crx-dt:has(.crx-x:not([hidden])) .crx-ico{display:none}
+.crx-l em{color:#e5484d;font-style:normal;margin-left:2px}
+.crx-in{width:100%;box-sizing:border-box;height:46px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:600 15px Inter,system-ui,sans-serif;min-width:0}
+textarea.crx-in{height:auto;min-height:72px;padding:10px 14px;resize:vertical;line-height:1.4}
+.crx-in:focus,.crx-dt:focus-within,.crx-seg button:focus-visible{outline:2px solid var(--brand,#e87924);outline-offset:1px}
+.crx-in.bad,.crx-dt.bad{border-color:#e5484d}
+.crx-in[readonly]{background:rgba(127,140,160,.1)}
+.crx-num{font-variant-numeric:tabular-nums}
+.crx-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border:1px solid var(--line);border-radius:12px;background:rgba(127,140,160,.08)}
+.crx-seg button{all:unset;cursor:pointer;text-align:center;padding:11px 8px;border-radius:9px;font:700 14px Inter,system-ui,sans-serif;opacity:.75;box-sizing:border-box}
+.crx-seg button.on{background:var(--surface);opacity:1;box-shadow:0 1px 4px rgba(5,12,24,.18);color:var(--brand,#e87924)}
+.crx-dt{position:relative;display:flex;align-items:center;gap:8px;height:46px;padding:0 12px 0 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);box-sizing:border-box;min-width:0}
+.crx-dtxt{flex:1;min-width:0;font:600 15px Inter,system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crx-dtxt.ph{opacity:.45;font-weight:500}
+.crx-ico{flex:none;width:18px;height:18px;opacity:.65}
+.crx-dn{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0;margin:0;font-size:16px}
+.crx-x{all:unset;position:relative;z-index:2;cursor:pointer;flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:15px;line-height:1;background:rgba(127,140,160,.18)}
+.crx-x[hidden]{display:none}
+.crx-sisa{display:flex;align-items:center;justify-content:space-between;gap:8px;height:46px;padding:0 14px;border-radius:10px;border:1px solid rgba(245,165,36,.55);background:rgba(245,165,36,.12);font:800 18px Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;box-sizing:border-box}
+.crx-sisa small{font:600 11px Inter,system-ui,sans-serif;opacity:.7}
+.crx-sisa[data-s="zero"]{border-color:rgba(23,166,115,.5);background:rgba(23,166,115,.12);color:#0d7a54}
+.crx-sisa[data-s="neg"]{border-color:#e5484d;background:rgba(229,72,77,.1);color:#e5484d}
+body.dark-mode .crx-sisa[data-s="zero"]{color:#4fd8a4}
+.crx-ft{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:10px;padding:12px 22px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--surface)}
+.crx-ft .cr-err{flex:1 1 100%;min-height:0;order:-1}
+.crx-ft .cr-err:empty{display:none}
+.crx-btn{all:unset;cursor:pointer;box-sizing:border-box;min-width:108px;height:46px;padding:0 20px;border-radius:10px;display:grid;place-items:center;font:800 13px Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line)}
+.crx-btn.pri{background:#0f172a;color:#fff;border-color:#0f172a}
+body.dark-mode .crx-btn.pri{background:var(--brand,#e87924);border-color:var(--brand,#e87924);color:#fff}
+.crx-btn[disabled]{opacity:.6;cursor:wait}
+@media (max-width:520px){.cr-dlg{padding:10px}.cr-box.crx{max-height:calc(100dvh - 20px);border-radius:18px}.crx-hd,.crx-body,.crx-ft{padding-left:16px;padding-right:16px}.crx-in,.crx-dtxt,.crx-dn{font-size:16px}.crx-btn{flex:1}}
+@media (max-height:520px){.cr-box.crx{max-height:100dvh}.cr-dlg{padding:6px}}
+.crm{margin-top:18px;display:flex;flex-direction:column;gap:8px;text-align:left}
+.crm-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-weight:800;font-size:14px;padding:0 2px}
+.crm-h small{font-weight:500;opacity:.65;font-size:12px}
+.crm-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"a t q" "b b b";align-items:center;gap:8px 12px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface)}
+.crm-a{grid-area:a;font:800 10px Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:999px;background:rgba(232,121,36,.14);color:#a8500c}
+.crm-a.w{background:rgba(56,132,255,.14);color:#2a5fc4}
+body.dark-mode .crm-a{color:#ffb77a}body.dark-mode .crm-a.w{color:#9dbdff}
+.crm-t{grid-area:t;min-width:0}
+.crm-t b{display:block;font-size:14px;overflow-wrap:anywhere}
+.crm-t small{display:block;opacity:.65;font-size:12px;margin-top:2px}
+.crm-q{grid-area:q;text-align:right;line-height:1}
+.crm-q b{display:block;font-size:18px;font-variant-numeric:tabular-nums}
+.crm-q small{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.6}
+.crm-b{grid-area:b;display:flex;gap:8px;justify-content:flex-end;border-top:1px solid var(--line);padding-top:8px}
+.crm-b button{all:unset;cursor:pointer;padding:7px 14px;border-radius:8px;border:1px solid var(--line);font:700 12px Inter,system-ui,sans-serif}
+.crm-b button.del{color:#e5484d}
+@media (min-width:560px){.crm-row{grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-areas:"a t q b"}.crm-b{border-top:0;padding-top:0}}
     </style>
 
     <div id="appSplash" aria-hidden="true">
@@ -9052,19 +9130,20 @@ body.dark-mode .cr-pill{color:#ffc266}body.dark-mode .cr-item.ok .cr-pill{color:
           } catch (_) {}
         }
         function viewChkRep() {
-          setHead('Check & Replacement', 'Pilih area yang mengembalikan barang ke cutting', ['← Pilih file', viewFiles]);
+          setHead('Check & Replacement', 'Tambah data baru, atau edit / hapus data yang sudah ada', ['← Pilih file', viewFiles]);
           $('inBody').innerHTML =
             '<div class="in-files">' +
             [
-              ['Sewing', '≋', 'Line, Buyer, Style, tanggal, qty, kerusakan, kesulitan'],
-              ['Washing', '◌', 'Line, Buyer, Style, tanggal, qty, kerusakan, kesulitan'],
+              ['Sewing', '≋', 'Line, Buyer, Style, tanggal, qty masuk/keluar, sisa'],
+              ['Washing', '◌', 'Line, Buyer, Style, tanggal, qty masuk/keluar, sisa'],
             ]
               .map(
                 (m) =>
                   `<button type="button" class="in-file" data-a="${m[0]}"><b>${m[1]}</b><span><strong>${m[0]}</strong><small>${m[2]}</small></span></button>`,
               )
               .join('') +
-            '</div><div style="text-align:center;margin-top:16px"><button type="button" class="in-btn ghost" id="inCrView">Lihat data di Run Production</button></div>';
+            '</div><div id="inCrList" class="crm"></div><div style="text-align:center;margin-top:16px"><button type="button" class="in-btn ghost" id="inCrView">Lihat data di Run Production</button></div>';
+          if (window.chkRepManage) window.chkRepManage();
           document.querySelectorAll('[data-a]').forEach((b) => (b.onclick = () => window.chkRepForm && window.chkRepForm(b.dataset.a)));
           $('inCrView').onclick = () => {
             try {
@@ -12161,12 +12240,13 @@ body.dark-mode .cr-pill{color:#ffc266}body.dark-mode .cr-item.ok .cr-pill{color:
           const d = new Date();
           return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
         };
-        const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+        const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
         const fd = (iso) => {
           const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || '');
           return m ? +m[3] + ' ' + MON[+m[2] - 1] + ' ' + m[1] : '–';
         };
         const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+        const isDone = (r) => !!r.keluar || (r.qin > 0 && r.sisa <= 0);
         const areaOf = (v) => AREAS.find((a) => a.toLowerCase() === String(v || '').trim().toLowerCase()) || '';
         let rows = [],
           state = 'idle',
@@ -12182,7 +12262,11 @@ body.dark-mode .cr-pill{color:#ffc266}body.dark-mode .cr-item.ok .cr-pill{color:
             const r = await fetch(INPUT_API_URL + (INPUT_API_URL.includes('?') ? '&' : '?') + 'data=chkrep&t=' + Date.now());
             const j = await r.json();
             if (!j.ok) throw new Error(j.error || 'Gagal memuat');
-            rows = (j.rows || []).map((x) => Object.assign({}, x, { pcs: +x.pcs || 0 }));
+            rows = (j.rows || []).map((x) => {
+              const qin = +(x.qin != null ? x.qin : x.qtyMasuk != null ? x.qtyMasuk : x.pcs) || 0,
+                qout = +(x.qout != null ? x.qout : x.qtyKeluar != null ? x.qtyKeluar : 0) || 0;
+              return Object.assign({}, x, { pcs: qin, qin, qout, sisa: Math.max(qin - qout, 0) });
+            });
             state = 'ok';
           } catch (er) {
             state = 'error:' + (er.message || er);
@@ -12228,17 +12312,18 @@ body.dark-mode .cr-pill{color:#ffc266}body.dark-mode .cr-item.ok .cr-pill{color:
             const a = list
               .filter((r) => areaOf(r.area) === A)
               .sort((x, y) => (y.masuk || '').localeCompare(x.masuk || '') || y.row - x.row);
-            const tot = a.reduce((s, r) => s + r.pcs, 0),
-              wait = a.filter((r) => !r.keluar).reduce((s, r) => s + r.pcs, 0);
+            const tin = a.reduce((s, r) => s + r.qin, 0),
+              tout = a.reduce((s, r) => s + r.qout, 0),
+              bal = a.reduce((s, r) => s + r.sisa, 0);
             const items = a.length
               ? a
                   .map(
                     (r) =>
-                      `<div class="cr-item ${r.keluar ? 'ok' : 'wait'}"><div class="cr-top"><span class="pc-line">${e(r.line || '–')}</span><div class="cr-ti"><b title="${e(r.style)}">${e(r.style)}</b><small>Buyer · ${e(r.buyer || '–')}</small></div><div class="cr-qty"><b>${nf(r.pcs)}</b><small>pcs</small></div></div><div class="cr-stat"><span class="cr-pill">${r.keluar ? '✓ Sudah dikerjakan' : '● Belum dikerjakan'}</span></div><div class="cr-dates"><div><i>Masuk cutting</i><span>${fd(r.masuk)}</span></div><div><i>Keluar cutting</i><span>${r.keluar ? fd(r.keluar) : 'Belum'}</span></div><div><i>Tgl Dely</i><span>${r.dely ? fd(r.dely) : '–'}</span></div></div><div class="cr-notes"><div><i>Kerusakan</i><span>${e(r.rusak || '–')}</span></div><div><i>Kesulitan</i><span>${e(r.sulit || '–')}</span></div></div><div class="cr-act"><button type="button" class="cr-ic" data-ed="${r.row}" aria-label="Edit">✎ Edit</button><button type="button" class="cr-ic del" data-del="${r.row}" aria-label="Hapus">🗑 Hapus</button></div></div>`,
+                      `<div class="cr-item ${isDone(r) ? 'ok' : 'wait'}"><div class="cr-top"><span class="pc-line">${e(r.line || '–')}</span><div class="cr-ti"><b title="${e(r.style)}">${e(r.style)}</b><small>Buyer · ${e(r.buyer || '–')}</small></div><div class="cr-qty"><b>${nf(r.sisa)}</b><small>sisa</small></div></div><div class="cr-stat"><span class="cr-pill">${isDone(r) ? '✓ Sudah dikerjakan' : '● Belum dikerjakan'}</span></div><div class="cr-qrow"><div><i>Qty Masuk</i><b>${nf(r.qin)}</b></div><div><i>Qty Keluar</i><b>${nf(r.qout)}</b></div><div class="${r.sisa > 0 ? 'bal' : 'zero'}"><i>Sisa</i><b>${nf(r.sisa)}</b></div></div><div class="cr-dates"><div><i>Date In Cutting</i><span>${fd(r.masuk)}</span></div><div><i>Date Out Cutting</i><span>${r.keluar ? fd(r.keluar) : 'Not yet'}</span></div><div><i>Delivery Date</i><span>${r.dely ? fd(r.dely) : '–'}</span></div></div><div class="cr-notes"><div><i>Kerusakan</i><span>${e(r.rusak || '–')}</span></div><div><i>Kesulitan</i><span>${e(r.sulit || '–')}</span></div></div></div>`,
                   )
                   .join('')
               : '<div class="cr-empty">Belum ada data' + (date ? ' pada tanggal ini' : '') + '.</div>';
-            return `<article class="cr-card"><header><h3>${A}</h3></header><div class="cr-tiles"><div><i>Total Data</i><b>${nf(a.length)}</b></div><div><i>Total Pcs</i><b>${nf(tot)}</b></div><div><i>Belum Dikerjakan</i><b>${nf(wait)}</b></div><div><i>Sudah Dikerjakan</i><b>${nf(tot - wait)}</b></div></div><div class="cr-list">${items}</div></article>`;
+            return `<article class="cr-card"><header><h3>${A}</h3></header><div class="cr-tiles"><div><i>Total Data</i><b>${nf(a.length)}</b></div><div><i>Qty Masuk</i><b>${nf(tin)}</b></div><div><i>Qty Keluar</i><b>${nf(tout)}</b></div><div><i>Sisa</i><b>${nf(bal)}</b></div></div><div class="cr-list">${items}</div></article>`;
           }).join('');
         }
         /* ----- dialog ----- */
@@ -12283,19 +12368,102 @@ body.dark-mode .cr-pill{color:#ffc266}body.dark-mode .cr-item.ok .cr-pill{color:
             return [];
           }
         }
+        const ICO =
+          '<svg class="crx-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>';
         function formDlg(area, r) {
           const dv = (v) => (v ? e(v) : '');
-          dlg.innerHTML = `<form class="cr-box" id="crForm"><h3>${r ? 'Edit' : 'Input'} Check &amp; Replacement</h3><label>Area<select class="in-input" id="crArea">${AREAS.map((a) => `<option${a === (r ? areaOf(r.area) : area) ? ' selected' : ''}>${a}</option>`).join('')}</select></label><label>Style<input class="in-input" id="crStyle" list="crStyles" autocomplete="off" required value="${r ? e(r.style) : ''}"></label><datalist id="crStyles">${styles().map((s) => `<option value="${e(s)}">`).join('')}</datalist><div class="cr-two"><label>Line<input class="in-input" id="crLine" autocomplete="off" value="${r ? e(r.line) : ''}"></label><label>Buyer<input class="in-input" id="crBuyer" autocomplete="off" value="${r ? e(r.buyer) : ''}"></label></div><div class="cr-two"><label>Tgl masuk ke cutting<input class="in-input" id="crIn" type="date" required value="${r ? dv(r.masuk) : isoT()}"></label><label>Tgl keluar dari cutting<input class="in-input" id="crOut" type="date" value="${r ? dv(r.keluar) : ''}"></label></div><div class="cr-two"><label>Quantity (pcs)<input class="in-input" id="crPcs" type="number" inputmode="numeric" min="0" step="1" required value="${r ? r.pcs : ''}"></label><label>Tgl Dely<input class="in-input" id="crDely" type="date" value="${r ? dv(r.dely) : ''}"></label></div><label>Kerusakan<input class="in-input" id="crRusak" autocomplete="off" value="${r ? e(r.rusak) : ''}"></label><label>Kesulitan<input class="in-input" id="crSulit" autocomplete="off" value="${r ? e(r.sulit) : ''}"></label><div class="cr-err" id="crErr"></div><div class="cr-btns"><button type="button" class="in-btn ghost" data-x>Batal</button><button class="in-btn primary" id="crSave">Simpan</button></div></form>`;
+          const A0 = r ? areaOf(r.area) || AREAS[0] : area || AREAS[0];
+          const dtf = (id, label, val, req, clr) =>
+            `<div class="crx-f"><label class="crx-l" for="${id}">${label}${req ? '<em>*</em>' : ''}</label><div class="crx-dt" id="${id}W"><span class="crx-dtxt" id="${id}T"></span>${clr ? `<button type="button" class="crx-x" data-clr="${id}" aria-label="Clear date" hidden>×</button>` : ''}${ICO}<input class="crx-dn" type="date" id="${id}" value="${val}"></div></div>`;
+          dlg.innerHTML = `<form class="cr-box crx" id="crForm" novalidate>
+            <header class="crx-hd"><div><h3>${r ? 'Edit' : 'Input'} Check &amp; Replacement</h3><p>Catat barang yang dikembalikan ke cutting</p></div><button type="button" class="crx-close" data-x aria-label="Tutup">×</button></header>
+            <div class="crx-body">
+              <section class="crx-sec"><h4>Informasi</h4>
+                <div class="crx-f"><span class="crx-l">Area</span><div class="crx-seg" role="radiogroup" aria-label="Area">${AREAS.map((a) => `<button type="button" role="radio" aria-checked="${a === A0}" data-area="${a}" class="${a === A0 ? 'on' : ''}">${a}</button>`).join('')}</div><input type="hidden" id="crArea" value="${A0}"></div>
+                <div class="crx-f"><label class="crx-l" for="crStyle">Style<em>*</em></label><input class="crx-in" id="crStyle" list="crStyles" autocomplete="off" value="${r ? e(r.style) : ''}"><datalist id="crStyles">${styles().map((s) => `<option value="${e(s)}">`).join('')}</datalist></div>
+                <div class="crx-grid2"><div class="crx-f"><label class="crx-l" for="crFLine">Line</label><input class="crx-in" id="crFLine" autocomplete="off" value="${r ? e(r.line) : ''}"></div><div class="crx-f"><label class="crx-l" for="crBuyer">Buyer</label><input class="crx-in" id="crBuyer" autocomplete="off" value="${r ? e(r.buyer) : ''}"></div></div>
+              </section>
+              <section class="crx-sec"><h4>Tanggal</h4>
+                <div class="crx-grid3">${dtf('crIn', 'Date In Cutting', r ? dv(r.masuk) : isoT(), true, false)}${dtf('crOut', 'Date Out Cutting', r ? dv(r.keluar) : '', false, true)}${dtf('crDely', 'Delivery Date', r ? dv(r.dely) : '', false, true)}</div>
+              </section>
+              <section class="crx-sec"><h4>Kuantitas</h4>
+                <div class="crx-grid3">
+                  <div class="crx-f"><label class="crx-l" for="crQin">Qty Masuk (pcs)<em>*</em></label><input class="crx-in crx-num" id="crQin" type="number" inputmode="numeric" min="0" step="1" value="${r ? r.qin : ''}"></div>
+                  <div class="crx-f"><label class="crx-l" for="crQout">Qty Keluar (pcs)</label><input class="crx-in crx-num" id="crQout" type="number" inputmode="numeric" min="0" step="1" value="${r && r.qout ? r.qout : ''}"></div>
+                  <div class="crx-f"><span class="crx-l">Sisa (pcs) · otomatis</span><div class="crx-sisa" id="crSisa" data-s="pos" aria-live="polite"><span id="crSisaV">0</span><small id="crSisaH"></small></div></div>
+                </div>
+              </section>
+              <section class="crx-sec"><h4>Catatan</h4>
+                <div class="crx-grid2 crx-notes"><div class="crx-f"><label class="crx-l" for="crRusak">Kerusakan</label><textarea class="crx-in" id="crRusak" rows="2">${r ? e(r.rusak) : ''}</textarea></div><div class="crx-f"><label class="crx-l" for="crSulit">Kesulitan</label><textarea class="crx-in" id="crSulit" rows="2">${r ? e(r.sulit) : ''}</textarea></div></div>
+              </section>
+            </div>
+            <footer class="crx-ft"><div class="cr-err" id="crErr" role="alert"></div><button type="button" class="crx-btn" data-x>Batal</button><button class="crx-btn pri" id="crSave">Simpan</button></footer>
+          </form>`;
           dlg.hidden = false;
-          dlg.querySelector('[data-x]').onclick = close;
+          dlg.querySelectorAll('[data-x]').forEach((b) => (b.onclick = close));
+          dlg.onkeydown = (ev) => {
+            if (ev.key === 'Escape') close();
+          };
+          const body = dlg.querySelector('.crx-body');
+          if (body) body.scrollTop = 0;
+          /* Area (segmented) */
+          dlg.querySelectorAll('[data-area]').forEach((b) => {
+            b.onclick = () => {
+              $('crArea').value = b.dataset.area;
+              dlg.querySelectorAll('[data-area]').forEach((x) => {
+                const on = x === b;
+                x.classList.toggle('on', on);
+                x.setAttribute('aria-checked', on);
+              });
+            };
+          });
+          /* Tanggal: tampil bahasa Inggris (20 Dec 2026), nilai tetap ISO */
+          const dtSync = (id) => {
+            const v = $(id).value,
+              t = $(id + 'T');
+            t.textContent = v ? fd(v) : 'Select date';
+            t.classList.toggle('ph', !v);
+            const x = dlg.querySelector('[data-clr="' + id + '"]');
+            if (x) x.hidden = !v;
+            $(id + 'W').classList.remove('bad');
+          };
+          ['crIn', 'crOut', 'crDely'].forEach((id) => {
+            const i = $(id);
+            ['change', 'input'].forEach((ev) => i.addEventListener(ev, () => dtSync(id)));
+            i.addEventListener('click', () => {
+              try {
+                if (i.showPicker) i.showPicker();
+              } catch (_) {}
+            });
+            dtSync(id);
+          });
+          dlg.querySelectorAll('[data-clr]').forEach((b) => {
+            b.onclick = () => {
+              $(b.dataset.clr).value = '';
+              dtSync(b.dataset.clr);
+            };
+          });
+          /* Sisa otomatis = Qty Masuk − Qty Keluar */
+          const calc = () => {
+            const i = parseInt($('crQin').value, 10) || 0,
+              o = parseInt($('crQout').value, 10) || 0,
+              s = i - o,
+              box = $('crSisa');
+            $('crSisaV').textContent = nf(Math.max(s, 0));
+            box.dataset.s = s < 0 ? 'neg' : s === 0 && i > 0 ? 'zero' : 'pos';
+            $('crSisaH').textContent = s < 0 ? 'Keluar > Masuk' : s === 0 && i > 0 ? 'Selesai' : '';
+            return { i, o, s };
+          };
+          ['crQin', 'crQout'].forEach((id) => $(id).addEventListener('input', () => { calc(); $(id).classList.remove('bad'); }));
+          calc();
           const fill = () => {
             const s = sewInfo($('crStyle').value);
             if (!s) return;
-            if (!$('crLine').dataset.man) $('crLine').value = s.line || '';
+            if (!$('crFLine').dataset.man) $('crFLine').value = s.line || '';
             if (!$('crBuyer').dataset.man) $('crBuyer').value = s.buyer || '';
           };
           /* Line/Buyer: otomatis mengikuti Run in Sewing, kecuali diketik manual (kolom dikosongkan = otomatis lagi) */
-          ['crLine', 'crBuyer'].forEach((id) => {
+          ['crFLine', 'crBuyer'].forEach((id) => {
             const el = $(id);
             if (r && el.value) el.dataset.man = '1';
             el.addEventListener('input', () => {
@@ -12303,22 +12471,41 @@ body.dark-mode .cr-pill{color:#ffc266}body.dark-mode .cr-item.ok .cr-pill{color:
               else delete el.dataset.man;
             });
           });
-          $('crStyle').addEventListener('input', fill);
+          $('crStyle').addEventListener('input', () => { fill(); $('crStyle').classList.remove('bad'); });
           $('crStyle').addEventListener('change', fill);
           $('crStyle').addEventListener('blur', fill);
-          setTimeout(() => $('crStyle').focus(), 50);
+          if (!r) setTimeout(() => $('crStyle').focus({ preventScroll: true }), 80);
+          const fail = (msg, el) => {
+            $('crErr').textContent = msg;
+            if (el) {
+              el.classList.add('bad');
+              if (el.focus) el.focus();
+            }
+            return false;
+          };
           $('crForm').onsubmit = async (ev) => {
             ev.preventDefault();
             fill();
-            const b = $('crSave');
+            const b = $('crSave'),
+              { i, o, s } = calc();
+            $('crErr').textContent = '';
+            if (!$('crStyle').value.trim()) return fail('Style wajib diisi.', $('crStyle'));
+            if (!$('crIn').value) return fail('Date In Cutting wajib diisi.', $('crInW'));
+            if ($('crQin').value === '' || i < 0) return fail('Qty Masuk wajib diisi.', $('crQin'));
+            if (o < 0 || o > i) return fail('Qty Keluar tidak boleh lebih besar dari Qty Masuk.', $('crQout'));
+            if ($('crOut').value && $('crOut').value < $('crIn').value)
+              return fail('Date Out Cutting tidak boleh sebelum Date In Cutting.', $('crOutW'));
             const data = {
               AREA: $('crArea').value,
-              LINE: $('crLine').value.trim(),
+              LINE: $('crFLine').value.trim(),
               BUYER: $('crBuyer').value.trim(),
               STYLE: $('crStyle').value.trim(),
               'MASUK CUTTING': $('crIn').value,
               'KELUAR CUTTING': $('crOut').value,
-              PCS: $('crPcs').value,
+              PCS: String(i),
+              'QTY MASUK': String(i),
+              'QTY KELUAR': String(o),
+              SISA: String(Math.max(s, 0)),
               KERUSAKAN: $('crRusak').value.trim(),
               KESULITAN: $('crSulit').value.trim(),
               DELY: $('crDely').value,
@@ -12357,13 +12544,49 @@ body.dark-mode .cr-pill{color:#ffc266}body.dark-mode .cr-item.ok .cr-pill{color:
             else alert(er.message);
           }
         }
-        $('crCards').addEventListener('click', (ev) => {
-          const t = ev.target.closest('button');
-          if (!t) return;
-          const find = (n) => rows.find((x) => x.row == n);
-          if (t.dataset.ed) need(() => formDlg('', find(t.dataset.ed)));
-          if (t.dataset.del) need(() => del(find(t.dataset.del)));
-        });
+        /* Daftar kelola (Edit/Hapus) hanya tampil di Input Data → Check & Replacement */
+        function drawManage() {
+          const box = $('inCrList');
+          if (!box) return;
+          if (state === 'loading' && !rows.length) {
+            box.innerHTML = '<div class="cr-empty">Memuat data…</div>';
+            return;
+          }
+          if (state.indexOf('error:') === 0) {
+            box.innerHTML = '<div class="cr-empty">' + e(state.slice(6)) + '</div>';
+            return;
+          }
+          const list = rows
+            .slice()
+            .sort((x, y) => (y.masuk || '').localeCompare(x.masuk || '') || y.row - x.row)
+            .slice(0, 60);
+          box.innerHTML =
+            '<div class="crm-h">Data tersimpan<small>Ketuk Edit atau Hapus</small></div>' +
+            (list.length
+              ? list
+                  .map(
+                    (r) =>
+                      `<div class="crm-row"><span class="crm-a ${areaOf(r.area) === 'Washing' ? 'w' : ''}">${e(areaOf(r.area) || r.area || '–')}</span><div class="crm-t"><b>${e(r.style)}</b><small>Line ${e(r.line || '–')} · ${e(r.buyer || '–')} · In ${fd(r.masuk)} · Masuk ${nf(r.qin)} / Keluar ${nf(r.qout)}</small></div><div class="crm-q"><b>${nf(r.sisa)}</b><small>sisa</small></div><div class="crm-b"><button type="button" data-ed="${r.row}">✎ Edit</button><button type="button" class="del" data-del="${r.row}">🗑 Hapus</button></div></div>`,
+                  )
+                  .join('')
+              : '<div class="cr-empty">Belum ada data.</div>');
+          box.onclick = (ev) => {
+            const t = ev.target.closest('button');
+            if (!t) return;
+            const find = (n) => rows.find((x) => x.row == n);
+            if (t.dataset.ed) need(() => formDlg('', find(t.dataset.ed)));
+            if (t.dataset.del) need(() => del(find(t.dataset.del)));
+          };
+        }
+        const baseDraw = draw;
+        draw = function () {
+          baseDraw();
+          drawManage();
+        };
+        window.chkRepManage = function () {
+          drawManage();
+          load();
+        };
         $('crLine').addEventListener('change', draw);
         $('crQ').addEventListener('input', (ev) => {
           q = ev.target.value;
