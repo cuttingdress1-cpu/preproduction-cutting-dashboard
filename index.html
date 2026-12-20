@@ -9412,6 +9412,7 @@ body.dark-mode .crm-a{color:#ffb77a}body.dark-mode .crm-a.w{color:#9dbdff}
           if (n === 'BUYER') return 'order';
           if (n === 'STYLE') return 'style';
           if (file === '4' && n === 'TIS') return 'tis';
+          if (file === '1' && ['PSD', 'PSD DATE', 'TANGGAL PSD'].includes(n)) return 'psd';
           if (['ORDER', 'QTY ORDER', 'ORDER QTY'].includes(n)) return 'orderQty';
           return null;
         };
