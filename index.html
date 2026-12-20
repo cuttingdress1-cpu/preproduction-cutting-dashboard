@@ -3724,7 +3724,7 @@
         font-weight: 800 !important;
         line-height: 1.3 !important;
       }
-      #cutLine {
+      #cutLine,#crLine {
         flex: 1 1 100%;
         min-width: 130px;
         height: 40px;
@@ -3737,16 +3737,16 @@
           600 16px Inter,
           sans-serif;
       }
-      html:not(#_):not(#_) body #cutLine {
+      html:not(#_):not(#_) body #cutLine,html:not(#_):not(#_) body #crLine {
         min-height: 54px !important;
         border-radius: 16px !important;
       }
-      html:not(#_):not(#_) body #cutLine:focus {
+      html:not(#_):not(#_) body #cutLine:focus,html:not(#_):not(#_) body #crLine:focus {
         border-color: var(--brand) !important;
         box-shadow: 0 0 0 4px rgba(9, 209, 199, 0.35);
       }
       @media (min-width: 821px) {
-        #cutLine {
+        #cutLine,#crLine {
           flex: 0 0 220px;
         }
       }
@@ -4800,7 +4800,7 @@
       html:not(#_):not(#_):not(#_):not(#_) body .sew-q,
       html:not(#_):not(#_):not(#_):not(#_) body #sewLine,
       html:not(#_):not(#_):not(#_):not(#_) body #planLine,
-      html:not(#_):not(#_):not(#_):not(#_) body #cutLine,
+      html:not(#_):not(#_):not(#_):not(#_) body #cutLine,html:not(#_):not(#_):not(#_):not(#_) body #crLine,
       html:not(#_):not(#_):not(#_):not(#_) body .dh-in {
         height: 36px !important;
         min-height: 36px !important;
@@ -4817,7 +4817,7 @@
       html:not(#_):not(#_):not(#_):not(#_) body .sew-q:focus,
       html:not(#_):not(#_):not(#_):not(#_) body #sewLine:focus,
       html:not(#_):not(#_):not(#_):not(#_) body #planLine:focus,
-      html:not(#_):not(#_):not(#_):not(#_) body #cutLine:focus,
+      html:not(#_):not(#_):not(#_):not(#_) body #cutLine:focus,html:not(#_):not(#_):not(#_):not(#_) body #crLine:focus,
       html:not(#_):not(#_):not(#_):not(#_) body .in-input:focus,
       html:not(#_):not(#_):not(#_):not(#_) body .dh-in:focus {
         border-color: var(--ink) !important;
@@ -5956,7 +5956,7 @@
         html:not(#_):not(#_):not(#_):not(#_) body .sew-q,
         html:not(#_):not(#_):not(#_):not(#_) body #sewLine,
         html:not(#_):not(#_):not(#_):not(#_) body #planLine,
-        html:not(#_):not(#_):not(#_):not(#_) body #cutLine {
+        html:not(#_):not(#_):not(#_):not(#_) body #cutLine,html:not(#_):not(#_):not(#_):not(#_) body #crLine {
           flex: 1 1 100% !important;
         }
       }
@@ -6061,7 +6061,7 @@
       html:not(#_):not(#_):not(#_):not(#_):not(#_) body .detail-header .btn{font:700 11.5px Inter,sans-serif!important;letter-spacing:.04em!important}
       html:not(#_):not(#_):not(#_):not(#_):not(#_) body .btn,html:not(#_):not(#_):not(#_):not(#_):not(#_) body button.btn{font:700 11.5px Inter,sans-serif!important;letter-spacing:.04em!important;border-radius:10px!important;min-height:40px;transition:background .2s,border-color .2s,color .2s,transform .12s,box-shadow .2s}
       html:not(#_):not(#_):not(#_):not(#_):not(#_) body select{font:600 14.5px Inter,sans-serif!important;border-radius:10px!important}
-      html:not(#_):not(#_):not(#_):not(#_):not(#_) body .sew-q,html:not(#_):not(#_):not(#_):not(#_):not(#_) body #sewLine,html:not(#_):not(#_):not(#_):not(#_):not(#_) body #planLine,html:not(#_):not(#_):not(#_):not(#_):not(#_) body #cutLine,html:not(#_):not(#_):not(#_):not(#_):not(#_) body .dh-in{font:600 15px Inter,sans-serif!important;min-height:46px!important;border-radius:10px!important;transition:border-color .2s,box-shadow .2s}
+      html:not(#_):not(#_):not(#_):not(#_):not(#_) body .sew-q,html:not(#_):not(#_):not(#_):not(#_):not(#_) body #sewLine,html:not(#_):not(#_):not(#_):not(#_):not(#_) body #planLine,html:not(#_):not(#_):not(#_):not(#_):not(#_) body #cutLine,html:not(#_):not(#_):not(#_):not(#_):not(#_) body #crLine,html:not(#_):not(#_):not(#_):not(#_):not(#_) body .dh-in{font:600 15px Inter,sans-serif!important;min-height:46px!important;border-radius:10px!important;transition:border-color .2s,box-shadow .2s}
       html:not(#_):not(#_):not(#_):not(#_):not(#_) body .dh-f button,html:not(#_):not(#_):not(#_):not(#_):not(#_) body .gl-btn,html:not(#_):not(#_):not(#_):not(#_):not(#_) body .dh-all,html:not(#_):not(#_):not(#_):not(#_):not(#_) body .dh-cal,html:not(#_):not(#_):not(#_):not(#_):not(#_) body .dh-today,html:not(#_):not(#_):not(#_):not(#_):not(#_) body .dh-open,html:not(#_):not(#_):not(#_):not(#_):not(#_) body .dh-chip{font:700 11.5px Inter,sans-serif!important;letter-spacing:.04em!important;border-radius:10px!important;min-height:40px;transition:background .2s,border-color .2s,transform .12s}
       html:not(#_):not(#_):not(#_):not(#_):not(#_) body .dh-h,html:not(#_):not(#_):not(#_):not(#_):not(#_) body .dh-dt>strong{font-size:11.5px!important;letter-spacing:.04em!important}
       html:not(#_):not(#_):not(#_):not(#_):not(#_) body .sew-seg button{font:700 11.5px Inter!important;letter-spacing:.04em!important}
@@ -6160,7 +6160,7 @@
       html:not(#_):not(#_):not(#_):not(#_):not(#_) body .linecard:hover,html:not(#_):not(#_):not(#_):not(#_):not(#_) body .kpi.tappable:hover,html:not(#_):not(#_):not(#_):not(#_):not(#_) body .style-monitor-card:hover,html:not(#_):not(#_):not(#_):not(#_):not(#_) body .in-file:hover,html:not(#_):not(#_):not(#_):not(#_):not(#_) body .rt-card:hover{transform:translateY(-2px);box-shadow:var(--sh-2)!important}
       html:not(#_):not(#_):not(#_):not(#_):not(#_) body .btn:hover,html:not(#_):not(#_):not(#_):not(#_):not(#_) body .in-btn:hover,html:not(#_):not(#_):not(#_):not(#_):not(#_) body .dh-f button:hover{box-shadow:var(--sh-1)}
       }
-      html:not(#_):not(#_):not(#_):not(#_):not(#_) body .sew-q:focus,html:not(#_):not(#_):not(#_):not(#_):not(#_) body #sewLine:focus,html:not(#_):not(#_):not(#_):not(#_):not(#_) body #planLine:focus,html:not(#_):not(#_):not(#_):not(#_):not(#_) body #cutLine:focus,html:not(#_):not(#_):not(#_):not(#_):not(#_) body .dh-in:focus,html:not(#_):not(#_):not(#_):not(#_):not(#_) body .in-input:focus,html:not(#_):not(#_):not(#_):not(#_):not(#_) body #globalSearchInput:focus{border-color:var(--tape)!important;box-shadow:0 0 0 3px var(--warn-soft)!important;outline:none!important}
+      html:not(#_):not(#_):not(#_):not(#_):not(#_) body .sew-q:focus,html:not(#_):not(#_):not(#_):not(#_):not(#_) body #sewLine:focus,html:not(#_):not(#_):not(#_):not(#_):not(#_) body #planLine:focus,html:not(#_):not(#_):not(#_):not(#_):not(#_) body #cutLine:focus,html:not(#_):not(#_):not(#_):not(#_):not(#_) body #crLine:focus,html:not(#_):not(#_):not(#_):not(#_):not(#_) body .dh-in:focus,html:not(#_):not(#_):not(#_):not(#_):not(#_) body .in-input:focus,html:not(#_):not(#_):not(#_):not(#_):not(#_) body #globalSearchInput:focus{border-color:var(--tape)!important;box-shadow:0 0 0 3px var(--warn-soft)!important;outline:none!important}
       @media (min-width:821px){
       html:not(#_):not(#_):not(#_):not(#_):not(#_) body .tb-title{font-size:24px!important}
       html:not(#_):not(#_):not(#_):not(#_):not(#_) body .kpi .value{font-size:36px!important}
@@ -6397,19 +6397,31 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_) body .rt{grid-template-columns:repe
 .cr-card{background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:12px;min-width:0}
 .cr-card header{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .cr-card h3{margin:0;font-size:18px}
-.cr-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cr-card{container-type:inline-size;container-name:crcard}
+.cr-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@container crcard (min-width:440px){.cr-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .cr-tiles>div{border:1px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center;min-width:0}
-.cr-tiles i,.cr-kv i{display:block;font-style:normal;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+.cr-tiles i,.cr-dates i,.cr-notes i{display:block;font-style:normal;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.7}
 .cr-tiles b{font-size:20px}
 .cr-list{display:flex;flex-direction:column;gap:8px;max-height:70vh;overflow:auto}
-.cr-item{border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px}
-.cr-top{display:flex;align-items:center;gap:8px;min-width:0}
-.cr-top b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
-.cr-pcs{font-weight:800;white-space:nowrap}
-.cr-kv{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;font-size:13px}
-.cr-kv .w{grid-column:1/-1}
-.cr-kv span{overflow-wrap:anywhere}
-.cr-act{display:flex;gap:6px;justify-content:flex-end}
+.cr-item{position:relative;border:1px solid var(--line);border-left:4px solid #f5a524;border-radius:14px;padding:12px 12px 10px 14px;display:flex;flex-direction:column;gap:10px;background:var(--surface)}
+.cr-item.ok{border-left-color:#17a673}
+.cr-top{display:flex;align-items:center;gap:10px;min-width:0}
+.cr-ti{flex:1;min-width:0}
+.cr-ti b{display:block;font-size:14.5px;line-height:1.3;overflow-wrap:anywhere}
+.cr-ti small{display:block;margin-top:2px;opacity:.7;font-size:12px}
+.cr-qty{text-align:right;line-height:1}
+.cr-qty b{display:block;font-size:22px}
+.cr-qty small{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.65}
+.cr-pill{display:inline-block;padding:3px 10px;border-radius:999px;font:700 11px Inter,system-ui,sans-serif;letter-spacing:.02em;background:rgba(245,165,36,.16);color:#a76400}
+.cr-item.ok .cr-pill{background:rgba(23,166,115,.15);color:#0d7a54}
+body.dark-mode .cr-pill{color:#ffc266}body.dark-mode .cr-item.ok .cr-pill{color:#4fd8a4}
+.cr-dates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:8px 10px;border-radius:10px;background:rgba(127,140,160,.1)}
+.cr-dates span{display:block;margin-top:2px;font-size:13px;font-weight:700}
+.cr-notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cr-notes span{display:block;margin-top:2px;font-size:13px;overflow-wrap:anywhere}
+.cr-act{display:flex;gap:6px;justify-content:flex-end;border-top:1px solid var(--line);padding-top:8px}
+@media (max-width:480px){.cr-dates{grid-template-columns:repeat(2,minmax(0,1fr))}.cr-notes{grid-template-columns:1fr}}
 .cr-ic{all:unset;cursor:pointer;padding:6px 10px;border-radius:8px;border:1px solid var(--line);font:700 11px Inter,system-ui,sans-serif}
 .cr-empty{padding:18px;text-align:center;opacity:.7}
 .cr-date{min-height:40px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--surface);color:inherit;font:inherit}
@@ -6855,7 +6867,9 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_) body .rt{grid-template-columns:repe
           </section>
           <section class="panel detail detail-view" id="chkRepView">
             <div class="sew-tools">
-              <input
+              <select id="crLine" aria-label="Filter line">
+                <option value="all">Semua line</option></select
+              ><input
                 id="crQ"
                 class="sew-q"
                 type="search"
@@ -8770,7 +8784,7 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_) body .rt{grid-template-columns:repe
       /* ===== VERSI APLIKASI =====
    Setiap kali mengubah file ini, ganti angka versi di bawah (misal 2026.12.04-2).
    Pengguna yang sedang membuka aplikasi akan melihat tombol "Versi baru tersedia". */
-      const APP_VERSION = '2026.12.20-8';
+      const APP_VERSION = '2026.12.20-11';
       (function () {
         if ('serviceWorker' in navigator && location.protocol === 'https:') {
           navigator.serviceWorker.register('sw.js').catch(() => {});
@@ -12189,10 +12203,25 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_) body .rt{grid-template-columns:repe
               '<br><small>Pastikan Code.gs versi 13 sudah di-deploy (New version).</small></div>';
             return;
           }
+          const ls = $('crLine');
+          if (ls) {
+            let all = rows.map((r) => r.line);
+            try {
+              all = all.concat(window.getSewRows().map((r) => r.line));
+            } catch (_) {}
+            const lines = [...new Set(all.filter(Boolean))].sort(window.sewCmpLine || undefined);
+            const cur = ls.value || 'all';
+            ls.innerHTML =
+              '<option value="all">Semua line</option>' +
+              lines.map((l) => `<option value="${e(l)}">Line ${e(l)}</option>`).join('');
+            ls.value = lines.includes(cur) ? cur : 'all';
+          }
+          const lf = ls ? ls.value : 'all';
           const qq = norm(q),
             date = window.dayFilter || '';
           const list = rows.filter(
             (r) =>
+              (lf === 'all' || String(r.line) === lf) &&
               (!date || r.masuk === date || r.keluar === date) && (!qq || norm(r.style + r.buyer).includes(qq)),
           );
           box.innerHTML = AREAS.map((A) => {
@@ -12200,16 +12229,16 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_) body .rt{grid-template-columns:repe
               .filter((r) => areaOf(r.area) === A)
               .sort((x, y) => (y.masuk || '').localeCompare(x.masuk || '') || y.row - x.row);
             const tot = a.reduce((s, r) => s + r.pcs, 0),
-              wait = a.filter((r) => !r.keluar).length;
+              wait = a.filter((r) => !r.keluar).reduce((s, r) => s + r.pcs, 0);
             const items = a.length
               ? a
                   .map(
                     (r) =>
-                      `<div class="cr-item"><div class="cr-top"><span class="pc-line">${e(r.line || '–')}</span><b title="${e(r.style)}">${e(r.style)}</b><span class="cr-pcs">${nf(r.pcs)} pcs</span></div><div class="cr-kv"><div><i>Buyer</i><span>${e(r.buyer || '–')}</span></div><div><i>Tgl masuk cutting</i><span>${fd(r.masuk)}</span></div><div><i>Tgl keluar cutting</i><span>${r.keluar ? fd(r.keluar) : 'Belum'}</span></div><div><i>Tgl Dely</i><span>${r.dely ? fd(r.dely) : '–'}</span></div><div class="w"><i>Kerusakan</i><span>${e(r.rusak || '–')}</span></div><div class="w"><i>Kesulitan</i><span>${e(r.sulit || '–')}</span></div></div><div class="cr-act"><button type="button" class="cr-ic" data-ed="${r.row}" aria-label="Edit">✎ Edit</button><button type="button" class="cr-ic del" data-del="${r.row}" aria-label="Hapus">🗑 Hapus</button></div></div>`,
+                      `<div class="cr-item ${r.keluar ? 'ok' : 'wait'}"><div class="cr-top"><span class="pc-line">${e(r.line || '–')}</span><div class="cr-ti"><b title="${e(r.style)}">${e(r.style)}</b><small>Buyer · ${e(r.buyer || '–')}</small></div><div class="cr-qty"><b>${nf(r.pcs)}</b><small>pcs</small></div></div><div class="cr-stat"><span class="cr-pill">${r.keluar ? '✓ Sudah dikerjakan' : '● Belum dikerjakan'}</span></div><div class="cr-dates"><div><i>Masuk cutting</i><span>${fd(r.masuk)}</span></div><div><i>Keluar cutting</i><span>${r.keluar ? fd(r.keluar) : 'Belum'}</span></div><div><i>Tgl Dely</i><span>${r.dely ? fd(r.dely) : '–'}</span></div></div><div class="cr-notes"><div><i>Kerusakan</i><span>${e(r.rusak || '–')}</span></div><div><i>Kesulitan</i><span>${e(r.sulit || '–')}</span></div></div><div class="cr-act"><button type="button" class="cr-ic" data-ed="${r.row}" aria-label="Edit">✎ Edit</button><button type="button" class="cr-ic del" data-del="${r.row}" aria-label="Hapus">🗑 Hapus</button></div></div>`,
                   )
                   .join('')
               : '<div class="cr-empty">Belum ada data' + (date ? ' pada tanggal ini' : '') + '.</div>';
-            return `<article class="cr-card"><header><h3>${A}</h3></header><div class="cr-tiles"><div><i>Data</i><b>${nf(a.length)}</b></div><div><i>Total Pcs</i><b>${nf(tot)}</b></div><div><i>Belum keluar</i><b>${nf(wait)}</b></div></div><div class="cr-list">${items}</div></article>`;
+            return `<article class="cr-card"><header><h3>${A}</h3></header><div class="cr-tiles"><div><i>Total Data</i><b>${nf(a.length)}</b></div><div><i>Total Pcs</i><b>${nf(tot)}</b></div><div><i>Belum Dikerjakan</i><b>${nf(wait)}</b></div><div><i>Sudah Dikerjakan</i><b>${nf(tot - wait)}</b></div></div><div class="cr-list">${items}</div></article>`;
           }).join('');
         }
         /* ----- dialog ----- */
@@ -12335,6 +12364,7 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_) body .rt{grid-template-columns:repe
           if (t.dataset.ed) need(() => formDlg('', find(t.dataset.ed)));
           if (t.dataset.del) need(() => del(find(t.dataset.del)));
         });
+        $('crLine').addEventListener('change', draw);
         $('crQ').addEventListener('input', (ev) => {
           q = ev.target.value;
           draw();
