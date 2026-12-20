@@ -6475,6 +6475,8 @@ body.dark-mode .cr-pill{color:#ffc266}body.dark-mode .cr-item.ok .cr-pill{color:
 .cr-dates{grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:10px 0}
 .cr-dates>div{padding:0 12px;min-width:0}
 .cr-dates>div+div{border-left:1px solid var(--line)}
+.cr-item .cr-dates>div{text-align:center}
+.cr-item .cr-dates i,.cr-item .cr-dates span{text-align:center}
 .cr-dates i{line-height:1.25}
 .cr-dates span{white-space:nowrap;font-size:13px;font-variant-numeric:tabular-nums}
 @media (max-width:480px){.cr-dates>div{padding:0 8px}.cr-dates i{font-size:9px;letter-spacing:.03em;min-height:2.5em}.cr-dates span{font-size:12px}}
@@ -7068,6 +7070,14 @@ body.dark-mode .crm-a{color:#ffb77a}body.dark-mode .crm-a.w{color:#9dbdff}
                 <option value="19">Line 19</option>
                 <option value="20">Line 20</option>
               </select>
+              <div id="dlAreaBox" hidden>
+                <label for="downloadArea" style="font-weight: 700; font-size: 15px; display: block; margin-top: 12px">Area</label>
+                <select id="downloadArea" class="btn" style="width: 100%; padding: 12px">
+                  <option value="Sewing">Sewing</option>
+                  <option value="Washing">Washing</option>
+                  <option value="all">Sewing &amp; Washing</option>
+                </select>
+              </div>
               <div id="dlDateBox" hidden>
                 <label style="font-weight: 700; font-size: 15px; display: block; margin-top: 12px">Tanggal</label>
                 <div class="dl-seg" role="group" aria-label="Pilihan tanggal">
@@ -12853,12 +12863,15 @@ body.dark-mode .crm-a{color:#ffb77a}body.dark-mode .crm-a.w{color:#9dbdff}
         };
         const lineCmp = (a, b) => (window.numCmp ? window.numCmp(a, b) : String(a).localeCompare(String(b), undefined, { numeric: true }));
         /* data yang masuk pilihan: masuk di periode, ada pengeluaran di periode, atau sisa terbawa dari sebelum periode */
+        const dlArea = () => (dq('downloadArea') || {}).value || 'all';
         function chkDlRows() {
           const v = (dq('downloadScope') || {}).value || 'all',
+            ar = dlArea(),
             rg = dlRg(),
             inR = (d) => !rg || (d >= rg[0] && d <= rg[1]);
           return rows
             .filter((r) => v === 'all' || String(r.line) === v)
+            .filter((r) => ar === 'all' || areaOf(r.area) === ar)
             .map((r) => {
               const hp = r.hist.filter((h) => h.d && inR(h.d));
               return {
@@ -12912,7 +12925,8 @@ body.dark-mode .crm-a{color:#ffb77a}body.dark-mode .crm-a.w{color:#9dbdff}
         const chkScope = () => {
           const v = (dq('downloadScope') || {}).value || 'all',
             rg = dlRg();
-          return (v === 'all' ? 'All Lines' : 'Line ' + v) + (rg ? ' - ' + (rg[0] === rg[1] ? fd(rg[0]) : fd(rg[0]) + ' to ' + fd(rg[1])) : '');
+          const ar = dlArea();
+          return (ar === 'all' ? '' : ar + ' - ') + (v === 'all' ? 'All Lines' : 'Line ' + v) + (rg ? ' - ' + (rg[0] === rg[1] ? fd(rg[0]) : fd(rg[0]) + ' to ' + fd(rg[1])) : '');
         };
         const chkStamp = () => new Date().toISOString().slice(0, 10);
         const chkStatus = (r) => (r.done ? 'Sudah dikerjakan' : r.qout > 0 ? 'Sebagian' : 'Belum dikerjakan');
@@ -13143,7 +13157,12 @@ body.dark-mode .crm-a{color:#ffb77a}body.dark-mode .crm-a.w{color:#9dbdff}
         }
         {
           const fo = window.fillDownloadScope;
+          const areaBox = () => {
+            const b = dq('dlAreaBox');
+            if (b) b.hidden = dlType() !== 'chkrep';
+          };
           window.fillDownloadScope = function () {
+            areaBox();
             if (dlType() !== 'chkrep') return fo.apply(this, arguments);
             const sel = dq('downloadScope'),
               cur = sel.value,
@@ -13174,6 +13193,7 @@ body.dark-mode .crm-a{color:#ffb77a}body.dark-mode .crm-a.w{color:#9dbdff}
               const v = dq('chkRepView');
               if (v && v.classList.contains('show')) {
                 dq('downloadType').value = 'chkrep';
+                if (dq('downloadArea')) dq('downloadArea').value = AREAS.includes(tab) ? tab : 'Sewing';
                 if (state !== 'ok') await load();
                 window.fillDownloadScope();
                 dq('downloadType').dispatchEvent(new Event('change', { bubbles: true }));
