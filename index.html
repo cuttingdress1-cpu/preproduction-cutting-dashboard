@@ -30,7 +30,10 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Cutting Dress 1" />
   <script id="device-boot">(function(){try{var d=document.documentElement,w=window.innerWidth,m=null;try{m=new URLSearchParams(location.search).get('view')||localStorage.getItem('cd1DeviceMode')}catch(e){}var ok=/^(phone|tablet|laptop|tv)$/.test(m||'');var tv=/SmartTV|SMART-TV|Tizen|Web0S|WebOS|HbbTV|NetCast|AFTM|AFTT|AFTS|AFTB|BRAVIA|GoogleTV|Android TV|CrKey|Roku|VIDAA|AppleTV|Philips|Hisense/i.test(navigator.userAgent);var v=ok?m:tv?'tv':w<600?'phone':w<1024?'tablet':w>=2200?'tv':'laptop';d.setAttribute('data-device',v);if(v==='tv')d.style.setProperty('--tv-zoom',Math.max(1,Math.min(3,Math.round(w/1400*20)/20)))}catch(e){}})();</script>
-</head>
+<style>
+      .style-card-remarks span { white-space: pre-wrap; overflow-wrap: anywhere; }
+    </style>
+  </head>
   <body>
     <style id="app-style">
 
@@ -7301,7 +7304,7 @@ body.dark-mode .crm-a{color:#ffb77a}body.dark-mode .crm-a.w{color:#9dbdff}
               );
             }
             function isYes(v) {
-              return /^(yes|true|1|✓)$/i.test(String(v ?? '').trim());
+              return /^(sudah|yes|true|1|✓)$/i.test(String(v ?? '').trim());
             }
             function dateVal(v) {
               if (v instanceof Date) return isNaN(v) ? null : new Date(v.getFullYear(), v.getMonth(), v.getDate());
@@ -9515,6 +9518,68 @@ body.dark-mode .crm-a{color:#ffb77a}body.dark-mode .crm-a.w{color:#9dbdff}
           );
           return o;
         };
+        /* ----- File 1: kalender, To Cut SUDAH/BELUM, Remarks multi-baris ----- */
+        const CAL_COLS = /^(NEST ?PILOT( RELEASE)?|PILOT RELEASE|(LOADING|LOAD|SEWING|WASHING|PPM|PILOT|NEST ?BULK) (PLAN|ACTUAL))$/;
+        const toISO = (v) => {
+          const s = String(v ?? '').trim();
+          const iso = (y, m, d) => y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+          let m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+          if (m) return iso(m[1], m[2], m[3]);
+          m = s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/);
+          if (m) return iso(m[3], m[2], m[1]);
+          m = s.match(/^(\d{1,2})[\s\/.-]+([A-Za-z]{3,})\.?(?:[\s\/.,-]+(\d{2,4}))?$/);
+          if (!m) return '';
+          const map = { jan: 1, feb: 2, mar: 3, apr: 4, mei: 5, may: 5, jun: 6, jul: 7, agu: 8, ags: 8, aug: 8, sep: 9, okt: 10, oct: 10, nov: 11, des: 12, dec: 12 };
+          const mo = map[m[2].slice(0, 3).toLowerCase()];
+          if (!mo) return '';
+          let y = m[3] ? +m[3] : 0;
+          if (y && y < 100) y += 2000;
+          if (!y) {
+            const now = new Date();
+            y = [-1, 0, 1]
+              .map((k) => now.getFullYear() + k)
+              .sort((a, b) => Math.abs(new Date(a, mo - 1, +m[1]) - now) - Math.abs(new Date(b, mo - 1, +m[1]) - now))[0];
+          }
+          return iso(y, mo, m[1]);
+        };
+        function monField(i, nm, val, cls) {
+          const label = `<label for="f${i}">${e(data.headers[i])}</label>`;
+          if (CAL_COLS.test(nm))
+            return `<div class="${cls}">${label}<input class="in-input" id="f${i}" data-i="${i}" data-cal="1" value="${e(val)}" readonly placeholder="📅 Pilih tanggal"></div>`;
+          if (nm === 'TO CUT') {
+            const raw = String(val ?? '').trim();
+            const cur = /^(sudah|yes|true|1|✓)$/i.test(raw) ? 'SUDAH' : /^(belum|no|false|0)$/i.test(raw) ? 'BELUM' : raw;
+            const opts = [...new Set(['', 'SUDAH', 'BELUM', cur])];
+            return `<div class="${cls}">${label}<select class="in-input" id="f${i}" data-i="${i}" data-orig="${e(cur)}">${opts.map((o) => `<option value="${e(o)}"${o === cur ? ' selected' : ''}>${o ? e(o) : '— Pilih —'}</option>`).join('')}</select></div>`;
+          }
+          if (nm === 'REMARKS' || nm === 'REMARK')
+            return `<div class="full">${label}<textarea class="in-input" id="f${i}" data-i="${i}" rows="5" style="resize:vertical;min-height:120px;height:auto !important;padding:12px 14px !important;line-height:1.45" placeholder="Tulis catatan, tekan Enter untuk baris baru">${e(val)}</textarea></div>`;
+          return '';
+        }
+        function bindCalendars() {
+          $('inForm')
+            .querySelectorAll('input[data-cal]')
+            .forEach((inp) => {
+              const open = () =>
+                window.pickDate({
+                  sel: toISO(inp.value) || todayStr(),
+                  extra: [
+                    ['today', 'Hari ini'],
+                    ['all', 'Kosongkan'],
+                  ],
+                  onPick: (d) => (inp.value = dLbl(d)),
+                  onAll: () => (inp.value = ''),
+                });
+              inp.style.cursor = 'pointer';
+              inp.onclick = open;
+              inp.onkeydown = (ev) => {
+                if (ev.key === 'Enter' || ev.key === ' ') {
+                  ev.preventDefault();
+                  open();
+                }
+              };
+            });
+        }
         function openForm(r) {
           if (file === '2') return openCutForm(r);
           editing = r;
@@ -9549,6 +9614,8 @@ body.dark-mode .crm-a{color:#ffb77a}body.dark-mode .crm-a.w{color:#9dbdff}
                   /QTY|QUANTITY|PCS|ORDER|TIS|JUMLAH|TOTAL|SISA|MASUK|KELUAR|PRODUKSI|OUTPUT|TO CUT|BALANCE/i.test(h) &&
                   filled.length > 0 &&
                   filled.every((x) => /^-?[\d.,]+$/.test(String(x.values[i]).trim()));
+                const special = file === '1' && !auto ? monField(i, nm, val, `${wide.trim()}`) : '';
+                if (special) return special;
                 return `<div class="${wide.trim()}"><label for="f${i}">${e(h)}${lockd ? ' <span class="auto">· 🔒 terkunci</span>' : auto ? ' <span class="auto">· otomatis</span>' : pf && pf !== 'style' ? ' <span class="auto">· dari Line Plan</span>' : ''}</label><input class="in-input" id="f${i}" data-i="${i}" ${lockd ? 'data-locked="1"' : ''} value="${e(val)}" ${auto ? 'readonly tabindex="-1"' : ''} ${pf === 'style' ? 'data-sp="1" autocomplete="off"' : pf ? 'data-pf="' + pf + '" readonly tabindex="-1"' : ''} ${numeric ? 'inputmode="decimal"' : ''} ${nm === 'LINE' && !pf ? 'list="inLines"' : ''} placeholder="${pf === 'style' ? 'Pilih style dari Line Plan' : pf ? 'Terisi otomatis dari Line Plan' : auto ? (lockd ? '' : 'Dihitung otomatis') : e(sample ? 'contoh: ' + sample : '')}"></div>`;
               })
               .join('') + `<datalist id="inLines">${lines.map((l) => `<option value="${e(l)}">`).join('')}</datalist>`;
@@ -9564,6 +9631,7 @@ body.dark-mode .crm-a{color:#ffb77a}body.dark-mode .crm-a.w{color:#9dbdff}
                   }),
               );
           }
+          bindCalendars();
           $('inSheet').hidden = false;
           setTimeout(() => {
             const f = $('inForm').querySelector('input:not([readonly])');
@@ -9582,11 +9650,12 @@ body.dark-mode .crm-a{color:#ffb77a}body.dark-mode .crm-a.w{color:#9dbdff}
           const out = {};
           let changed = 0;
           $('inForm')
-            .querySelectorAll('input[data-i]')
+            .querySelectorAll('input[data-i], select[data-i], textarea[data-i]')
             .forEach((inp) => {
               const i = +inp.dataset.i;
               if (data.formulaCols[i] || inp.dataset.locked) return;
               const v = inp.value.trim();
+              if (editing && inp.dataset.orig !== undefined && v === inp.dataset.orig) return;
               if (!editing || v !== String(editing.values[i]).trim()) {
                 out[data.headers[i]] = v;
                 changed++;
