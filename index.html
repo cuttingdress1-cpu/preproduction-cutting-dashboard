@@ -7133,7 +7133,9 @@ body.dark-mode .crm-a{color:#ffb77a}body.dark-mode .crm-a.w{color:#9dbdff}
                 <option value="sewing">Run in Sewing</option>
                 <option value="cutting">Run in Cutting</option>
                 <option value="chkrep">Check &amp; Replacement</option>
-                <option value="plan">Line Plan</option></select
+                <option value="plan">Line Plan</option>
+                <option value="rpotong">Rencana Potong</option>
+                <option value="rloading">Rencana Loading</option></select
               ><label for="downloadScope" style="font-weight: 700; font-size: 15px">Lines to download</label
               ><select id="downloadScope" class="btn" style="width: 100%; padding: 12px">
                 <option value="all">All Lines</option>
@@ -12218,6 +12220,271 @@ body.dark-mode .crm-a{color:#ffb77a}body.dark-mode .crm-a.w{color:#9dbdff}
       })();
     </script>
 
+    <script id="download-plancut-js">
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const KIND = { rpotong: 'potong', rloading: 'loading' };
+  const NAME = { rpotong: 'Rencana Potong', rloading: 'Rencana Loading' };
+  const NUMK = ['plan', 'act', 'diff'];
+  const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+  const type = () => ($('downloadType') || {}).value;
+  const isPC = () => Object.prototype.hasOwnProperty.call(KIND, type());
+  const P = () => window.planCutDl;
+  const pad = (n) => String(n).padStart(2, '0');
+  const stamp = () => new Date().toISOString().slice(0, 10);
+  const todayS = () => {
+    const d = new Date();
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  };
+  const dtxt = (d) => {
+    const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || '');
+    return m ? +m[3] + ' ' + MON[+m[2] - 1] + ' ' + m[1] : '-';
+  };
+  const dval = (d) => {
+    const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || '');
+    return m ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])) : '';
+  };
+  const sum = (a, k) => a.reduce((t, r) => t + (r[k] || 0), 0);
+  const colsFor = (t) =>
+    t === 'rpotong'
+      ? [['Tanggal', 'date'], ['Line', 'line'], ['Buyer', 'buyer'], ['Style', 'style'], ['Rencana', 'plan'], ['Realisasi', 'act'], ['Selisih', 'diff'], ['Status', 'status']]
+      : [['Tanggal', 'date'], ['Line', 'line'], ['Buyer', 'buyer'], ['Style', 'style'], ['Lot', 'lot'], ['Rencana', 'plan'], ['Realisasi', 'act'], ['Selisih', 'diff'], ['Status', 'status']];
+
+  /* data terpilih: sesuai Line dan tanggal (semua hari / satu hari / rentang) */
+  async function ready() {
+    const p = P();
+    if (!p) {
+      alert('Data Plan Cutting belum tersedia di aplikasi ini.');
+      return null;
+    }
+    try {
+      if (window.planEnsure) await window.planEnsure();
+    } catch (_) {}
+    if ((await p.ensure()) !== 'ok') {
+      alert('Data Plan Cutting (File 7) belum berhasil dimuat. Periksa koneksi, lalu coba lagi.');
+      return null;
+    }
+    const t = type(),
+      kind = KIND[t],
+      v = $('downloadScope').value || 'all';
+    let list = p
+      .rows()
+      .filter(
+        (r) =>
+          r.jenis === kind &&
+          (v === 'all' || String(p.info(r).line || '').trim() === String(v).trim()) &&
+          (!window.dlDateHas || window.dlDateHas(r.date || '')),
+      );
+    list = kind === 'potong' ? p.sortPotong(list) : p.groupLoading(list).flatMap((g) => g.items);
+    if (!list.length) {
+      alert('Tidak ada ' + NAME[t] + ' pada pilihan Line dan tanggal ini.');
+      return null;
+    }
+    const today = todayS();
+    return list.map((r) => {
+      const inf = p.info(r),
+        a = p.actual(r);
+      return {
+        date: r.date,
+        line: inf.line || '',
+        buyer: inf.buyer || '',
+        style: r.style,
+        lot: r.lot || '',
+        plan: r.qty,
+        act: a,
+        diff: a - r.qty,
+        status: r.qty > 0 && a >= r.qty ? 'Selesai' : r.date < today ? 'Lewat' : r.date === today ? 'Hari ini' : 'Akan datang',
+      };
+    });
+  }
+
+  async function pcExcel() {
+    const data = await ready();
+    if (!data) return;
+    if (!window.ExcelJS) {
+      alert('Komponen Excel belum berhasil dimuat. Periksa koneksi internet, lalu coba lagi.');
+      return;
+    }
+    try {
+      const t = type(),
+        name = NAME[t],
+        COLS = colsFor(t),
+        n = COLS.length,
+        scope = downloadScopeLabel(),
+        now = new Date(),
+        wb = new ExcelJS.Workbook();
+      wb.creator = 'Garment Production Tracker';
+      wb.created = now;
+      const ws = wb.addWorksheet(name, {
+        pageSetup: { orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 0, paperSize: 9 },
+      });
+      const navy = 'FF0E1B33',
+        grey = 'FFF3F7FD',
+        NF = '#,##0;[Red]-#,##0;0';
+      ws.columns = COLS.map(([h, k]) => ({
+        key: k,
+        width: k === 'style' ? 34 : k === 'buyer' ? 18 : k === 'date' ? 14 : k === 'status' ? 13 : k === 'line' || k === 'lot' ? 9 : 13,
+      }));
+      ws.mergeCells(1, 1, 1, n);
+      const tt = ws.getCell('A1');
+      tt.value = name.toUpperCase() + ' · CUTTING DRESS 1';
+      tt.font = { name: 'Arial', bold: true, size: 15, color: { argb: 'FFFFFFFF' } };
+      tt.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: navy } };
+      tt.alignment = { horizontal: 'center', vertical: 'middle' };
+      ws.getRow(1).height = 30;
+      ws.mergeCells(2, 1, 2, n);
+      const mm = ws.getCell('A2');
+      mm.value =
+        'Cakupan: ' + scope + '  |  ' + data.length + (t === 'rpotong' ? ' rencana' : ' lot') + '  |  Generated: ' + now.toLocaleString('id-ID');
+      mm.font = { name: 'Arial', italic: true, size: 9, color: { argb: 'FF687784' } };
+      mm.alignment = { horizontal: 'center' };
+      const hr = ws.getRow(4);
+      COLS.forEach(([h], i) => {
+        const c = hr.getCell(i + 1);
+        c.value = h;
+        c.font = { name: 'Arial', bold: true, size: 10, color: { argb: 'FFFFFFFF' } };
+        c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: navy } };
+        c.alignment = { horizontal: 'center', vertical: 'middle', wrapText: true };
+      });
+      hr.height = 28;
+      const idx = (k) => COLS.findIndex((c) => c[1] === k) + 1,
+        L = (k) => ws.getColumn(idx(k)).letter,
+        first = 5,
+        last = first + data.length - 1;
+      data.forEach((r, j) => {
+        const rn = first + j,
+          row = ws.getRow(rn);
+        COLS.forEach(([h, k], i) => {
+          const c = row.getCell(i + 1);
+          if (k === 'date') {
+            c.value = dval(r.date) || '';
+            c.numFmt = 'd mmm yyyy';
+          } else if (k === 'diff') {
+            c.value = { formula: `${L('act')}${rn}-${L('plan')}${rn}`, result: r.diff };
+            c.numFmt = NF;
+          } else {
+            c.value = r[k] === undefined || r[k] === null ? '' : r[k];
+            if (NUMK.includes(k)) c.numFmt = NF;
+          }
+          c.font = { name: 'Arial', size: 10, bold: k === 'style' || k === 'line' };
+          c.alignment = { vertical: 'middle', horizontal: 'center', wrapText: true };
+          if (j % 2) c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: grey } };
+        });
+      });
+      const tr = ws.getRow(last + 1);
+      tr.getCell(1).value = 'TOTAL';
+      tr.getCell(idx('style')).value = data.length + (t === 'rpotong' ? ' rencana' : ' lot');
+      NUMK.forEach((k) => {
+        const c = tr.getCell(idx(k));
+        c.value = { formula: `SUM(${L(k)}${first}:${L(k)}${last})`, result: sum(data, k) };
+        c.numFmt = NF;
+      });
+      COLS.forEach((x, i) => {
+        const c = tr.getCell(i + 1);
+        c.font = { name: 'Arial', bold: true, size: 10 };
+        c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFE6ECF5' } };
+        c.border = { top: { style: 'thin', color: { argb: navy } } };
+        c.alignment = { horizontal: 'center', vertical: 'middle' };
+      });
+      ws.views = [{ state: 'frozen', xSplit: 4, ySplit: 4 }];
+      ws.autoFilter = { from: { row: 4, column: 1 }, to: { row: 4, column: n } };
+      const buf = await wb.xlsx.writeBuffer();
+      await saveReportFile(
+        name.replace(/\s+/g, '_') + '_' + scope.replace(/\W+/g, '_') + '_' + stamp() + '.xlsx',
+        new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }),
+      );
+      closeDownloadChoice();
+    } catch (err) {
+      console.error(err);
+      alert('Download Excel gagal: ' + ((err && err.message) || err));
+    }
+  }
+
+  async function pcPdf() {
+    const data = await ready();
+    if (!data) return;
+    if (!window.jspdf || !window.jspdf.jsPDF) {
+      alert('Komponen PDF belum berhasil dimuat. Periksa koneksi internet, lalu coba lagi.');
+      return;
+    }
+    try {
+      const t = type(),
+        name = NAME[t],
+        COLS = colsFor(t),
+        X = window.PDFX,
+        doc = X.create('l'),
+        scope = downloadScopeLabel(),
+        f = (v) => (v === null || v === undefined ? '-' : Number(v).toLocaleString('id-ID')),
+        sg = (v) => (v > 0 ? '+' : '') + f(v);
+      let y = X.head(doc, 'LAPORAN PRODUKSI: ' + name.toUpperCase(), scope);
+      y = X.sub(doc, y, 'A. Ringkasan');
+      const sh = t === 'rpotong' ? ['Jumlah Rencana'] : ['Jumlah Style', 'Jumlah Lot'],
+        sb = t === 'rpotong' ? [f(data.length)] : [f(new Set(data.map((r) => r.style)).size), f(data.length)];
+      y = X.table(doc, y, {
+        head: [sh.concat(['Total Rencana', 'Total Realisasi', 'Selisih'])],
+        body: [sb.concat([f(sum(data, 'plan')), f(sum(data, 'act')), sg(sum(data, 'diff'))])],
+      });
+      y = X.sub(doc, y + 8, 'B. Rincian ' + name, X.LH * 6);
+      const val = (r, k) => (k === 'date' ? dtxt(r.date) : k === 'diff' ? sg(r.diff) : NUMK.includes(k) ? f(r[k]) : X.nz(r[k])),
+        ph = [COLS.map((c) => c[0])],
+        pb = data.map((r) => COLS.map(([h, k]) => val(r, k))),
+        pf = [
+          COLS.map(([h, k]) =>
+            k === 'date' ? 'TOTAL' : k === 'style' ? data.length + (t === 'rpotong' ? ' rencana' : ' lot') : k === 'diff' ? sg(sum(data, 'diff')) : NUMK.includes(k) ? f(sum(data, k)) : '',
+          ),
+        ];
+      X.table(doc, y, { head: ph, body: pb, foot: pf, fs: X.fit(doc, { head: ph, body: pb, foot: pf }) });
+      X.finish(doc);
+      await saveReportFile(
+        name.replace(/\s+/g, '_') + '_' + scope.replace(/\W+/g, '_') + '_' + stamp() + '.pdf',
+        doc.output('blob'),
+      );
+      closeDownloadChoice();
+    } catch (err) {
+      console.error(err);
+      alert('Download PDF gagal: ' + ((err && err.message) || err));
+    }
+  }
+
+  /* daftar Line sesuai data rencana */
+  const fo = window.fillDownloadScope;
+  window.fillDownloadScope = function () {
+    if (!isPC() || !P()) return fo.apply(this, arguments);
+    const kind = KIND[type()],
+      sel = $('downloadScope'),
+      cur = sel.value,
+      lines = [
+        ...new Set(
+          P()
+            .rows()
+            .filter((r) => r.jenis === kind)
+            .map((r) => String(P().info(r).line || '').trim())
+            .filter(Boolean),
+        ),
+      ].sort(window.sewCmpLine);
+    sel.innerHTML =
+      '<option value="all">All Lines</option>' +
+      lines.map((l) => `<option value="${l.replace(/"/g, '&quot;')}">Line ${l}</option>`).join('');
+    sel.value = lines.includes(cur) ? cur : 'all';
+  };
+  document.addEventListener('change', async (ev) => {
+    if (ev.target.id === 'downloadType' && isPC()) {
+      try {
+        if (window.planEnsure) await window.planEnsure();
+      } catch (_) {}
+      try {
+        if (P()) await P().ensure();
+      } catch (_) {}
+      fillDownloadScope();
+    }
+  });
+  const x = window.downloadExcelChoice,
+    p = window.downloadPdfChoice;
+  window.downloadExcelChoice = () => (isPC() ? pcExcel() : x());
+  window.downloadPdfChoice = () => (isPC() ? pcPdf() : p());
+})();
+    </script>
+
     <script id="dl-date-js">
       (function () {
         const $ = (id) => document.getElementById(id);
@@ -12247,7 +12514,7 @@ body.dark-mode .crm-a{color:#ffb77a}body.dark-mode .crm-a.w{color:#9dbdff}
         window.dlDate = { mode: 'all', d: '', from: '', to: '' };
         const appliesType = () => {
           const t = ($('downloadType') || {}).value;
-          return t === 'sewing' || t === 'cutting' || t === 'chkrep';
+          return t === 'sewing' || t === 'cutting' || t === 'chkrep' || t === 'rpotong' || t === 'rloading';
         };
         /* apakah tanggal d termasuk pilihan unduhan */
         window.dlDateHas = function (d) {
@@ -12261,6 +12528,12 @@ body.dark-mode .crm-a{color:#ffb77a}body.dark-mode .crm-a.w{color:#9dbdff}
         function marks() {
           const s = new Set();
           try {
+            const ty = ($('downloadType') || {}).value;
+            if (ty === 'rpotong' || ty === 'rloading') {
+              const kd = ty === 'rpotong' ? 'potong' : 'loading';
+              window.planCutDl.rows().forEach((r) => r.jenis === kd && r.date && s.add(r.date));
+              return s;
+            }
             window.cutTotals.forEach((o) => o.lots.forEach((l) => l.d && s.add(l.d)));
             window.prodTotals.forEach((o) => o.days.forEach((v, d) => d && s.add(d)));
           } catch (_) {}
@@ -14335,6 +14608,18 @@ body.dark-mode .crm-a{color:#ffb77a}body.dark-mode .crm-a.w{color:#9dbdff}
       }
     };
   }
+
+  window.planCutDl = {
+    rows: () => rows,
+    ensure: async () => {
+      if (state !== 'ok') await load();
+      return state;
+    },
+    info: (r) => infoOf(r),
+    actual: (r) => actual(r),
+    sortPotong: (l) => sortPotong(l),
+    groupLoading: (l) => groupLoading(l),
+  };
 
   /* muat sejak aplikasi dibuka dan ikut refresh otomatis */
   const oR = window.refreshData;
