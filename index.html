@@ -6537,6 +6537,29 @@ body.dark-mode .cr-pill{color:#ffc266}body.dark-mode .cr-item.ok .cr-pill{color:
 .pcut-grp{display:block}.pcut-gh b{display:block;word-break:break-word}.pcut-gh small{display:block;opacity:.7;margin:2px 0 6px}
 .pcut-lr2{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding:7px 0 0;margin-top:7px}
 .pcut-lr2 small{display:block;opacity:.7;margin-top:2px}
+/* rencana / realisasi / selisih: tengah dan proporsional (3 kolom sama lebar) */
+.pcut-q{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:center;justify-items:center;width:100%}
+.pcut-q>span{display:flex;flex-direction:column;align-items:center;gap:1px;white-space:nowrap;min-width:0}
+.pcut-sec>summary{grid-template-columns:24px minmax(0,1fr) 24px}
+.pcut-sec>summary .pcut-t{grid-column:2;text-align:center;display:block}
+.pcut-sec>summary .pcut-q{grid-column:2;margin-top:4px}
+.pcut-sec>summary .pcut-chev{grid-column:3;grid-row:1/3;justify-self:end}
+.pcut-i .pcut-s,.pcut-i .pcut-m,.pcut-i .pcut-h{text-align:center}
+.pcut-i .pcut-h{justify-content:center;gap:10px}
+.pcut-lot .pcut-h{justify-content:center;gap:10px}
+/* Status Plan Cutting sejajar dengan kartu Total (layar lebar), isi 2 kolom sama lebar */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body #cutView .cc.cc-plan{grid-column:span 2!important;align-self:stretch!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body #cutView .cc.cc-total{align-self:stretch!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="phone"] body #cutView .cc.cc-plan{grid-column:auto!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body #cutView .cc-plan .pcut-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important;align-items:start!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)[data-device="phone"] body #cutView .cc-plan .pcut-grid{grid-template-columns:minmax(0,1fr)!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body #cutView .cc-plan .pcut-q{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;text-align:center!important;justify-items:center!important;width:100%!important;margin-top:6px!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body #cutView .cc-plan .pcut-q>span{display:flex!important;flex-direction:column!important;align-items:center!important;white-space:nowrap!important;min-width:0!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body #cutView .cc-plan .pcut-sec>summary{display:grid!important;grid-template-columns:24px minmax(0,1fr) 24px!important;align-items:center!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body #cutView .cc-plan .pcut-sec>summary .pcut-t{grid-column:2!important;text-align:center!important;display:block!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body #cutView .cc-plan .pcut-sec>summary .pcut-t small{display:block!important;margin:2px 0 0!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body #cutView .cc-plan .pcut-sec>summary .pcut-q{grid-column:2!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body #cutView .cc-plan .pcut-sec>summary .pcut-chev{grid-column:3!important;grid-row:1/3!important;justify-self:end!important}
 
 
 .cr-dates i{line-height:1.25}
@@ -9516,11 +9539,14 @@ body.dark-mode .crm-a{color:#ffb77a}body.dark-mode .crm-a.w{color:#9dbdff}
                       /^\d{1,2}[\/-]\d{1,2}([\/-]\d{2,4})?$/.test(String(x.values[i]).trim()) ||
                       /^\d{1,2}\.\d{1,2}\.\d{2,4}$/.test(String(x.values[i]).trim()),
                   );
+                /* keyboard angka hanya untuk kolom jumlah yang jelas; kolom kosong atau tidak dikenal memakai keyboard biasa */
+                const filled = data.rows.filter((x) => String(x.values[i]).trim() !== '');
                 const numeric =
                   !auto &&
                   !dateish &&
-                  data.rows.length &&
-                  data.rows.filter((x) => x.values[i]).every((x) => /^-?[\d.,]+$/.test(x.values[i]));
+                  /QTY|QUANTITY|PCS|ORDER|TIS|JUMLAH|TOTAL|SISA|MASUK|KELUAR|PRODUKSI|OUTPUT|TO CUT|BALANCE/i.test(h) &&
+                  filled.length > 0 &&
+                  filled.every((x) => /^-?[\d.,]+$/.test(String(x.values[i]).trim()));
                 return `<div class="${wide.trim()}"><label for="f${i}">${e(h)}${lockd ? ' <span class="auto">· 🔒 terkunci</span>' : auto ? ' <span class="auto">· otomatis</span>' : pf && pf !== 'style' ? ' <span class="auto">· dari Line Plan</span>' : ''}</label><input class="in-input" id="f${i}" data-i="${i}" ${lockd ? 'data-locked="1"' : ''} value="${e(val)}" ${auto ? 'readonly tabindex="-1"' : ''} ${pf === 'style' ? 'data-sp="1" autocomplete="off"' : pf ? 'data-pf="' + pf + '" readonly tabindex="-1"' : ''} ${numeric ? 'inputmode="decimal"' : ''} ${nm === 'LINE' && !pf ? 'list="inLines"' : ''} placeholder="${pf === 'style' ? 'Pilih style dari Line Plan' : pf ? 'Terisi otomatis dari Line Plan' : auto ? (lockd ? '' : 'Dihitung otomatis') : e(sample ? 'contoh: ' + sample : '')}"></div>`;
               })
               .join('') + `<datalist id="inLines">${lines.map((l) => `<option value="${e(l)}">`).join('')}</datalist>`;
