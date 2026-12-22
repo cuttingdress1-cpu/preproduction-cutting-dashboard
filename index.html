@@ -7664,10 +7664,10 @@ body.dark-mode .crm-a{color:#ffb77a}body.dark-mode .crm-a.w{color:#9dbdff}
             }
             function drawDetail(n) {
               let d = records.filter((r) => r.line === n);
-              const key = (v) => String(v ?? '').trim().replace(/\s+/g, ' ').toUpperCase();
+              const key = (v) => String(v ?? '').replace(/\s+/g, '').toUpperCase();
               const plan = window.getPlanRows ? window.getPlanRows() : [];
               const pos = (r) => {
-                let i = plan.findIndex((p) => key(p.style) === key(r.style) && key(p.line).replace(/^LINE ?/, '') === key(r.line));
+                let i = plan.findIndex((p) => key(p.style) === key(r.style) && key(p.line).replace(/^LINE/, '') === key(r.line));
                 if (i < 0) i = plan.findIndex((p) => key(p.style) === key(r.style));
                 return i < 0 ? 1e9 : i;
               };
@@ -9501,7 +9501,7 @@ body.dark-mode .crm-a{color:#ffb77a}body.dark-mode .crm-a.w{color:#9dbdff}
             if (!b) return;
             const r = planList()[+b.dataset.i];
             if (!r) return;
-            inp.value = r.style;
+            inp.value = String(r.style).replace(/\s*[\r\n]+\s*/g, ' ').trim();
             box.hidden = true;
             onPick(r);
           });
@@ -9688,7 +9688,7 @@ body.dark-mode .crm-a{color:#ffb77a}body.dark-mode .crm-a.w{color:#9dbdff}
           if ((file === '1' || file === '4') && planList().length) {
             const iS2 = col('STYLE'),
               sv = iS2 >= 0 ? String(out[data.headers[iS2]] ?? '').trim() : '';
-            if (sv && !planList().some((r) => N(r.style) === N(sv))) {
+            if (sv && !planList().some((r) => N(r.style).replace(/ /g, '') === N(sv).replace(/ /g, ''))) {
               toast('Pilih STYLE dari daftar Line Plan', true);
               return;
             }
