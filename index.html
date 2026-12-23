@@ -19637,7 +19637,8 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_) body #runTabs [data-t="cl"] {
       $("inBody").appendChild(box);
     } else $("clOv").appendChild(box);
     $("clOv").hidden = edit;
-    show("<p class='cl-load' role='status'>Memuat Cutting List…</p>");
+    /* mode input data tidak menampilkan tulisan memuat */
+    show(edit ? "" : "<p class='cl-load' role='status'>Memuat Cutting List…</p>");
     try {
       pw = edit ? pass : "";
       list = await api({ action: "list" });
@@ -20049,9 +20050,6 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_) body #runTabs [data-t="cl"] {
 #downloadChoice.is-cl #downloadScope {
   display: none !important;
 }
-#downloadChoice:not(.is-cl) #dlClImg {
-  display: none !important;
-}
 #dlClBox label {
   font-weight: 700;
   font-size: 15px;
@@ -20300,111 +20298,6 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_) body #runTabs [data-t="cl"] {
       alert("Download PDF gagal: " + ((err && err.message) || err));
     }
   }
-
-  function drawImage(list) {
-    const S = 2,
-      pad = 24,
-      labelW = 130,
-      colW = 90,
-      rowH = 34;
-    const cols = Math.max(...list.map((x) => x.sizes.length)) + 1;
-    const W = Math.max(760, pad * 2 + labelW + cols * colW);
-    const height = (x) => 66 + (x.lots.length + 3) * rowH + 28;
-    const H = pad + list.reduce((a, x) => a + height(x), 0);
-    const cv = document.createElement("canvas");
-    cv.width = W * S;
-    cv.height = H * S;
-    const g = cv.getContext("2d");
-    g.scale(S, S);
-    g.fillStyle = "#fff";
-    g.fillRect(0, 0, W, H);
-    g.textBaseline = "middle";
-    const text = (t, x, y, font, color, align, max) => {
-      g.font = font + "px Inter, Arial, sans-serif";
-      g.fillStyle = color || "#1f2937";
-      g.textAlign = align || "left";
-      g.fillText(String(t), x, y, max);
-    };
-    let y = pad;
-    for (const x of list) {
-      text("CUTTING LIST", pad, y + 10, "800 20", "#c2610c");
-      text(info(x), pad, y + 42, "500 14", "#1f2937", "left", W - pad * 2);
-      y += 66;
-      const row = (label, v, bg, color, bal) => {
-        const cells = [label, ...v];
-        let cx = pad;
-        cells.forEach((c, i) => {
-          const w = i ? colW : labelW;
-          g.fillStyle = bg;
-          g.fillRect(cx, y, w, rowH);
-          g.strokeStyle = "#cbd5e1";
-          g.strokeRect(cx, y, w, rowH);
-          const bold = bal || !i || i === cells.length - 1 || color ? "700 " : "500 ";
-          const ink = bal && i && c < 0 ? "#c81e1e" : color;
-          text(
-            c,
-            i ? cx + w / 2 : cx + 10,
-            y + rowH / 2,
-            bold + "14",
-            ink,
-            i ? "center" : "left",
-            w - 12,
-          );
-          cx += w;
-        });
-        y += rowH;
-      };
-      const total = (v) => [...v, v.reduce((a, b) => a + b, 0)];
-      const q = x.sizes.map((z) => +z[1] || 0);
-      row("Size", [...x.sizes.map((z) => z[0]), "Total Qty"], "#e87924", "#fff");
-      row("Qty", total(q), "#fff");
-      x.lots.forEach((l) => row("Lot " + l.no, total(x.sizes.map((z) => +l.q[z[0]] || 0)), "#fff"));
-      const bal = x.sizes.map((z, i) => x.lots.reduce((a, l) => a + (+l.q[z[0]] || 0), 0) - q[i]);
-      row("Balance", total(bal), "#eef2f7", null, true);
-      y += 28;
-    }
-    return cv;
-  }
-
-  async function image() {
-    const list = await ready();
-    if (!list) return;
-    /* gambar yang terlalu tinggi gagal dibuat di HP, jadi dibagi per halaman */
-    const pages = [[]];
-    let h = 0;
-    for (const x of list) {
-      const need = 94 + (x.lots.length + 3) * 34;
-      if (h && h + need > 3000) {
-        pages.push([]);
-        h = 0;
-      }
-      pages[pages.length - 1].push(x);
-      h += need;
-    }
-    for (const [i, page] of pages.entries()) {
-      const blob = await new Promise((res) => drawImage(page).toBlob(res, "image/png"));
-      if (!blob) return alert("Gambar gagal dibuat. Pilih satu style atau satu PO.");
-      const url = URL.createObjectURL(blob);
-      const name = fileName(list, "png").replace(
-        /\.png$/,
-        pages.length > 1 ? ` (${i + 1}).png` : ".png",
-      );
-      const a = Object.assign(document.createElement("a"), { href: url, download: name });
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 4000);
-    }
-    closeDownloadChoice();
-  }
-
-  const imgBtn = document.createElement("button");
-  imgBtn.type = "button";
-  imgBtn.className = "btn";
-  imgBtn.id = "dlClImg";
-  imgBtn.textContent = "🖼 Download Gambar";
-  imgBtn.onclick = image;
-  $("downloadChoice").querySelector(".btn.cancel").before(imgBtn);
 
   const xOrig = window.downloadExcelChoice;
   const pOrig = window.downloadPdfChoice;
