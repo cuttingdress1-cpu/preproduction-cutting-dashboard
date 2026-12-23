@@ -9256,6 +9256,38 @@ body.dark-mode .crm-a{color:#ffb77a}body.dark-mode .crm-a.w{color:#9dbdff}
             if (i) i.focus();
           }, 50);
         }
+        window.__clCfg = () => ({ url: INPUT_API_URL, device: DEVICE });
+        window.__clHead = (t, sub, label, fn) => setHead(t, sub, [label, fn]);
+        window.__clFiles = () => viewFiles();
+        window.__clLogin = (check) => {
+          setHead('Cutting List', 'Masukkan password file ini', ['← Pilih file', viewFiles]);
+          $('inBody').innerHTML = `<form class="in-card" id="inLogin"><div class="in-lock">🔒</div><h3>Password Cutting List</h3><p>Untuk menambah, mengubah, dan menghapus data file ini.</p><div class="in-pw"><input class="in-input" type="password" id="inPw" placeholder="Password" autocomplete="current-password" required><button type="button" class="in-eye" id="inEye" aria-label="Tampilkan password" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M4 4l16 16"/></svg></button></div><button class="in-btn primary" id="inGo">Masuk</button><div class="in-err" id="inErr"></div></form>`;
+          $('inLogin').onsubmit = async (ev) => {
+            ev.preventDefault();
+            const b = $('inGo');
+            b.disabled = true;
+            b.textContent = 'Memeriksa…';
+            try {
+              const done = await check($('inPw').value);
+              viewFiles();
+              done();
+            } catch (er) {
+              $('inErr').textContent = er.message;
+              b.disabled = false;
+              b.textContent = 'Masuk';
+            }
+          };
+          const eye = $('inEye');
+          eye.onclick = () => {
+            const i = $('inPw'),
+              show = i.type === 'password';
+            i.type = show ? 'text' : 'password';
+            eye.setAttribute('aria-pressed', String(show));
+            eye.setAttribute('aria-label', show ? 'Sembunyikan password' : 'Tampilkan password');
+            i.focus();
+          };
+          setTimeout(() => $('inPw') && $('inPw').focus(), 50);
+        };
         function viewFiles() {
           file = null;
           data = null;
@@ -11204,6 +11236,8 @@ body.dark-mode .crm-a{color:#ffb77a}body.dark-mode .crm-a.w{color:#9dbdff}
           cutTime = new Date().toLocaleTimeString('id-ID');
           refreshAll();
         };
+        window.getCutRows = () => cutRows.slice();
+        window.cutEnsure = async () => { if (!cutRows.length) await load(); };
         async function load() {
           const base = (typeof INPUT_API_URL !== 'undefined' && INPUT_API_URL) || '';
           if (!base) {
@@ -14913,6 +14947,333 @@ body.dark-mode .crm-a{color:#ffb77a}body.dark-mode .crm-a.w{color:#9dbdff}
   window.addEventListener('pageshow', function () { go(false); });
   window.addEventListener('focus', function () { go(false); });
   window.addEventListener('online', function () { go(true); });
+})();
+</script>
+<style>
+#clOv{position:fixed;inset:0;z-index:9000;overflow:auto;background:#eef2f7;color:#0f172a;padding:calc(14px + env(safe-area-inset-top,0px)) 14px 90px;font-family:Inter,system-ui,sans-serif}
+#clOv[hidden]{display:none}:is(#clOv,#inBody #clB) .w{max-width:760px;margin:auto}
+:is(#clOv,#inBody #clB) .c{display:block;width:100%;box-sizing:border-box;background:#fff;color:inherit;border:1px solid #cbd5e1;border-radius:14px;padding:14px;margin:10px 0;text-align:left;font:inherit}
+:is(#clOv,#inBody #clB) button.b,.cl-open{border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#0f172a;padding:11px 14px;font:700 14px Inter,sans-serif;margin:4px 4px 4px 0}
+:is(#clOv,#inBody #clB) h2{background:#fff;border:1px solid #cbd5e1;border-left:8px solid #d97706;border-radius:16px;padding:16px;margin:8px 0 12px;font-size:19px;text-transform:uppercase;letter-spacing:.04em}
+:is(#clOv,#inBody #clB) button.p{background:#0f172a;color:#fff}
+:is(#clOv,#inBody #clB) input,:is(#clOv,#inBody #clB) select{width:100%;box-sizing:border-box;padding:11px;margin:4px 0 10px;border:1px solid #cbd5e1;border-radius:10px;font:600 15px Inter,sans-serif;background:#fff;color:#0f172a}
+:is(#clOv,#inBody #clB) .r{display:flex;gap:8px}:is(#clOv,#inBody #clB) table{border-collapse:collapse;width:100%;background:#fff}
+:is(#clOv,#inBody #clB) td,:is(#clOv,#inBody #clB) th{border:1px solid #94a3b8;padding:8px;text-align:center;white-space:nowrap}
+.cl-open{display:block;width:100%;margin:0 0 10px}
+html:not(#_):not(#_):not(#_):not(#_):not(#_) body #runTabs [data-t="cl"]{grid-column:1/-1!important;flex:1 0 100%!important;width:100%!important}
+</style>
+<style>
+#clOv{background:#e2e8f0}
+:is(#clOv,#inBody #clB) .hero{background:#fff;border:1px solid #cbd5e1;border-left:8px solid #d97706;border-radius:16px;padding:14px 16px;margin:0 0 14px;box-shadow:0 2px 8px rgba(15,23,42,.06)}
+:is(#clOv,#inBody #clB) .hero h2{all:unset;display:block;font:800 18px/1.4 Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase;overflow-wrap:anywhere;margin-top:10px}
+:is(#clOv,#inBody #clB) .hero small{display:block;color:#d97706;font:700 12px/1.5 Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+:is(#clOv,#inBody #clB) .hero,:is(#clOv,#inBody #clB) .hero h2,:is(#clOv,#inBody #clB) .hero small{text-align:left !important}
+:is(#clOv,#inBody #clB) .back{display:table;margin:0;background:#fff;color:#0f172a;border:1px solid #cbd5e1;border-radius:10px;padding:8px 14px;font:700 13px Inter,sans-serif}
+:is(#clOv,#inBody #clB) .c{position:relative;border-radius:14px;padding:16px 40px 16px 16px;box-shadow:0 2px 8px rgba(15,23,42,.06);line-height:1.6}
+:is(#clOv,#inBody #clB) .c small{color:#475569;font-weight:700}
+:is(#clOv,#inBody #clB) .chip{display:inline-block;margin:8px 6px 0 0;padding:4px 12px;border-radius:99px;border:1px solid #cbd5e1;background:#f8fafc;font:700 12px Inter,sans-serif}
+:is(#clOv,#inBody #clB) .go{position:absolute;right:16px;top:50%;transform:translateY(-50%);font:400 28px serif;color:#475569}
+:is(#clOv,#inBody #clB) table{box-shadow:0 2px 8px rgba(15,23,42,.06)}
+:is(#clOv,#inBody #clB) td,:is(#clOv,#inBody #clB) th{border-color:#cbd5e1;padding:11px 6px}
+:is(#clOv,#inBody #clB) th{background:#f8fafc;color:#475569;font-size:13px;text-transform:uppercase}
+:is(#clOv,#inBody #clB) tr:last-child:not(:first-child) td{font-weight:800;background:#f8fafc}
+:is(#clOv,#inBody #clB) .in-card{background:#fff;border:1px solid #cbd5e1;border-radius:14px;padding:24px 18px;text-align:center}
+:is(#clOv,#inBody #clB) .in-lock{margin:0 auto 12px}
+#clOv .hero h2,#clOv .hero small{text-align:left !important}
+:is(#clOv,#inBody #clB) .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+:is(#clOv,#inBody #clB) .nm{display:block;font-weight:800;font-size:16px;line-height:1.4;overflow-wrap:anywhere}
+:is(#clOv,#inBody #clB) .sub{display:block;color:#64748b;font-size:12px;font-weight:600;margin-top:2px}
+:is(#clOv,#inBody #clB) .tag{flex:none;background:#fff7ed;color:#c2660a;border-radius:8px;padding:3px 10px;font-weight:800;font-size:12px}
+:is(#clOv,#inBody #clB) .kv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+:is(#clOv,#inBody #clB) .c>.kv:only-child{margin:0}
+:is(#clOv,#inBody #clB) .kv>span{display:block;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:8px 10px}
+:is(#clOv,#inBody #clB) .k{display:block;color:#64748b;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+:is(#clOv,#inBody #clB) .v{display:block;font-size:17px;font-weight:800}
+:is(#clOv,#inBody #clB) .neg{color:#dc2626}:is(#clOv,#inBody #clB) .pos{color:#059669}
+:is(#clOv,#inBody #clB) .tb{overflow:auto;border-radius:12px}
+#clOv button.c,#clOv .c,#inBody #clB .c{padding:16px !important}
+:is(#clOv,#inBody #clB) .kv{grid-template-columns:1fr !important;gap:0 !important;border-top:1px solid #e2e8f0}
+:is(#clOv,#inBody #clB) .c>.kv:only-child{border-top:0}
+:is(#clOv,#inBody #clB) .kv>span{display:flex !important;justify-content:space-between !important;align-items:center;background:none !important;border:0 !important;border-bottom:1px solid #e2e8f0 !important;border-radius:0 !important;padding:9px 0 !important}
+:is(#clOv,#inBody #clB) .kv>span:last-child{border-bottom:0 !important;padding-bottom:0 !important}
+:is(#clOv,#inBody #clB) .k{font-size:12px !important}
+:is(#clOv,#inBody #clB) .v{text-align:right !important;font-variant-numeric:tabular-nums}
+:is(#clOv,#inBody #clB) .info{display:flex;justify-content:space-between;gap:14px;padding:6px 0}
+:is(#clOv,#inBody #clB) .info .nm{text-align:right !important;font-size:14px}
+:is(#clOv,#inBody #clB) table{table-layout:fixed;width:100% !important}
+:is(#clOv,#inBody #clB) td,:is(#clOv,#inBody #clB) th{white-space:normal !important;overflow-wrap:anywhere;padding:11px 3px !important;text-align:center !important}
+:is(#clOv,#inBody #clB) .tb+p{text-align:justify !important}
+:is(#clOv,#inBody #clB) .kv{grid-template-columns:repeat(3,1fr) !important;gap:8px !important;padding-top:10px}
+:is(#clOv,#inBody #clB) .c>.kv:only-child{padding-top:0}
+:is(#clOv,#inBody #clB) .kv>span{flex-direction:column !important;align-items:center !important;border:0 !important;padding:0 !important;text-align:center !important}
+:is(#clOv,#inBody #clB) .info{flex-direction:row !important;justify-content:space-between !important;align-items:center !important;gap:14px}
+:is(#clOv,#inBody #clB) .info .sub{text-align:left !important;margin:0}
+:is(#clOv,#inBody #clB) .info .nm{text-align:right !important}
+:is(#clOv,#inBody #clB) .kv>span,:is(#clOv,#inBody #clB) .kv>span>span{align-items:center !important;text-align:center !important;width:100%}
+:is(#clOv,#inBody #clB) .kv{grid-template-columns:repeat(3,minmax(0,1fr)) !important}
+:is(#clOv,#inBody #clB) .c.ib{padding:4px 16px !important;border-radius:12px}
+:is(#clOv,#inBody #clB) .ib .info{align-items:baseline !important;padding:11px 0 !important;margin:0 !important}
+:is(#clOv,#inBody #clB) .ib .info+.info{border-top:1px solid #e2e8f0}
+:is(#clOv,#inBody #clB) .ib .sub{flex:none;font-size:11px !important;font-weight:700;letter-spacing:.06em;text-transform:uppercase;line-height:1.5}
+:is(#clOv,#inBody #clB) .ib .nm{min-width:0;font-size:14px !important;line-height:1.5;margin:0 !important}
+:is(#clOv,#inBody #clB) .ib .info{justify-content:flex-start !important;gap:12px}
+:is(#clOv,#inBody #clB) .ib .info .sub{width:56px}
+:is(#clOv,#inBody #clB) .ib .info .nm{text-align:left !important}
+</style>
+<div id="clOv" hidden><div class="w" id="clB"></div></div>
+<script>
+(() => {
+  const nama = (x) => (x.type === 'PO' ? 'PO ' + x.po : x.type + (x.po ? ' ' + x.po : ''));
+  const $ = (i) => document.getElementById(i);
+  const e = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
+  const one = (s) => String(s ?? '').replace(/\s+/g, ' ').trim();
+  const num = (v) => Number(String(v ?? '').replace(/[^\d-]/g, '')) || 0;
+  let list = [], canEdit = false, pw = '';
+  const box = $('clB'); /* dipindah ke halaman Input Data saat mode input */
+  /* Data Cutting List ada di Apps Script dashboard (File 8) */
+  async function api(b) {
+    const c = window.__clCfg();
+    const r = b.action === 'list'
+      ? await fetch(c.url + '?data=cutlist&t=' + Date.now())
+      : await fetch(c.url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ ...b, file: '8', password: pw, device: c.device }) });
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.error || 'Gagal');
+    if ((b.action === 'list' && !j.rows) || j.error === 'File tidak dikenal') throw new Error('Apps Script belum diperbarui');
+    return j.rows;
+  }
+  const show = (h) => { box.innerHTML = h; $('clOv').scrollTop = 0; };
+  const plain = (h) => { const t = document.createElement('textarea'); t.innerHTML = h; return t.value; };
+  const on = (sel, fn) => box.querySelectorAll(sel).forEach((b) => (b.onclick = () => fn(b)));
+  const head = (t, sub) => {
+    if (!canEdit) return `<div class="hero" style="background:#fff !important;border:1px solid #cbd5e1 !important;border-left:8px solid #d97706 !important;border-radius:16px !important;text-align:left !important;display:flex !important;flex-direction:row !important;align-items:flex-end !important;gap:12px;padding:14px 14px 14px 16px !important;border-left-width:5px !important;border-radius:12px !important"><div style="min-width:0;flex:1 1 auto"><div style="display:block !important;font:800 18px/1.3 Inter,sans-serif !important;color:#0f172a !important;letter-spacing:.04em !important;text-transform:uppercase !important;overflow-wrap:anywhere !important;text-align:left !important">${t}</div><div style="display:block !important;margin-top:3px !important;font:700 11px/1.5 Inter,sans-serif !important;color:#d97706 !important;letter-spacing:.04em !important;text-transform:uppercase !important;text-align:left !important">${/Cutting List/.test(t) ? 'PO, size, lot, dan balance' : 'Cutting List'}</div></div><button type="button" class="back" data-back style="flex:none !important;width:auto !important;min-height:0 !important;margin:0 !important;padding:6px 10px !important;font-size:11px !important;white-space:nowrap;line-height:1.2 !important;background:#fff !important;border:1px solid #cbd5e1 !important;border-radius:8px !important">← Kembali</button></div>`;
+    const root = t === 'Cutting List';
+    window.__clHead(plain(t), sub || 'Cutting List', root ? '← Pilih file' : '← Kembali', () => (box.querySelector('[data-back]') ? box.querySelector('[data-back]').click() : close()));
+    return '<button type="button" data-back hidden></button>';
+  };
+  const nk = (v) => String(v ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+  async function open(edit, pass) {
+    canEdit = edit;
+    if (edit) { $('inBody').innerHTML = ''; $('inBody').appendChild(box); }
+    else $('clOv').appendChild(box);
+    $('clOv').hidden = edit;
+    show('<p>Memuat Cutting List…</p>');
+    try {
+      pw = edit ? pass : '';
+      show('<p>Memuat Cutting List…</p>');
+      list = await api({ action: 'list' });
+      styles();
+    } catch (x) {
+      show(head('Cutting List') + `<p>Gagal memuat: ${e(x.message)}</p>`);
+      on('[data-back]', close);
+    }
+  }
+  const close = () => { $('clOv').hidden = true; if (canEdit) { pw = ''; window.__clFiles(); } };
+  const login = () =>
+    window.__clLogin(async (v) => {
+      pw = v;
+      await api({ action: 'login' });
+      return () => open(true, v);
+    });
+  /* Mode input: susunan sama dengan halaman Run in Cutting */
+  function inputList(q = '') {
+    const keys = [...new Set(list.map((x) => x.style))];
+    const tot = (x) => x.sizes.reduce((a, s) => a + s[1], 0);
+    show(head('Cutting List', `${keys.length} style · ${list.length} PO`) +
+      `<div class="in-bar"><input class="in-input" id="clQ" type="search" placeholder="Cari style atau PO…" value="${e(q)}"><button type="button" class="in-btn" data-reload title="Muat ulang">↻</button><button type="button" class="in-btn" data-kunci title="Kunci file ini">🔒</button><button type="button" class="in-btn primary" data-new style="flex:1">＋ Tambah PO</button></div>
+      <div class="cl-help">Pilih style → ketuk PO untuk melihat atau mengubah, atau tambah PO baru.</div>
+      <div class="cl-list">${keys.map((k, i) => {
+        const p = list.filter((x) => x.style === k);
+        return `<details class="cl-st" data-i="${i}"><summary><span class="cl-n"><strong>${e(k)}</strong><small>${p.length} PO</small></span><span class="cl-t"><i>Qty Order <b>${e(p[0].orderQty)}</b></i><i>To Cut <b>${p.reduce((a, x) => a + tot(x), 0)}</b></i></span></summary><div class="cl-body">${p.map((x) => `<button type="button" class="cl-lot" data-id="${e(x.id)}"><span class="cl-lh"><b>${e(nama(x))} · ${tot(x)} pcs</b><u>Buka ›</u></span></button>`).join('')}</div></details>`;
+      }).join('') || '<div class="in-empty">Belum ada data. Tekan “＋ Tambah PO”.</div>'}</div>`);
+    const filter = () => {
+      const v = nk($('clQ').value);
+      box.querySelectorAll('details[data-i]').forEach((d) => {
+        const k = keys[+d.dataset.i];
+        d.style.display = nk(k + list.filter((x) => x.style === k).map(nama).join(' ')).includes(v) ? '' : 'none';
+      });
+    };
+    $('clQ').oninput = filter;
+    filter();
+    on('[data-back]', close);
+    on('[data-kunci]', close);
+    on('[data-new]', () => form());
+    on('[data-reload]', async (b) => {
+      b.disabled = true;
+      try { list = await api({ action: 'list' }); inputList($('clQ').value); }
+      catch (x) { b.disabled = false; b.textContent = '!'; }
+    });
+    on('[data-id]', (b) => detail(list.find((x) => x.id === b.dataset.id)));
+  }
+  const sumQty = (x) => x.sizes.reduce((a, s) => a + s[1], 0);
+  const sumLot = (x) => x.lots.reduce((a, l) => a + x.sizes.reduce((b, s) => b + (l.q[s[0]] || 0), 0), 0);
+  const id = (v) => Number(v).toLocaleString('id-ID');
+  const kv = (rows) => `<span class="kv">${rows.map(([k, v, c]) => `<span><span class="k">${k}</span><span class="v ${c || ''}">${v}</span></span>`).join('')}</span>`;
+  const bal = (n) => [ 'Balance', id(n), n < 0 ? 'neg' : 'pos' ];
+  function styles() {
+    if (canEdit) return inputList();
+    const keys = [...new Set(list.map((x) => x.style))];
+    show(head('Cutting List') +
+      (canEdit ? '<button class="b p" data-new>+ Input PO</button>' : '') +
+      (keys.length ? `<div class="c">${kv([['Style', keys.length], ['PO', list.length], ['Total Qty', id(list.reduce((a, x) => a + sumQty(x), 0))]])}</div>` : '') +
+      '<label>Masukkan Style</label><input id="clQ" type="search" placeholder="Ketik nama style…" autocomplete="off">' +
+      (keys.map((s, i) => {
+        const p = list.filter((x) => x.style === s);
+        const q = p.reduce((a, x) => a + sumQty(x), 0);
+        return `<button class="c" data-s="${i}"><span class="top"><span class="nm">${e(s)}</span><span class="tag">${p.length} PO ›</span></span><span class="sub">${e(p[0].brand)}</span>${kv([['Qty Order', e(p[0].orderQty)], ['To Cut', id(q)], bal(p.reduce((a, x) => a + sumLot(x), 0) - q)])}</button>`;
+      }).join('') || '<p>Belum ada data.</p>') + '<p id="clNone" hidden>Style tidak ditemukan atau belum ada PO.</p>');
+    $('clQ').oninput = () => {
+      const q = nk($('clQ').value);
+      let n = 0;
+      box.querySelectorAll('[data-s]').forEach((b) => {
+        b.hidden = !nk(keys[+b.dataset.s]).includes(q);
+        b.style.display = b.hidden ? 'none' : '';
+        if (!b.hidden) n++;
+      });
+      $('clNone').hidden = n > 0 || !q;
+    };
+    on('[data-back]', close);
+    on('[data-new]', () => form());
+    on('[data-s]', (b) => pos(keys[+b.dataset.s]));
+  }
+  function pos(style) {
+    if (canEdit) {
+      inputList();
+      const d = [...box.querySelectorAll('details[data-i]')].find((x) => x.querySelector('strong').textContent === style);
+      if (d) d.open = true;
+      return;
+    }
+    const p = list.filter((x) => x.style === style);
+    if (!p.length) return styles();
+    show(head(e(style)) + p.map((x, i) => `<button class="c" data-p="${i}"><span class="top"><span class="nm">${e(nama(x))}</span><span class="tag">Detail ›</span></span><span class="sub">${e(x.brand)} · ${x.sizes.map((z) => e(z[0])).join(', ')}</span>${kv([['To Cut', id(sumQty(x))], ['Total Lot', id(sumLot(x))], bal(sumLot(x) - sumQty(x))])}</button>`).join(''));
+    on('[data-back]', styles);
+    on('[data-p]', (b) => detail(p[+b.dataset.p]));
+  }
+  function detail(r) {
+    const row = (n, f, extra = '') => {
+      const v = r.sizes.map(f);
+      return `<tr><th>${n}${extra}</th>${v.map((q) => `<td>${q}</td>`).join('')}<td><b>${v.reduce((a, b) => a + b, 0)}</b></td></tr>`;
+    };
+    const lots = r.lots;
+    show(head(e(nama(r))) + `<div class="c ib"><div class="info"><span class="sub">Buyer</span><span class="nm">${e(r.brand)}</span></div><div class="info"><span class="sub">Style</span><span class="nm">${e(r.style)}</span></div></div><div class="c">${kv([['To Cut', id(sumQty(r))], ['Total Lot', id(sumLot(r))], bal(sumLot(r) - sumQty(r))])}</div><div class="tb"><table>
+      <tr><th>Size</th>${r.sizes.map((s) => `<th>${e(s[0])}</th>`).join('')}<th>Total Qty</th></tr>
+      ${row('Qty', (s) => s[1])}
+      ${lots.map((l, i) => row('Lot ' + e(l.no), (s) => l.q[s[0]] || 0, `${canEdit ? ` <a data-l="${i}">✎</a>` : ''}`)).join('')}
+      ${row('Balance', (s) => lots.reduce((a, l) => a + (l.q[s[0]] || 0), 0) - s[1])}
+      </table></div><p><small>Balance = total Lot − Qty (minus berarti masih kurang).</small></p>` +
+      (canEdit ? '<button class="b p" data-lot>＋ Lot</button><button class="b" data-ed>Edit PO</button><button class="b" data-del>Hapus PO</button>' : ''));
+    on('[data-back]', () => pos(r.style));
+    on('[data-l]', (b) => lot(r, +b.dataset.l));
+    on('[data-lot]', () => lot(r));
+    on('[data-ed]', () => form(r));
+    on('[data-del]', (b) => {
+      if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Ketuk lagi untuk hapus'; return; }
+      run(b, { action: 'delete', id: r.id, ver: r.ver }, () => pos(r.style));
+    });
+  }
+  async function run(b, body, then) {
+    b.disabled = true;
+    try { list = await api(body); then(); }
+    catch (x) { b.disabled = false; b.textContent = 'Gagal: ' + x.message; if (/Password/.test(x.message)) pw = ''; }
+  }
+  function lot(r, i) {
+    const l = r.lots[i] || { no: '', q: {} };
+    const baru = !r.lots[i];
+    show(head(baru ? 'Tambah Lot' : 'Edit Lot') + `<p>${e(nama(r))}</p><label>Nomor Lot</label><input id="clNo" value="${e(l.no)}">` +
+      r.sizes.map((s, k) => `<label>Size ${e(s[0])}</label><input data-q="${k}" inputmode="numeric" value="${l.q[s[0]] || ''}">`).join('') +
+      '<button class="b p" data-ok>Simpan</button>' + (baru ? '' : '<button class="b" data-hapus>Hapus Lot</button>') + '<p id="clMsg"></p>');
+    const simpan = (b, lots) => run(b, { action: 'save', rec: { ...r, lots } }, () => detail(list.find((x) => x.id === r.id)));
+    on('[data-back]', () => detail(r));
+    on('[data-ok]', (b) => {
+      const no = one($('clNo').value), q = {};
+      box.querySelectorAll('[data-q]').forEach((x) => (q[r.sizes[+x.dataset.q][0]] = num(x.value)));
+      const bad = !no ? 'Nomor Lot wajib diisi' : r.lots.some((x, k) => k !== i && x.no === no) ? 'Nomor Lot sudah ada' : !Object.values(q).some(Boolean) ? 'Isi minimal satu Size' : '';
+      if (bad) return ($('clMsg').textContent = bad);
+      const lots = r.lots.slice();
+      lots[baru ? lots.length : i] = { no, q };
+      simpan(b, lots);
+    });
+    on('[data-hapus]', (b) => {
+      if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Ketuk lagi untuk hapus'; return; }
+      simpan(b, r.lots.filter((_, k) => k !== i));
+    });
+  }
+  async function form(r) {
+    try { if (window.planEnsure) await window.planEnsure(); } catch (_) {}
+    const plan = (window.getPlanRows ? window.getPlanRows() : []).filter((p) => one(p.style));
+    const cur = r ? { style: r.style, order: r.brand, orderQty: r.orderQty } : null;
+    const opts = cur ? [cur] : plan;
+    show(head(r ? 'Edit PO' : 'Input Cutting List') +
+      `<label>Style (dari Line Plan)</label><select id="clSt"><option value="">— Pilih —</option>${opts.map((p, i) => `<option value="${i}"${cur ? ' selected' : ''}>${e(one(p.style))} · ${e(p.order)}</option>`).join('')}</select>
+      <label>Buyer</label><input id="clBr" readonly><label>Qty Order</label><input id="clOq" readonly>
+      <label>PO / Retail / Catalog</label><select id="clTy"><option value="">— Pilih —</option><option>PO</option><option>Retail</option><option>Catalog</option></select>
+      <div id="clPoBox" hidden><label>Nomor PO (huruf dan angka)</label><input id="clPo" autocapitalize="characters" value="${e(r ? r.po : '')}"></div>
+      <label>To Cut (Size dan Qty)</label><div id="clSz"></div><button class="b" data-add>+ Size</button>
+      <p><b id="clTot"></b></p><button class="b p" data-ok>Simpan</button><p id="clMsg"></p>`);
+    const fill = () => { const p = opts[$('clSt').value]; $('clBr').value = p ? p.order || '' : ''; $('clOq').value = p ? p.orderQty || '' : ''; };
+    const sizes = () => [...$('clSz').children].map((d) => [one(d.children[0].value).toUpperCase(), num(d.children[1].value)]).filter((s) => s[0]);
+    const total = () => ($('clTot').textContent = 'Total Qty: ' + sizes().reduce((a, s) => a + s[1], 0));
+    const add = (s = '', q = '') => {
+      const d = document.createElement('div');
+      d.className = 'r';
+      d.innerHTML = `<input placeholder="Size" value="${e(s)}"><input placeholder="Qty" inputmode="numeric" value="${e(q)}">`;
+      d.oninput = total;
+      $('clSz').appendChild(d);
+    };
+    (r ? r.sizes : [['', ''], ['', ''], ['', '']]).forEach((s) => add(...s));
+    if (r) $('clTy').value = r.type;
+    const poBox = () => ($('clPoBox').hidden = $('clTy').value !== 'PO');
+    $('clTy').onchange = poBox; poBox();
+    $('clSt').onchange = fill; fill(); total();
+    on('[data-back]', () => (r ? detail(r) : styles()));
+    on('[data-add]', () => add());
+    on('[data-ok]', (b) => {
+      const p = opts[$('clSt').value], ty = $('clTy').value, po = ty === 'PO' ? one($('clPo').value).toUpperCase() : '', sz = sizes().filter((s) => s[1] > 0);
+      const bad = [...$('clSz').children].some((d) => num(d.children[1].value) && !one(d.children[0].value)) ? 'Ada Qty yang belum diisi Size-nya' : !p ? 'Pilih Style' : !ty ? 'Pilih PO, Retail, atau Catalog' : ty === 'PO' && !po ? 'Nomor PO wajib diisi' : !sz.length ? 'Isi minimal satu Size dan Qty' : new Set(sz.map((s) => s[0])).size < sz.length ? 'Ada Size yang dobel' : list.some((x) => x.id !== r?.id && x.style === one(p.style) && x.po === po && x.type === ty) ? 'Data ini sudah ada untuk style tersebut' : '';
+      if (bad) return ($('clMsg').textContent = bad);
+      const rec = { id: r ? r.id : 'cl' + Date.now() + Math.random().toString(36).slice(2, 6), ver: r?.ver, style: one(p.style), brand: p.order || '', orderQty: p.orderQty || '', po, type: ty, sizes: sz, lots: r ? r.lots : [] };
+      run(b, { action: 'save', rec }, () => detail(list.find((x) => x.id === rec.id)));
+    });
+  }
+  /* Kartu dengan bentuk yang sama seperti Run in Sewing dan lainnya */
+  const card = (desc, edit) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'in-file cl-card';
+    b.innerHTML = `<b>📋</b><span><strong>Cutting List</strong><small>${desc}</small><em>🔒 perlu password</em></span>`;
+    b.onclick = () => (edit ? login() : open(false));
+    return b;
+  };
+  /* Kotak Cutting List di Run Production, tanpa password */
+  function addTile() {
+    const bar = $('runTabs');
+    if (!bar) return false;
+    if (!bar.querySelector('[data-t="cl"]')) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'rt-card';
+      b.dataset.t = 'cl';
+      b.innerHTML = '<div class="rt-head"><span class="rt-ic">📋</span><span class="rt-ttl"><b>Cutting List</b><small>PO per style</small></span></div>';
+      b.onclick = (ev) => { ev.stopPropagation(); open(false); };
+      bar.appendChild(b);
+      const cut = bar.querySelector('[data-t="cut"]');
+      const sync = () => {
+        if (cut && cut.getAttribute('aria-selected') !== 'true') b.style.setProperty('display', 'none', 'important');
+        else b.style.removeProperty('display');
+      };
+      if (cut) new MutationObserver(sync).observe(cut, { attributes: true, attributeFilter: ['aria-selected'] });
+      sync();
+    }
+    return true;
+  }
+  if (!addTile()) {
+    const mo = new MutationObserver(() => addTile() && mo.disconnect());
+    mo.observe(document.body, { childList: true, subtree: true });
+  }
+  const body = $('inBody');
+  if (body) new MutationObserver(() => {
+    const f = body.querySelector('.in-files');
+    if (f && !f.querySelector('.cl-card')) f.prepend(card('Input PO / Retail / Catalog dan size tiap style', true));
+  }).observe(body, { childList: true });
 })();
 </script>
 </body>
