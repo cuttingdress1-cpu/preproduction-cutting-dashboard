@@ -12652,14 +12652,25 @@ const INPUT_API_URL =
       ],
       7: ["🗓", "Plan Cutting", "Rencana potong dan rencana loading · pilih tanggal di kalender"],
     };
-    $("inBody").innerHTML = `<div class="in-files">${["2", "5", "7", "6", "1", "3", "4"]
-      .map((k) => {
-        const m = MENU[k];
-        return `<button type="button" class="in-file" data-f="${k}"><b>${m[0]}</b><span><strong>${e(m[1])}</strong><small>${e(m[2])}</small><em>${isOpen(k) ? `🔓 terbuka · kunci otomatis ±${minsLeft(k)} mnt` : "🔒 perlu password"}</em></span>${isOpen(k) ? `<span class="in-lockbtn" role="button" tabindex="0" data-lock="${k}" aria-label="Kunci file ini">🔒 Kunci</span>` : ""}</button>`;
-      })
-      .join(
-        "",
-      )}</div>${["8", "2", "5", "7", "6", "1", "3", "4"].some(isOpen) ? '<div style="text-align:center;margin-top:16px"><button type="button" class="in-btn ghost" id="inOut">Kunci semua file</button></div>' : ""}`;
+    const tile = (k) => {
+      const m = MENU[k];
+      return `<button type="button" class="in-file" data-f="${k}"><b>${m[0]}</b><span><strong>${e(m[1])}</strong><small>${e(m[2])}</small><em>${isOpen(k) ? `🔓 terbuka · kunci otomatis ±${minsLeft(k)} mnt` : "🔒 perlu password"}</em></span>${isOpen(k) ? `<span class="in-lockbtn" role="button" tabindex="0" data-lock="${k}" aria-label="Kunci file ini">🔒 Kunci</span>` : ""}</button>`;
+    };
+    /* 4 bagian. Kartu Cutting List disisipkan otomatis di awal bagian Cutting. */
+    const GROUPS = [
+      ["cut", "Cutting", ["2", "7", "6"]],
+      ["sew", "Sewing", ["5", "4"]],
+      ["pilot", "Pilot", ["1"]],
+      ["plan", "Line Plan", ["3"]],
+    ];
+    $("inBody").innerHTML =
+      GROUPS.map(
+        ([id, title, keys]) =>
+          `<section style="margin-bottom:22px"><h3 style="margin:0 0 10px;font-size:14px;font-weight:900;text-transform:uppercase;letter-spacing:.5px;border-bottom:2px solid var(--brand);padding-bottom:6px">${title}</h3><div class="in-files" data-menu="${id}">${keys.map(tile).join("")}</div></section>`,
+      ).join("") +
+      (["8", "2", "5", "7", "6", "1", "3", "4"].some(isOpen)
+        ? '<div style="text-align:center;margin-top:16px"><button type="button" class="in-btn ghost" id="inOut">Kunci semua file</button></div>'
+        : "");
     document.querySelectorAll(".in-file").forEach((b) => (b.onclick = () => openFile(b.dataset.f)));
     document.querySelectorAll("[data-lock]").forEach((b) => {
       const go = (ev) => {
@@ -13225,6 +13236,7 @@ const INPUT_API_URL =
         pcs: numOf(x.values[iQ]),
         d: dOf(x.values[iT]),
         size: col("SIZE") >= 0 ? String(x.values[col("SIZE")] ?? "").trim() : "",
+        line: col("LINE") >= 0 ? String(x.values[col("LINE")] ?? "").trim() : "",
       })),
     );
   }
@@ -13372,10 +13384,11 @@ const INPUT_API_URL =
         lk2 = l + "|" + d;
       let lo = o.lots.get(lk2);
       if (!lo) {
-        lo = { lot: l, d, p: {}, size: "" };
+        lo = { lot: l, d, p: {}, size: "", line: "" };
         o.lots.set(lk2, lo);
       }
       if (!lo.size && col("SIZE") >= 0) lo.size = String(r.values[col("SIZE")] ?? "").trim();
+      if (!lo.line && col("LINE") >= 0) lo.line = String(r.values[col("LINE")] ?? "").trim();
       const p = PROC.find((x) => x.toLowerCase() === String(r.values[iP]).toLowerCase());
       if (!p) return;
       const v = numOf(r.values[iQ]);
@@ -13419,7 +13432,7 @@ const INPUT_API_URL =
       const lots = [...o.lots.values()].sort(entSort),
         open = qq || list.length === 1 || cutOpen.has(o.k);
       return `<details class="cl-st" data-k="${e(o.k)}"${open ? " open" : ""}><summary><span class="cl-n"><strong>${e(o.name)}</strong><small>${new Set(lots.map((x) => x.lot)).size} lot</small></span><span class="cl-t"><i>Cutting <b>${o.tot.Cutting ? nfmt(o.tot.Cutting) : "–"}</b></i><i>Loading <b>${o.tot.Loading ? nfmt(o.tot.Loading) : "–"}</b></i></span></summary>
-    <div class="cl-body">${lots.map((l) => `<button type="button" class="cl-lot" data-style="${e(o.name)}" data-lot="${e(l.lot)}" data-d="${e(l.d)}"><span class="cl-lh"><b>${e(dLbl(l.d))} · Lot ${e(l.lot)}<span class="cl-sz-b">Size ${l.size ? e(l.size) : "–"}</span></b><u>${l.d && l.d < todayStr() ? "🔒 Lihat" : "Ubah ›"}</u></span><span class="cl-v">${PROC.map((p) => `<i class="${l.p[p] ? "" : "z"}"><em>${SHORT[p]}</em>${CHK.includes(p) ? (l.p[p] > 0 ? "✓" : l.p[p] === 0 ? "…" : "–") : l.p[p] ? nfmt(l.p[p]) : "–"}</i>`).join("")}</span></button>`).join("")}
+    <div class="cl-body">${lots.map((l) => `<button type="button" class="cl-lot" data-style="${e(o.name)}" data-lot="${e(l.lot)}" data-d="${e(l.d)}"><span class="cl-lh"><b>${e(dLbl(l.d))} · Lot ${e(l.lot)}<span class="cl-sz-b">Line ${l.line ? e(l.line) : "–"}</span><span class="cl-sz-b">Size ${l.size ? e(l.size) : "–"}</span></b><u>${l.d && l.d < todayStr() ? "🔒 Lihat" : "Ubah ›"}</u></span><span class="cl-v">${PROC.map((p) => `<i class="${l.p[p] ? "" : "z"}"><em>${SHORT[p]}</em>${CHK.includes(p) ? (l.p[p] > 0 ? "✓" : l.p[p] === 0 ? "…" : "–") : l.p[p] ? nfmt(l.p[p]) : "–"}</i>`).join("")}</span></button>`).join("")}
     <button type="button" class="in-btn cl-add" data-addlot="${e(o.name)}">＋ Tambah Lot baru</button></div></details>`;
     };
     $("inBody").innerHTML =
@@ -13518,9 +13531,18 @@ const INPUT_API_URL =
               .map((x) => String(x.values[iZ] ?? "").trim())
               .find(Boolean) || ""
           : "",
+      iLn = col("LINE"),
+      lineVal =
+        iLn >= 0
+          ? Object.values(ex)
+              .map((x) => String(x.values[iLn] ?? "").trim())
+              .find(Boolean) || ""
+          : "",
+      lineField = `<div class="full"><label for="fLine">Line</label><input class="in-input" id="fLine" value="${e(lineVal)}" placeholder="Ketik nomor line" maxlength="12" autocomplete="off"${iLn < 0 ? " disabled" : ""}>${iLn < 0 ? '<div class="in-info">Line belum bisa diisi karena spreadsheet Run in Cutting belum punya kolom <b>LINE</b>. Tambahkan judul <b>LINE</b> di baris header, lalu tutup form ini dan tekan ↻ (muat ulang).</div>' : ""}</div>`,
       sizeField = `<div class="full"><label for="fSize">Size garment</label><input class="in-input" id="fSize" value="${e(sizeVal)}" placeholder="Ketik size, contoh: S, M, L atau 38, 40" maxlength="40" autocomplete="off" autocapitalize="characters"${iZ < 0 ? " disabled" : ""}><div class="cl-sizes" id="fSizes">${SZ_ORDER.map((z) => `<button type="button" class="cl-sz-chip" data-z="${z}"${iZ < 0 ? " disabled" : ""}>${z}</button>`).join("")}</div>${iZ < 0 ? '<div class="in-info">Size belum bisa diisi karena spreadsheet Run in Cutting belum punya kolom <b>SIZE</b>. Tambahkan kolom baru dengan judul <b>SIZE</b> di baris header, lalu tutup form ini dan tekan ↻ (muat ulang).</div>' : '<div class="in-info">Ketuk size di atas atau ketik sendiri. Berlaku untuk semua proses di lot ini.</div>'}</div>`;
     $("inForm").innerHTML =
       `<div class="full"><label for="fStyle">Style</label><input class="in-input" id="fStyle" value="${e(r ? r.style : preset || "")}" placeholder="Pilih style dari Line Plan" autocomplete="off"${r ? " readonly" : ""}></div>
+   ${lineField}
    <div class="full"><label for="fLot">Lot</label><input class="in-input" id="fLot" value="${e(r ? r.lot : nextLot)}" placeholder="contoh: 1 atau A" autocomplete="off"${r ? " readonly" : ""}></div>
    ${sizeField}<div class="full"><label for="fDate">Tanggal</label><button type="button" class="in-input cl-datebtn" id="fDate" data-d="${e(r ? r.d : todayStr())}"${r ? " disabled" : ""}>📅 <span>${e(dLbl(r ? r.d : todayStr()))}</span></button></div>
    <div class="full in-info" id="fInfo"></div>
@@ -13613,7 +13635,8 @@ const INPUT_API_URL =
       iL = col("LOT"),
       iP = col("PROSES"),
       iQ = col("PCS"),
-      iZ = col("SIZE");
+      iZ = col("SIZE"),
+      iLn = col("LINE");
     let done = 0;
     try {
       for (const o of ops) {
@@ -13625,6 +13648,7 @@ const INPUT_API_URL =
             data: Object.assign(
               { STYLE: o.style, LOT: o.lot, PROSES: o.p, PCS: o.v, TANGGAL: o.dt },
               iZ >= 0 && o.size ? { [sizeKey()]: o.size } : {},
+              iLn >= 0 && o.line ? { [data.headers[iLn]]: o.line } : {},
             ),
           });
           const v = data.headers.map(() => "");
@@ -13634,6 +13658,7 @@ const INPUT_API_URL =
           v[iQ] = o.v;
           if (col("TANGGAL") >= 0) v[col("TANGGAL")] = o.dt;
           if (iZ >= 0) v[iZ] = o.size || "";
+          if (iLn >= 0) v[iLn] = o.line || "";
           data.rows.push({ row: j.row, values: v });
         } else if (o.t === "upd") {
           await api({
@@ -13644,10 +13669,12 @@ const INPUT_API_URL =
             data: Object.assign(
               { PCS: o.v },
               iZ >= 0 && o.size !== undefined ? { [sizeKey()]: o.size } : {},
+              iLn >= 0 && o.line !== undefined ? { [data.headers[iLn]]: o.line } : {},
             ),
           });
           o.ex.values[iQ] = o.v;
           if (iZ >= 0 && o.size !== undefined) o.ex.values[iZ] = o.size;
+          if (iLn >= 0 && o.line !== undefined) o.ex.values[iLn] = o.line;
         } else {
           await api({ action: "delete", file, row: o.ex.row, expect: keysOf(o.ex) });
           data.rows = data.rows.filter((x) => x.row !== o.ex.row);
@@ -13732,19 +13759,36 @@ const INPUT_API_URL =
       toast("Size hanya boleh huruf, angka, koma, / atau -", true);
       return;
     }
+    const iLn = col("LINE"),
+      line =
+        iLn >= 0
+          ? $("fLine")
+              .value.trim()
+              .replace(/^line\s*/i, "")
+              .toUpperCase()
+          : "";
+    if (iLn >= 0 && !line) {
+      toast("Line wajib diisi", true);
+      return;
+    }
+    if (line && !/^[A-Z0-9 \-]+$/.test(line)) {
+      toast("Line hanya boleh huruf, angka atau -", true);
+      return;
+    }
     const ex = lotRows(style, lot, dt),
       ops = [];
     PROC.forEach((p) => {
       const v = vals[p],
         x = ex[p];
-      if (v !== "" && !x) ops.push({ t: "add", p, v, style, lot, dt, size });
+      if (v !== "" && !x) ops.push({ t: "add", p, v, style, lot, dt, size, line });
       else if (
         v !== "" &&
         x &&
         (numOf(v) !== numOf(x.values[iQ]) ||
-          (iZ >= 0 && size !== String(x.values[iZ] ?? "").trim()))
+          (iZ >= 0 && size !== String(x.values[iZ] ?? "").trim()) ||
+          (iLn >= 0 && line !== String(x.values[iLn] ?? "").trim()))
       )
-        ops.push({ t: "upd", p, v, ex: x, size });
+        ops.push({ t: "upd", p, v, ex: x, size, line });
       else if (v === "" && x && ed) ops.push({ t: "del", p, ex: x });
     });
     if (!ops.length) {
@@ -14677,7 +14721,7 @@ const PLAN_CSV_URL =
         m.set(k, o);
       }
       o.tot[p] += r.pcs;
-      o.lots.push({ lot: String(r.lot).trim(), proses: p, pcs: r.pcs, d: r.d, size: r.size || "" });
+      o.lots.push({ lot: String(r.lot).trim(), proses: p, pcs: r.pcs, d: r.d, size: r.size || "", line: r.line || "" });
     });
     window.cutTotals = m;
     const pm = new Map();
@@ -14697,18 +14741,31 @@ const PLAN_CSV_URL =
   /* Run in Sewing: Cumm Cut = total Cutting, Cumm Load = total Loading (per style); sisa dihitung ulang */
   window.cutApply = function (rows) {
     if (!window.cutTotals.size && !window.prodTotals.size) return rows;
+    /* Cocokkan Style: persis dulu; kalau tidak ketemu, abaikan spasi & tanda baca (hanya bila tidak ambigu) */
+    const loose = (s) => String(s ?? "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
+    const finder = (map) => {
+      const idx = new Map();
+      map.forEach((_, k) => {
+        const l = loose(k);
+        idx.set(l, idx.has(l) ? null : k);
+      });
+      return (style) => (map.has(sk(style)) ? sk(style) : idx.get(loose(style)) || "");
+    };
+    const findCut = finder(window.cutTotals),
+      findProd = finder(window.prodTotals);
     const seen = new Set();
     return rows.map((x) => {
-      const k = sk(x.style),
-        t = window.cutTotals.get(k),
-        pr = window.prodTotals.get(k);
+      const ck = findCut(x.style),
+        t = window.cutTotals.get(ck),
+        pr = window.prodTotals.get(findProd(x.style));
       if (!t && !pr) return x;
       const y = Object.assign({}, x);
       if (t) {
-        y.cc = t.tot.Cutting;
-        y.cl = t.tot.Loading;
-        if (y.toCut !== null) y.blc = y.toCut - y.cc;
-        y.sc = y.cc - y.cl;
+        /* hanya diisi bila sudah ada total PCS, supaya angka File 2 tidak tertimpa 0 */
+        if (t.tot.Cutting > 0) y.cc = t.tot.Cutting;
+        if (t.tot.Loading > 0) y.cl = t.tot.Loading;
+        if (y.toCut !== null && y.cc !== null) y.blc = y.toCut - y.cc;
+        if (y.cc !== null && y.cl !== null) y.sc = y.cc - y.cl;
         y.auto = true;
       }
       if (pr) {
@@ -14716,8 +14773,9 @@ const PLAN_CSV_URL =
         y.autoProd = true;
       }
       if (y.cp !== null && y.cl !== null && y.cl !== undefined) y.ss = y.cl - y.cp;
-      if (seen.has(k)) y.skipTot = true;
-      seen.add(k);
+      const id = ck || sk(x.style);
+      if (seen.has(id)) y.skipTot = true;
+      seen.add(id);
       return y;
     });
   };
@@ -14736,6 +14794,7 @@ const PLAN_CSV_URL =
         pcs: toN(r.pcs),
         d: nD(r.d),
         size: String(r.size || "").trim(),
+        line: String(r.line || "").trim(),
       }))
       .filter((r) => r.style);
     aggregate();
@@ -14769,6 +14828,11 @@ const PLAN_CSV_URL =
       if (!j.ok) throw new Error(j.error || "Gagal memuat Run in Cutting");
       if (!Array.isArray(j.rows))
         throw new Error('Apps Script belum diperbarui (deploy "Versi baru")');
+      const oldLn = new Map();
+      const lnKey = (r) => sk(r.style) + "|" + String(r.lot).trim() + "|" + r.d;
+      cutRows.forEach((r) => {
+        if (r.line) oldLn.set(lnKey(r), r.line);
+      });
       const oldSz = new Map();
       cutRows.forEach((r) => {
         if (r.size) oldSz.set(sk(r.style) + "|" + String(r.lot).trim() + "|" + r.d, r.size);
@@ -14782,7 +14846,9 @@ const PLAN_CSV_URL =
             pcs: toN(r[3]),
             d: nD(r[4]),
             size: String(r[5] || "").trim(),
+            line: String(r[6] || "").trim(),
           };
+          if (!x.line) x.line = oldLn.get(lnKey(x)) || "";
           if (!x.size)
             x.size = oldSz.get(sk(x.style) + "|" + String(x.lot).trim() + "|" + x.d) || "";
           return x;
@@ -14827,6 +14893,8 @@ const PLAN_CSV_URL =
     } catch (_) {}
   }
   window.cutReload = load;
+  /* muat data Cutting & Loading sejak aplikasi dibuka, agar Run in Sewing langsung terisi */
+  setTimeout(load, 0);
   window.addEventListener("planloaded", () => {
     try {
       render();
@@ -14856,6 +14924,9 @@ const PLAN_CSV_URL =
     return m;
   }
   const lk = (l) => (String(l).match(/\d+/g) || ["9999"]).map(Number);
+  /* Line di Run in Cutting = isian manual per lot, bukan dari Line Plan */
+  const linesOf = (lots) =>
+    [...new Set(lots.map((l) => l.line).filter(Boolean))].sort(window.sewCmpLine);
 
   function render() {
     const box = $("cutCards");
@@ -14877,29 +14948,14 @@ const PLAN_CSV_URL =
     {
       const ls = $("cutLine");
       if (ls) {
-        let sr = [];
-        try {
-          sr = window.getSewRows();
-        } catch (_) {}
-        let pl = [];
-        try {
-          pl = window.getPlanRows ? window.getPlanRows() : [];
-        } catch (_) {}
-        const lines = [
-          ...new Set(
-            pl
-              .map((r) => r.line)
-              .concat(sr.map((r) => r.line))
-              .filter(Boolean),
-          ),
-        ].sort(window.sewCmpLine);
+        const lines = linesOf([...window.cutTotals.values()].flatMap((o) => o.lots));
         const cur = ls.value || "all";
         ls.innerHTML =
           '<option value="all">Semua line</option>' +
           lines.map((l) => `<option value="${e(l)}">Line ${e(l)}</option>`).join("");
         ls.value = lines.includes(cur) ? cur : "all";
         if (ls.value !== "all")
-          items = items.filter(({ s }) => s && String(s.line) === String(ls.value));
+          items = items.filter(({ o }) => o.lots.some((l) => l.line === ls.value));
       }
     }
     {
@@ -14911,9 +14967,12 @@ const PLAN_CSV_URL =
     }
     const D = window.dayFilter;
     if (D) items = items.filter(({ o }) => o.lots.some((l) => l.d === D));
+    const LN = ($("cutLine") || {}).value || "all";
+    if (D && LN !== "all")
+      items = items.filter(({ o }) => o.lots.some((l) => l.d === D && l.line === LN));
     const vOf = (o) => {
-      if (!D) return { tot: o.tot, lots: o.lots };
-      const ls = o.lots.filter((l) => l.d === D),
+      if (!D && LN === "all") return { tot: o.tot, lots: o.lots };
+      const ls = o.lots.filter((l) => (!D || l.d === D) && (LN === "all" || l.line === LN)),
         t = {};
       PROC.forEach((p) => (t[p] = 0));
       ls.forEach((l) => (t[l.proses] += l.pcs));
@@ -14958,7 +15017,7 @@ const PLAN_CSV_URL =
           .map(({ k, o, s }) => {
             const v = vOf(o),
               nl = new Set(v.lots.map((l) => l.lot)).size;
-            return `<article class="cc"><header><span class="pc-line">${s ? e(s.line) : "—"}</span><h3>${e(o.style)}</h3></header><div class="pc-chips">${s && s.buyer ? `<span class="pc-chip"><i>Buyer</i> ${e(s.buyer)}</span>` : ""}${s && s.toCut !== null && s.toCut !== undefined ? `<span class="pc-chip"><i>To Cut</i> ${fmt(s.toCut)}</span>` : ""}${s && s.plan ? "" : '<span class="pc-chip warn">Style tidak ada di Line Plan</span>'}</div><div class="pc-grid">${grid(v.tot, nl, k, v.lots)}</div>${window.dateHist(o.style)}</article>`;
+            return `<article class="cc"><header><span class="pc-line">${e(linesOf(v.lots).join(", ") || "—")}</span><h3>${e(o.style)}</h3></header><div class="pc-chips">${s && s.buyer ? `<span class="pc-chip"><i>Buyer</i> ${e(s.buyer)}</span>` : ""}${s && s.toCut !== null && s.toCut !== undefined ? `<span class="pc-chip"><i>To Cut</i> ${fmt(s.toCut)}</span>` : ""}${s && s.plan ? "" : '<span class="pc-chip warn">Style tidak ada di Line Plan</span>'}</div><div class="pc-grid">${grid(v.tot, nl, k, v.lots)}</div>${window.dateHist(o.style)}</article>`;
           })
           .join("");
     } else
@@ -15529,17 +15588,19 @@ const PLAN_CSV_URL =
     const dm = (window.dlDate && window.dlDate.mode) || "all",
       dd = window.dlDate && window.dlDate.d;
     return items
-      .filter((x) => v === "all" || (x.s && String(x.s.line) === v))
+      .filter((x) => v === "all" || x.o.lots.some((l) => l.line === v))
       .map(({ o, s }) => {
         let lots = o.lots,
           tot = o.tot;
-        if (dm !== "all") {
-          lots = o.lots.filter((l) => window.dlDateHas(l.d || ""));
+        if (dm !== "all" || v !== "all") {
+          lots = o.lots.filter(
+            (l) => (dm === "all" || window.dlDateHas(l.d || "")) && (v === "all" || l.line === v),
+          );
           tot = {};
           PROC.forEach((p) => (tot[p] = 0));
           lots.forEach((l) => (tot[l.proses] += l.pcs));
         }
-        return { line: s ? s.line : "", buyer: s ? s.buyer : "", style: o.style, tot, lots };
+        return { line: linesOf(lots).join(", "), buyer: s ? s.buyer : "", style: o.style, tot, lots };
       })
       .filter((r) => dm === "all" || r.lots.length);
   };
@@ -20039,7 +20100,7 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_) body #runTabs [data-t="cl"] {
   const body = $("inBody");
   if (body)
     new MutationObserver(() => {
-      const f = body.querySelector(".in-files");
+      const f = body.querySelector('.in-files[data-menu="cut"]');
       if (f && !f.querySelector(".cl-card"))
         f.prepend(card("Input PO / Retail / Catalog dan size tiap style", true));
     }).observe(body, { childList: true });
