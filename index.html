@@ -12824,11 +12824,24 @@ const INPUT_API_URL =
             `<button type="button" class="in-file" data-a="${m[0]}"><b>${m[1]}</b><span><strong>${m[0]}</strong><small>${m[2]}</small></span></button>`,
         )
         .join("") +
-      '</div><div id="inCrList" class="crm"></div>';
+      '</div><div class="in-bar"><input class="in-input" id="inCrQ" type="search" placeholder="Cari style, line, buyer…" aria-label="Cari style, line, atau buyer" autocomplete="off"><button type="button" class="in-btn primary" id="inCrAdd"></button></div><div id="inCrList" class="crm"></div>';
+    const tabs = [...$("inBody").querySelectorAll("[data-a]")];
+    const pick = (area) => {
+      window.__crArea = area;
+      tabs.forEach((b) => {
+        const on = b.dataset.a === area;
+        b.setAttribute("aria-pressed", on);
+        b.style.boxShadow = on ? "inset 0 0 0 2px currentColor" : "";
+        b.style.opacity = on ? "1" : ".6";
+      });
+      $("inCrAdd").textContent = "＋ Tambah " + area;
+      if (window.chkRepRedraw) window.chkRepRedraw();
+    };
+    tabs.forEach((b) => (b.onclick = () => pick(b.dataset.a)));
+    $("inCrAdd").onclick = () => window.chkRepForm && window.chkRepForm(window.__crArea);
+    $("inCrQ").oninput = () => window.chkRepRedraw && window.chkRepRedraw();
+    pick(window.__crArea || "Sewing");
     if (window.chkRepManage) window.chkRepManage();
-    document
-      .querySelectorAll("[data-a]")
-      .forEach((b) => (b.onclick = () => window.chkRepForm && window.chkRepForm(b.dataset.a)));
   }
   window.__cdApi = api;
   window.__cdOpen = isOpen;
@@ -17417,6 +17430,8 @@ const PLAN_CSV_URL =
             : { action: "add", data },
         );
         close();
+        const tb = $("inBody") && $("inBody").querySelector('[data-a="' + data.AREA + '"]');
+        if (tb) tb.click();
         await load();
         if (window.__cdToast) window.__cdToast("✓ Check & Replacement tersimpan");
       } catch (er) {
@@ -17466,12 +17481,24 @@ const PLAN_CSV_URL =
       box.innerHTML = '<div class="cr-empty">' + e(state.slice(6)) + "</div>";
       return;
     }
+    const A = window.__crArea || "Sewing",
+      qm = norm($("inCrQ") ? $("inCrQ").value : ""),
+      plan = window.getPlanRows ? window.getPlanRows() : [];
+    /* Line/Buyer kosong dilengkapi dari Line Plan hanya untuk tampilan dan pencarian */
+    const shown = (r) => {
+      const p = (!r.line || !r.buyer) && plan.find((x) => norm(x.style) === norm(r.style));
+      return p ? { ...r, line: r.line || p.line, buyer: r.buyer || p.order } : r;
+    };
     const list = rows
-      .slice()
+      .filter((r) => (areaOf(r.area) === "Washing" ? "Washing" : "Sewing") === A)
+      .map(shown)
+      .filter(
+        (r) => !qm || norm([r.style, "line " + (r.line || ""), r.buyer].join(" ")).includes(qm),
+      )
       .sort((x, y) => String(x.line).localeCompare(String(y.line), "id", { numeric: true }) || (y.masuk || "").localeCompare(x.masuk || "") || y.row - x.row)
       .slice(0, 60);
     box.innerHTML =
-      '<div class="crm-h">Data tersimpan<small>Ketuk Edit atau Hapus</small></div>' +
+      '<div class="crm-h">Data tersimpan ' + A + '<small>Ketuk Edit atau Hapus</small></div>' +
       (list.length
         ? list
             .map(
@@ -17479,7 +17506,7 @@ const PLAN_CSV_URL =
                 `<div class="crm-row"><span class="crm-a ${areaOf(r.area) === "Washing" ? "w" : ""}">${e(areaOf(r.area) || r.area || "–")}</span><div class="crm-t"><b>${e(r.style)}</b><small>Line ${e(r.line || "–")} · ${e(r.buyer || "–")} · In ${fd(r.masuk)} · Masuk ${nf(r.qin)} / Keluar ${nf(r.qout)}</small></div><div class="crm-q"><b>${nf(r.sisa)}</b><small>sisa</small></div><div class="crm-b"><button type="button" data-ed="${r.row}">✎ Edit</button><button type="button" class="del" data-del="${r.row}">🗑 Hapus</button></div></div>`,
             )
             .join("")
-        : '<div class="cr-empty">Belum ada data.</div>');
+        : '<div class="cr-empty">' + (qm ? "Tidak ada data yang cocok." : "Belum ada data " + A + ".") + "</div>");
     box.onclick = (ev) => {
       const t = ev.target.closest("button");
       if (!t) return;
@@ -17493,6 +17520,7 @@ const PLAN_CSV_URL =
     baseDraw();
     drawManage();
   };
+  window.chkRepRedraw = drawManage;
   window.chkRepManage = function () {
     drawManage();
     load();
