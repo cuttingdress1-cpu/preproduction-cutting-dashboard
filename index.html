@@ -1,52 +1,4 @@
 <!doctype html>
-
-<!--
-  DAFTAR ISI  (tekan Ctrl+F lalu ketik nomornya, contoh: [13])
-  01. DETEKSI PERANGKAT              : Menentukan tampilan HP / tablet / laptop / TV saat halaman dibuka
-  02. CSS: REMARKS                   : Teks remarks boleh turun baris
-  03. CSS: POPUP KALENDER            : Susunan tombol di popup kalender
-  04. CSS UTAMA                      : Warna, ukuran, dan tata letak seluruh aplikasi
-  05. PENCARIAN PINTAR               : Mencari berdasarkan Line, Buyer, Style
-  06. PROGRAM INTI DASHBOARD         : Alamat data, daftar Line, ambil dan tampilkan data
-  07. TAMPILAN TAMBAHAN DASHBOARD    : CSS tambahan dan animasi filter status line
-  08. PANEL STATUS                   : Buka/tutup panel status dan efek saat refresh
-  09. PERPINDAHAN HALAMAN            : Buka detail Line dan kembali ke Overview
-  10. KEYBOARD KARTU STATUS          : Kartu status bisa dibuka dengan Enter/Spasi
-  11. MENU NAVIGASI                  : Buka/tutup menu dan tandai menu aktif
-  12. PENCARIAN SEMUA HALAMAN        : Pencarian global
-  13. LAYAR PEMBUKA                  : Splash screen
-  14. PERILAKU TAMPILAN              : Interaksi tampilan dan KPI yang bisa diklik
-  15. BUKA DETAIL STATUS             : Klik item status menuju kartu style
-  16. RUN IN SEWING                  : Ambil dan tampilkan data Sewing
-  17. DOWNLOAD RUN IN SEWING         : Unduh laporan Sewing
-  18. PEMBARUAN APLIKASI             : Nomor versi dan muat ulang otomatis
-  19. INPUT DATA                     : Form Lot: tambah, ubah, simpan, hapus
-  20. LINE PLAN                      : Ambil dan tampilkan Line Plan
-  21. DOWNLOAD LINE PLAN             : Unduh laporan Line Plan
-  22. RUN IN CUTTING                 : Kartu style, daftar lot, kalender, download
-  23. NAVIGASI CEPAT                 : Pindah menu tanpa jeda
-  24. DOWNLOAD PLAN CUTTING          : Unduh laporan Plan Cutting
-  25. PILIHAN TANGGAL DOWNLOAD       : Semua hari / satu hari / rentang
-  26. MENU RUN PRODUCTION            : Tampilan tambahan menu Run
-  27. CHECK & REPLACEMENT            : Form, daftar, pengeluaran, dan laporan
-  28. PEMBUATAN PDF                  : Pembuat file PDF laporan
-  29. STATUS REALTIME                : Status koneksi / data terbaru
-  30. TEMA WARNA                     : Mode terang / gelap dan menu titik tiga
-  31. URUTAN STYLE (PSD)             : PSD terdekat di atas
-  32. SINKRON LINE PLAN              : Line, Buyer, Order Qty, PSD mengikuti Line Plan
-  33. PLAN CUTTING                   : Status dan pengelolaan rencana cutting
-  34. PENYEMPURNAAN TAMPILAN         : Animasi dan header saat di-scroll
-  35. PENYESUAIAN LAYAR              : Pemilih tampilan HP / tablet / laptop / TV
-  36. PERATAAN REMARKS               : Remarks pendek dibuat rata tengah
-  37. REFRESH OTOMATIS               : Saat aplikasi dibuka lagi atau internet tersambung
-  38. CSS CUTTING LIST (DASAR)       : Tampilan halaman Cutting List
-  39. CSS CUTTING LIST (GAYA KARTU)  : Judul, kartu, dan tabel
-  40. CSS CUTTING LIST (RAPI)        : Penyesuaian akhir tampilan
-  41. PROGRAM CUTTING LIST           : Daftar PO, size, lot, simpan data
-  42. CSS DOWNLOAD CUTTING LIST      : Pilihan Style dan PO pada dialog unduh
-  43. DOWNLOAD CUTTING LIST          : Unduh laporan PDF
-  44. CSS CUTTING LIST LAYAR KECIL   : Susunan per perangkat
--->
 <html lang="id">
   <!-- ===== PENGATURAN HALAMAN: judul, ikon, pustaka luar ===== -->
   <head>
@@ -13022,7 +12974,17 @@ const INPUT_API_URL =
       .replace(/\s/g, "")
       .replace(/[.,](?=\d{3}(\D|$))/g, "")
       .replace(",", ".");
-  function stylePicker(inp, onPick) {
+  function stylePicker(inp, onPick, onMiss) {
+    const flat = (v) => String(v ?? "").replace(/\s+/g, " ").trim().toUpperCase();
+    let picked = "";
+    inp.addEventListener("change", () => {
+      const v = flat(inp.value);
+      if (v === picked) return;
+      picked = v;
+      const hit = v && planList().find((r) => flat(r.style) === v);
+      if (hit) onPick(hit);
+      else if (onMiss) onMiss();
+    });
     const wrap = inp.parentElement;
     wrap.style.position = "relative";
     const box = document.createElement("div");
@@ -13060,6 +13022,7 @@ const INPUT_API_URL =
         .replace(/\s*[\r\n]+\s*/g, " ")
         .trim();
       box.hidden = true;
+      picked = flat(inp.value);
       onPick(r);
     });
     const off = (ev) => {
@@ -13199,7 +13162,11 @@ const INPUT_API_URL =
             val = r ? r.values[i] : "",
             sample = (data.rows.find((x) => x.values[i]) || { values: [] }).values[i] || "";
           const nm = N(h),
-            pf = (file === "1" || file === "4") && !data.formulaCols[i] ? planField(h) : null,
+            pf =
+              !data.formulaCols[i] && !lockd &&
+              (file === "1" || file === "4" || ["LINE", "BUYER", "STYLE"].includes(nm))
+                ? planField(h)
+                : null,
             wide = ["STYLE", "REMARKS", "REMARK", "BUYER"].includes(nm) ? " full" : "";
           /* kolom tanggal harus boleh huruf (mis. 20 Des), jadi jangan pakai keyboard angka */
           const dateish =
@@ -13223,19 +13190,27 @@ const INPUT_API_URL =
             filled.every((x) => /^-?[\d.,]+$/.test(String(x.values[i]).trim()));
           const special = file === "1" && !auto ? monField(i, nm, val, `${wide.trim()}`) : "";
           if (special) return special;
-          return `<div class="${wide.trim()}"><label for="f${i}">${e(h)}${lockd ? ' <span class="auto">· 🔒 terkunci</span>' : auto ? ' <span class="auto">· otomatis</span>' : pf && pf !== "style" ? ' <span class="auto">· dari Line Plan</span>' : ""}</label><input class="in-input" id="f${i}" data-i="${i}" ${lockd ? 'data-locked="1"' : ""} value="${e(val)}" ${auto ? 'readonly tabindex="-1"' : ""} ${pf === "style" ? 'data-sp="1" autocomplete="off"' : pf ? 'data-pf="' + pf + '" readonly tabindex="-1"' : ""} ${numeric ? 'inputmode="decimal"' : ""} ${nm === "LINE" && !pf ? 'list="inLines"' : ""} placeholder="${pf === "style" ? "Pilih style dari Line Plan" : pf ? "Terisi otomatis dari Line Plan" : auto ? (lockd ? "" : "Dihitung otomatis") : e(sample ? "contoh: " + sample : "")}"></div>`;
+          return `<div class="${wide.trim()}"><label for="f${i}">${e(h)}${lockd ? ' <span class="auto">· 🔒 terkunci</span>' : auto ? ' <span class="auto">· otomatis</span>' : pf && pf !== "style" ? ' <span class="auto">· otomatis, bisa diubah</span>' : ""}</label><input class="in-input" id="f${i}" data-i="${i}" ${lockd ? 'data-locked="1"' : ""} value="${e(val)}" ${auto ? 'readonly tabindex="-1"' : ""} ${pf === "style" ? 'data-sp="1" autocomplete="off"' : pf ? 'data-pf="' + pf + '" autocomplete="off"' : ""} ${numeric ? 'inputmode="decimal"' : ""} ${nm === "LINE" && !pf ? 'list="inLines"' : ""} placeholder="${pf === "style" ? "Pilih style dari Line Plan" : pf ? "Terisi otomatis dari Line Plan" : auto ? (lockd ? "" : "Dihitung otomatis") : e(sample ? "contoh: " + sample : "")}"></div>`;
         })
         .join("") +
       `<datalist id="inLines">${lines.map((l) => `<option value="${e(l)}">`).join("")}</datalist>`;
     {
       const sp = $("inForm").querySelector("input[data-sp]");
+      const pfs = () => [...$("inForm").querySelectorAll("input[data-pf]")];
+      pfs().forEach((x) => x.addEventListener("input", () => delete x.dataset.auto));
       if (sp)
-        stylePicker(sp, (pr) =>
-          $("inForm")
-            .querySelectorAll("input[data-pf]")
-            .forEach((inp2) => {
+        stylePicker(
+          sp,
+          (pr) =>
+            pfs().forEach((inp2) => {
               const v = pr[inp2.dataset.pf];
               inp2.value = inp2.dataset.pf === "orderQty" ? cleanNum(v) : (v ?? "");
+              inp2.dataset.auto = "1";
+            }),
+          () =>
+            pfs().forEach((x) => {
+              if (x.dataset.auto) x.value = "";
+              delete x.dataset.auto;
             }),
         );
     }
@@ -13281,7 +13256,7 @@ const INPUT_API_URL =
       const iS2 = col("STYLE"),
         sv = iS2 >= 0 ? String(out[data.headers[iS2]] ?? "").trim() : "";
       if (sv && !planList().some((r) => N(r.style).replace(/ /g, "") === N(sv).replace(/ /g, ""))) {
-        toast("Pilih STYLE dari daftar Line Plan", true);
+        if (!confirm("Style ini tidak ada di Line Plan. Tetap simpan sebagai isian manual?"))
         return;
       }
     }
@@ -13512,6 +13487,11 @@ const INPUT_API_URL =
   const nfmt = (v) => Number(v).toLocaleString("id-ID");
   let cutOpen = new Set();
   /* ----- Kelompokkan data per Style dan Lot ----- */
+  function lotSaran(o) {
+    const a = [...o.lots.values()], max = Math.max(0, ...a.map((x) => +x.lot));
+    const last = a.find((x) => +x.lot === max);
+    return String(last && PROC.some((p) => last.p[p] === undefined) ? max : max + 1);
+  }
   function cutModel() {
     const iS = col("STYLE"),
       iL = col("LOT"),
@@ -13529,7 +13509,7 @@ const INPUT_API_URL =
       }
       const l = String(r.values[iL]).trim(),
         d = dOf(r.values[col("TANGGAL")]),
-        lk2 = l + "|" + d;
+        lk2 = l.toUpperCase();
       let lo = o.lots.get(lk2);
       if (!lo) {
         lo = { lot: l, d, p: {}, size: "", line: "" };
@@ -13537,6 +13517,7 @@ const INPUT_API_URL =
       }
       if (!lo.size && col("SIZE") >= 0) lo.size = String(r.values[col("SIZE")] ?? "").trim();
       if (!lo.line && col("LINE") >= 0) lo.line = String(r.values[col("LINE")] ?? "").trim();
+      if (d > lo.d) lo.d = d;
       const p = PROC.find((x) => x.toLowerCase() === String(r.values[iP]).toLowerCase());
       if (!p) return;
       const v = numOf(r.values[iQ]);
@@ -13554,7 +13535,7 @@ const INPUT_API_URL =
         }));
       window.linkStatus(rows).forEach((od, i) => {
         const x = rows[i],
-          lo = od !== x.d && o.lots.get(x.lot + "|" + od),
+          lo = od !== x.d && o.lots.get(x.lot.toUpperCase()),
           p = PROC.find((y) => y.toLowerCase() === x.proses.toLowerCase());
         if (lo) (lo.done = lo.done || {})[p] = x.d;
       });
@@ -13660,8 +13641,7 @@ const INPUT_API_URL =
     data.rows.forEach((r) => {
       if (
         N(r.values[iS]) === N(style) &&
-        N(r.values[iL]) === N(lot) &&
-        dOf(r.values[iT]) === (d || "")
+        N(r.values[iL]) === N(lot)
       ) {
         const p = PROC.find((x) => x.toLowerCase() === String(r.values[iP]).toLowerCase());
         if (p) m[p] = r;
@@ -13679,7 +13659,7 @@ const INPUT_API_URL =
       const o = cutModel().get(N(preset));
       if (o) {
         const ls = [...new Set([...o.lots.values()].map((x) => x.lot))];
-        if (ls.every((x) => /^\d+$/.test(x))) nextLot = String(Math.max(0, ...ls.map(Number)) + 1);
+        if (ls.every((x) => /^\d+$/.test(x))) nextLot = lotSaran(o);
       } else nextLot = "1";
     }
     $("inFormTitle").textContent = r ? `Lot ${r.lot}` : "Tambah Lot";
@@ -13725,7 +13705,9 @@ const INPUT_API_URL =
     $("fStyle").addEventListener("input", cutInfo);
     $("fStyle").addEventListener("change", cutInfo);
     if (!r)
-      stylePicker($("fStyle"), () => {
+      stylePicker($("fStyle"), (pr) => {
+        const ln = $("fLine");
+        if (ln && !ln.disabled) ln.value = pr.line || "";
         cutInfo();
         try {
           if (!$("fLot").value) {
@@ -13734,7 +13716,7 @@ const INPUT_API_URL =
             $("fLot").value = !o
               ? "1"
               : ls.every((x) => /^\d+$/.test(x))
-                ? String(Math.max(0, ...ls.map(Number)) + 1)
+                ? lotSaran(o)
                 : "";
           }
         } catch (_) {}
@@ -13910,8 +13892,8 @@ const INPUT_API_URL =
     if (ed && ed.d && ed.d < todayStr()) return savePast(ed);
     const list = planStyles().length ? planStyles() : cutStyles();
     if (list.length && !list.some((x) => N(x) === N(styleIn))) {
-      toast("Style tidak ada di Line Plan. Pilih dari daftar supaya data terhubung.", true);
-      return;
+      if (!confirm("Style ini tidak ada di Line Plan. Tetap simpan sebagai isian manual?"))
+        return;
     }
     const style = list.find((x) => N(x) === N(styleIn)) || styleIn,
       vals = {};
@@ -14041,10 +14023,6 @@ const INPUT_API_URL =
       closeForm();
       return;
     }
-    if (lotRows(ed.style, ed.lot, dt).Cutting) {
-      toast("Lot ini juga di-cutting hari ini. Buka lot tanggal hari ini.", true);
-      return;
-    }
     const ops = picked.map((p) => ({
       t: "add", p, v: String(pcs), style: ed.style, lot: ed.lot, dt,
       size: read("SIZE"), line: read("LINE"),
@@ -14171,13 +14149,12 @@ const INPUT_API_URL =
       ? `${r.style} · ${dLbl(r.d)}`
       : "Pilih tanggal di kalender (tanggal lewat tidak bisa dipilih). Satu baris = produksi satu style per hari.";
     $("inForm").innerHTML =
-      `<div class="full"><label for="fStyle">Style</label><input class="in-input" id="fStyle" list="inStyles" value="${e(r ? r.style : preset || "")}" placeholder="Pilih atau ketik style" autocomplete="off"${r ? " readonly" : ""}><datalist id="inStyles">${cutStyles()
-        .map((x) => `<option value="${e(x)}">`)
-        .join("")}</datalist></div>
+      `<div class="full"><label for="fStyle">Style</label><input class="in-input" id="fStyle" value="${e(r ? r.style : preset || "")}" placeholder="Pilih atau ketik style" autocomplete="off"${r ? " readonly" : ""}></div>
    <div><label for="fDate">Tanggal</label><button type="button" class="in-input cl-datebtn" id="fDate" data-d="${e(r ? r.d : todayStr())}"${r ? " disabled" : ""}>📅 <span>${e(dLbl(r ? r.d : todayStr()))}</span></button></div>
    <div><label for="fPcs">PCS produksi</label><input class="in-input" id="fPcs" inputmode="numeric" value="${r ? e(r.pcs) : ""}" placeholder="jumlah pcs" autocomplete="off" style="text-align:center;font-weight:700"></div>
    ${r ? '<div class="full"><button type="button" class="in-btn danger" id="fDelProd" style="width:100%">Hapus produksi hari ini</button></div>' : ""}`;
     if (r) $("fDelProd").onclick = delProd;
+    else stylePicker($("fStyle"), () => {});
     bindDate(r);
     lockPast(r && r.d && r.d < todayStr());
     $("inCancel").textContent = r && r.d && r.d < todayStr() ? "Tutup" : "Batal";
@@ -14209,8 +14186,8 @@ const INPUT_API_URL =
     }
     const list = cutStyles();
     if (list.length && !list.some((x) => N(x) === N(styleIn))) {
-      toast("Style tidak ada di Run in Sewing. Pilih dari daftar supaya data terhubung.", true);
-      return;
+      if (!confirm("Style ini tidak ada di Run in Sewing. Tetap simpan sebagai isian manual?"))
+        return;
     }
     const style = list.find((x) => N(x) === N(styleIn)) || styleIn;
     const ex = ed
@@ -17035,9 +17012,11 @@ const PLAN_CSV_URL =
     }
     draw();
   }
+  window.addEventListener("planloaded", () => draw());
   function draw() {
     const box = $("crCards");
     if (!box) return;
+    if (window.planFollowRecs) rows = window.planFollowRecs(rows);
     renderTabs();
     if (state === "loading" && !rows.length) {
       box.innerHTML =
@@ -17084,7 +17063,7 @@ const PLAN_CSV_URL =
       .map((A) => {
         const a = list
           .filter((r) => areaOf(r.area) === A)
-          .sort((x, y) => (y.masuk || "").localeCompare(x.masuk || "") || y.row - x.row);
+          .sort((x, y) => String(x.line).localeCompare(String(y.line), "id", { numeric: true }) || (y.masuk || "").localeCompare(x.masuk || "") || y.row - x.row);
         const tin = a.reduce((s, r) => s + r.qin, 0),
           tout = a.reduce((s, r) => s + r.qout, 0),
           bal = a.reduce((s, r) => s + r.sisa, 0);
@@ -17139,7 +17118,8 @@ const PLAN_CSV_URL =
   }
   function styles() {
     try {
-      return [...new Set(window.getSewRows().map((x) => x.style))].filter(Boolean);
+      const plan = window.getPlanRows ? window.getPlanRows() : [];
+      return [...new Set([...plan, ...window.getSewRows()].map((x) => x.style))].filter(Boolean);
     } catch (_) {
       return [];
     }
@@ -17341,8 +17321,9 @@ const PLAN_CSV_URL =
     renderEnts();
     calc();
     const fill = () => {
-      const s = sewInfo($("crStyle").value);
-      if (!s) return;
+      const k = norm($("crStyle").value),
+        p = (window.getPlanRows ? window.getPlanRows() : []).find((x) => norm(x.style) === k),
+        s = p ? { line: p.line, buyer: p.order } : sewInfo($("crStyle").value) || {};
       if (!$("crFLine").dataset.man) $("crFLine").value = s.line || "";
       if (!$("crBuyer").dataset.man) $("crBuyer").value = s.buyer || "";
     };
@@ -17487,7 +17468,7 @@ const PLAN_CSV_URL =
     }
     const list = rows
       .slice()
-      .sort((x, y) => (y.masuk || "").localeCompare(x.masuk || "") || y.row - x.row)
+      .sort((x, y) => String(x.line).localeCompare(String(y.line), "id", { numeric: true }) || (y.masuk || "").localeCompare(x.masuk || "") || y.row - x.row)
       .slice(0, 60);
     box.innerHTML =
       '<div class="crm-h">Data tersimpan<small>Ketuk Edit atau Hapus</small></div>' +
@@ -18798,7 +18779,7 @@ window.PDFX = (function () {
   }
   const infoOf = (r) => {
     const p = planOf(r.style);
-    return { line: p ? p.r.line : r.line, buyer: p ? p.r.order : r.buyer };
+    return { line: r.line || (p ? p.r.line : ""), buyer: r.buyer || (p ? p.r.order : "") };
   };
 
   /* ===== kartu "Status Plan Cutting" di Run in Cutting ===== */
@@ -18954,7 +18935,7 @@ window.PDFX = (function () {
     ov.className = "pcut-ov";
     ov.innerHTML = `<div class="pcut-dlg" role="dialog" aria-modal="true"><h3>${r ? "Edit" : "Tambah"} ${isLoad ? "Rencana Loading" : "Rencana Potong"}</h3>
       <label>Style<div class="pcut-w"><input id="pcStyle" type="text" autocomplete="off" placeholder="Pilih style dari Line Plan" value="${e(r ? r.style : "")}"${r && isLoad ? " readonly" : ""}></div></label>
-      <div class="pcut-2"><label>Line<input id="pcLine" type="text" readonly tabindex="-1" placeholder="Otomatis" value="${e(r ? infoOf(r).line : "")}"></label><label>Buyer<input id="pcBuyer" type="text" readonly tabindex="-1" placeholder="Otomatis" value="${e(r ? infoOf(r).buyer : "")}"></label></div>
+      <div class="pcut-2"><label>Line<input id="pcLine" type="text" autocomplete="off" placeholder="Otomatis / ketik" value="${e(r ? infoOf(r).line : "")}"></label><label>Buyer<input id="pcBuyer" type="text" autocomplete="off" placeholder="Otomatis / ketik" value="${e(r ? infoOf(r).buyer : "")}"></label></div>
       ${isLoad ? '<div class="pcut-lbl">Lot <span id="pcLotHint"></span></div><div id="pcLots" class="pcut-lotbox"></div><div class="pcut-tot" id="pcTot"></div>' : '<label>Quantity (pcs)<input id="pcQty" type="number" inputmode="numeric" min="1" step="1" value="' + (r ? r.qty : "") + '"></label>'}
       <label>Tanggal<input id="pcDate" type="date" min="${min}" value="${e(r ? r.date : "")}"></label>
       <div class="pcut-btns"><button type="button" class="in-btn ghost" id="pcCancel">Batal</button><button type="button" class="in-btn" id="pcSave">Simpan</button></div></div>`;
@@ -19017,22 +18998,29 @@ window.PDFX = (function () {
       window.__cdStylePicker($("pcStyle"), (p) => {
         $("pcLine").value = p.line || "";
         $("pcBuyer").value = p.order || "";
+        $("pcLine").dataset.auto = $("pcBuyer").dataset.auto = "1";
         drawLots();
+      }, () => {
+        ["pcLine", "pcBuyer"].forEach((id) => {
+          if ($(id).dataset.auto) $(id).value = "";
+          delete $(id).dataset.auto;
+        });
       });
+    ["pcLine", "pcBuyer"].forEach((id) => $(id).addEventListener("input", () => delete $(id).dataset.auto));
 
     $("pcSave").onclick = async () => {
       const style = $("pcStyle").value.trim(),
         p = planOf(style),
         date = $("pcDate").value;
-      if (!style || !p) return bad("Pilih STYLE dari daftar Line Plan");
+      if (!style) return bad("STYLE wajib diisi");
       if (!date) return bad("Pilih tanggal");
       if (date < today() && !(r && r.date === date))
         return bad("Tanggal yang sudah lewat tidak dapat dipilih");
       const base = {
         JENIS: JENIS[key],
-        LINE: p.r.line || "",
-        BUYER: p.r.order || "",
-        STYLE: p.r.style,
+        LINE: $("pcLine").value.trim(),
+        BUYER: $("pcBuyer").value.trim(),
+        STYLE: p ? p.r.style : style,
         TANGGAL: date,
       };
       const jobs = [];
@@ -20321,16 +20309,16 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_) body #runTabs [data-t="cl"] {
     const opts = cur ? [cur] : plan;
     show(
       head(r ? "Edit PO" : "Input Cutting List") +
-        `<label>Style (dari Line Plan)</label><select id="clSt"><option value="">— Pilih —</option>${opts.map((p, i) => `<option value="${i}"${cur ? " selected" : ""}>${e(one(p.style))} · ${e(p.order)}</option>`).join("")}</select>
-      <label>Buyer</label><input id="clBr" readonly><label>Qty Order</label><input id="clOq" inputmode="numeric" placeholder="Isi Qty Order">
+        `<label>Style (ketik atau pilih dari Line Plan)</label><input id="clSt" list="clStL" autocomplete="off" value="${cur ? e(cur.style) : ""}"><datalist id="clStL">${opts.map((p) => `<option value="${e(p.style)}"></option>`).join("")}</datalist>
+      <label>Buyer</label><input id="clBr"><label>Qty Order</label><input id="clOq" inputmode="numeric" placeholder="Isi Qty Order">
       <label>PO / Retail / Catalog</label><select id="clTy"><option value="">— Pilih —</option><option>PO</option><option>Retail</option><option>Catalog</option></select>
       <div id="clPoBox" hidden><label>Nomor PO (huruf dan angka)</label><input id="clPo" autocapitalize="characters" value="${e(r ? r.po : "")}"></div>
       <label>To Cut (Size dan Qty)</label><div id="clSz"></div><button class="b" data-add>+ Size</button>
       <p><b id="clTot"></b></p><button class="b p" data-ok>Simpan</button><p id="clMsg"></p>`,
     );
     const fill = () => {
-      const p = opts[$("clSt").value];
-      $("clBr").value = p ? p.order || "" : "";
+      const p = clFind();
+      if (p && !p.manual) { $("clBr").value = p.order || ""; $("clBr").dataset.auto = "1"; } else if ($("clBr").dataset.auto) { $("clBr").value = ""; delete $("clBr").dataset.auto; }
     };
     const sizes = () =>
       [...$("clSz").children]
@@ -20357,6 +20345,11 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_) body #runTabs [data-t="cl"] {
     const poBox = () => ($("clPoBox").hidden = $("clTy").value !== "PO");
     $("clTy").onchange = poBox;
     poBox();
+    const clFind = () => {
+      const v = $("clSt").value.trim();
+      if (!v) return;
+      return opts.find((p) => String(p.style).trim().toUpperCase() === v.toUpperCase()) || { style: v, order: $("clBr").value.trim(), manual: true };
+    };
     $("clSt").onchange = fill;
     $("clOq").value = r ? r.orderQty || "" : "";
     fill();
@@ -20364,7 +20357,7 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_) body #runTabs [data-t="cl"] {
     on("[data-back]", () => (r ? detail(r) : styles()));
     on("[data-add]", () => add());
     on("[data-ok]", (b) => {
-      const p = opts[$("clSt").value],
+      const p = clFind(),
         ty = $("clTy").value,
         po = ty === "PO" ? one($("clPo").value).toUpperCase() : "",
         sz = sizes().filter((s) => s[1] > 0),
