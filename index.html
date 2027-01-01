@@ -10056,7 +10056,7 @@ window.smartMatch = function (query, row) {
               >
               <div class="navdropdown">
                 <button class="navpill" onclick="toggleNavMenu('monitorMenu')">
-                  <b class="nv-ic">▦</b> <span>Monitor ▾</span>
+                  <b class="nv-ic">▦</b> <span>Monitor</span><i class="nv-caret" aria-hidden="true"></i>
                 </button>
                 <div class="navmenu" id="monitorMenu">
                   <a
@@ -17017,7 +17017,11 @@ const PLAN_CSV_URL =
           .map((h) => ({ d: String(h.d || ""), q: +h.q || 0, legacy: !!h.legacy }))
           .sort((a, b) => a.d.localeCompare(b.d));
         if (!hist.length && qout > 0) hist = [{ d: x.keluar || "", q: qout, legacy: true }];
-        return Object.assign({}, x, { pcs: qin, qin, qout, sisa: Math.max(qin - qout, 0), hist });
+        let histIn = (Array.isArray(x.histIn) ? x.histIn : [])
+          .map((h) => ({ d: String(h.d || ""), q: +h.q || 0 }))
+          .sort((a, b) => a.d.localeCompare(b.d));
+        if (histIn.reduce((t, h) => t + h.q, 0) !== qin) histIn = [];
+        return Object.assign({}, x, { pcs: qin, qin, qout, sisa: Math.max(qin - qout, 0), hist, histIn });
       });
       state = "ok";
     } catch (er) {
@@ -17149,6 +17153,13 @@ const PLAN_CSV_URL =
       o: h.d || "",
       legacy: !!h.legacy,
     }));
+    const ins = !r
+      ? [{ d: TD, q: "", o: "", auto: true }]
+      : r.histIn && r.histIn.length
+        ? r.histIn.map((h) => ({ d: h.d, q: h.q, o: h.d }))
+        : r.qin > 0
+          ? [{ d: r.masuk || "", q: r.qin, o: r.masuk || "" }]
+          : [];
     const dtf = (id, label, val, req, clr) =>
       `<div class="crx-f"><label class="crx-l" for="${id}">${label}${req ? "<em>*</em>" : ""}</label><div class="crx-dt" id="${id}W"><span class="crx-dtxt" id="${id}T"></span>${clr ? `<button type="button" class="crx-x" data-clr="${id}" aria-label="Clear date" hidden>×</button>` : ""}${ICO}<input class="crx-dn" type="date" id="${id}" min="${TD}" value="${e(val)}"></div></div>`;
     dlg.innerHTML = `<form class="cr-box crx" id="crForm" novalidate>
@@ -17164,9 +17175,13 @@ const PLAN_CSV_URL =
               <section class="crx-sec"><h4>Tanggal</h4>
                 <div class="crx-grid3">${dtf("crIn", "Date In Cutting", orig.crIn || TD, true, false)}<div class="crx-f"><span class="crx-l">Date Out Cutting<small class="crx-lock" title="Terisi otomatis dari tanggal pengeluaran terakhir">🔒</small></span><div class="crx-dt locked" id="crOutW" aria-disabled="true"><span class="crx-dtxt ph" id="crOutT">–</span>${ICO}</div></div>${dtf("crDely", "Delivery Date", orig.crDely, false, true)}</div>
               </section>
-              <section class="crx-sec"><h4>Kuantitas</h4>
+              <section class="crx-sec"><h4>Pemasukan ke cutting</h4>
+          <div id="crIns"></div>
+          <button type="button" class="crx-add" id="crAddIn">+ Tambah pemasukan</button>
+        </section>
+        <section class="crx-sec"><h4>Kuantitas</h4>
                 <div class="crx-grid3">
-                  <div class="crx-f"><label class="crx-l" for="crQin">Qty Masuk (pcs)<em>*</em></label><input class="crx-in crx-num" id="crQin" type="number" inputmode="numeric" min="0" step="1" value="${r ? r.qin : ""}"></div>
+                  <div class="crx-f"><label class="crx-l" for="crQin">Qty Masuk (pcs) · otomatis</label><input class="crx-in crx-num" id="crQin" readonly tabindex="-1" value="0"></div>
                   <div class="crx-f"><label class="crx-l" for="crQout">Qty Keluar (pcs) · otomatis</label><input class="crx-in crx-num" id="crQout" readonly tabindex="-1" value="0"></div>
                   <div class="crx-f"><span class="crx-l">Sisa (pcs) · otomatis</span><div class="crx-sisa" id="crSisa" data-s="pos" aria-live="polite"><span id="crSisaV">0</span><small id="crSisaH"></small></div></div>
                 </div>
@@ -17240,6 +17255,7 @@ const PLAN_CSV_URL =
     });
     /* Qty Keluar, Date Out (terakhir) & Sisa dihitung otomatis dari daftar pengeluaran */
     const calc = () => {
+      $("crQin").value = ins.reduce((t, x) => t + (Number(x.q) || 0), 0);
       const i = parseInt($("crQin").value, 10) || 0,
         o = ents.reduce((t, x) => t + (Number(x.q) || 0), 0),
         s = i - o,
@@ -17277,7 +17293,74 @@ const PLAN_CSV_URL =
           )
           .join("");
     };
-    const eb = $("crEnts");
+    const eb = $("crEnts"),
+      ib = $("crIns");
+    const renderIns = () => {
+      ib.innerHTML = !ins.length
+        ? '<div class="crx-empty">Belum ada pemasukan.<br>Tambahkan tanggal dan qty setiap barang masuk ke cutting. Qty Masuk terisi otomatis.</div>'
+        : '<div class="crx-eh"><span>Tanggal masuk</span><span>Qty (pcs)</span><span></span></div>' +
+          ins
+            .map(
+              (x, i) =>
+                `<div class="crx-er"><div class="crx-dt" id="crM${i}W"><span class="crx-dtxt ${x.d ? "" : "ph"}" id="crM${i}T">${x.d ? fd(x.d) : "Select date"}</span>${ICO}<input class="crx-dn" type="date" data-md="${i}" value="${e(x.d)}" aria-label="Tanggal masuk ${i + 1}"></div><input class="crx-in crx-num" type="number" inputmode="numeric" min="1" step="1" data-mq="${i}" value="${x.q}" aria-label="Qty masuk ${i + 1}"><button type="button" class="crx-edel" data-mdel="${i}" aria-label="Hapus pemasukan ${i + 1}">×</button></div>`,
+            )
+            .join("");
+    };
+    const onInDate = (ev) => {
+      const t = ev.target.closest("[data-md]");
+      if (!t) return;
+      const i = +t.dataset.md,
+        x = ins[i];
+      if (t.value === x.d) return;
+      if (t.value && t.value < TD && t.value !== x.o) {
+        t.value = x.d;
+        err(PAST);
+        return;
+      }
+      err("");
+      x.d = t.value;
+      x.auto = false;
+      $("crM" + i + "T").textContent = x.d ? fd(x.d) : "Select date";
+      $("crM" + i + "T").classList.toggle("ph", !x.d);
+      $("crM" + i + "W").classList.remove("bad");
+    };
+    ib.addEventListener("input", (ev) => {
+      const q = ev.target.closest("[data-mq]");
+      if (!q) return onInDate(ev);
+      ins[+q.dataset.mq].q = q.value;
+      q.classList.remove("bad");
+      err("");
+      calc();
+    });
+    ib.addEventListener("change", onInDate);
+    ib.addEventListener("click", (ev) => {
+      const d = ev.target.closest("[data-mdel]");
+      if (d) {
+        ins.splice(+d.dataset.mdel, 1);
+        renderIns();
+        calc();
+        return;
+      }
+      const t = ev.target.closest("[data-md]");
+      if (t) {
+        try {
+          if (t.showPicker) t.showPicker();
+        } catch (_) {}
+      }
+    });
+    $("crAddIn").onclick = () => {
+      ins.push({ d: TD, q: "", o: "" });
+      renderIns();
+      calc();
+      const q = ib.querySelector('[data-mq="' + (ins.length - 1) + '"]');
+      if (q) q.focus();
+    };
+    $("crIn").addEventListener("change", () => {
+      if (ins[0] && ins[0].auto) {
+        ins[0].d = $("crIn").value;
+        renderIns();
+      }
+    });
     const onDate = (ev) => {
       const t = ev.target.closest("[data-ed]");
       if (!t) return;
@@ -17327,10 +17410,7 @@ const PLAN_CSV_URL =
       const q = eb.querySelector('[data-eq="' + (ents.length - 1) + '"]');
       if (q) q.focus();
     };
-    $("crQin").addEventListener("input", () => {
-      $("crQin").classList.remove("bad");
-      calc();
-    });
+    renderIns();
     renderEnts();
     calc();
     const fill = () => {
@@ -17378,7 +17458,16 @@ const PLAN_CSV_URL =
       ])
         if ($(id).value && $(id).value < TD && $(id).value !== orig[id])
           return fail(lb + " tidak boleh tanggal yang sudah lewat.", $(id + "W"));
-      if ($("crQin").value === "" || i < 0) return fail("Qty Masuk wajib diisi.", $("crQin"));
+      if (!ins.length) return fail("Tambahkan minimal satu pemasukan.", $("crAddIn"));
+      for (let k = 0; k < ins.length; k++) {
+        const x = ins[k],
+          n = "Pemasukan " + (k + 1) + ": ";
+        if (!x.d) return fail(n + "tanggal masuk wajib diisi.", $("crM" + k + "W"));
+        if (!(Number(x.q) > 0))
+          return fail(n + "qty harus lebih dari 0.", ib.querySelector('[data-mq="' + k + '"]'));
+        if (x.d < $("crIn").value)
+          return fail(n + "tanggal tidak boleh sebelum Date In Cutting.", $("crM" + k + "W"));
+      }
       for (let k = 0; k < ents.length; k++) {
         const x = ents[k],
           n = "Pengeluaran " + (k + 1) + ": ";
@@ -17411,6 +17500,11 @@ const PLAN_CSV_URL =
         "QTY MASUK": String(i),
         "QTY KELUAR": String(o),
         SISA: String(Math.max(i - o, 0)),
+        "RIWAYAT MASUK": ins
+          .slice()
+          .sort((x, y) => x.d.localeCompare(y.d))
+          .map((x) => x.d + ":" + Number(x.q))
+          .join("; "),
         "RIWAYAT KELUAR": es.map((x) => x.d + ":" + Number(x.q)).join("; "),
         KERUSAKAN: $("crRusak").value.trim(),
         KESULITAN: $("crSulit").value.trim(),
@@ -17503,7 +17597,7 @@ const PLAN_CSV_URL =
         ? list
             .map(
               (r) =>
-                `<div class="crm-row"><span class="crm-a ${areaOf(r.area) === "Washing" ? "w" : ""}">${e(areaOf(r.area) || r.area || "–")}</span><div class="crm-t"><b>${e(r.style)}</b><small>Line ${e(r.line || "–")} · ${e(r.buyer || "–")} · In ${fd(r.masuk)} · Masuk ${nf(r.qin)} / Keluar ${nf(r.qout)}</small></div><div class="crm-q"><b>${nf(r.sisa)}</b><small>sisa</small></div><div class="crm-b"><button type="button" data-ed="${r.row}">✎ Edit</button><button type="button" class="del" data-del="${r.row}">🗑 Hapus</button></div></div>`,
+                `<div class="crm-row"><span class="crm-a ${areaOf(r.area) === "Washing" ? "w" : ""}">${e(areaOf(r.area) || r.area || "–")}</span><div class="crm-t"><b>${e(r.style)}</b><small>Line ${e(r.line || "–")} · ${e(r.buyer || "–")} · In ${fd(r.masuk)} · Masuk ${nf(r.qin)} / Keluar ${nf(r.qout)}</small></div><div class="crm-q${r.sisa > 0 ? " open" : ""}"><b>${nf(r.sisa)}</b><small>sisa</small></div><div class="crm-b"><button type="button" data-ed="${r.row}">✎ Edit</button><button type="button" class="del" data-del="${r.row}">🗑 Hapus</button></div></div>`,
             )
             .join("")
         : '<div class="cr-empty">' + (qm ? "Tidak ada data yang cocok." : "Belum ada data " + A + ".") + "</div>");
@@ -20847,6 +20941,28 @@ html[data-device="tv"] #clOv#clOv #clB:has(> .tb) {
 html[data-device="tv"] #clOv #clB {
   zoom: var(--tv-zoom, 1);
 }
+</style>
+<style>
+/* ===== Premium: Check & Replacement + panah dropdown di dalam kotak ===== */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .nv-caret{display:inline-grid;place-items:center;width:20px;height:20px;margin-left:8px;border-radius:6px;background:rgba(127,140,160,.14);vertical-align:middle;flex:none}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .nv-caret::before{content:"";width:5px;height:5px;margin-top:-3px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body select{-webkit-appearance:none!important;appearance:none!important;padding-right:42px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%237c8798' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 16px center!important;background-size:12px 8px!important}
+
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body section:has(#inCrList) .in-files{display:grid!important;grid-template-columns:1fr 1fr!important;gap:6px!important;padding:6px!important;border:1px solid var(--line)!important;border-radius:16px!important;background:rgba(127,140,160,.1)!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body section:has(#inCrList) .in-file{opacity:1!important;box-shadow:none!important;border:1px solid transparent!important;background:transparent!important;border-radius:12px!important;margin:0!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body section:has(#inCrList) .in-file[aria-pressed="true"]{background:var(--surface)!important;border-color:var(--line)!important;box-shadow:0 4px 14px rgba(17,28,48,.12),inset 0 -3px 0 #d97706!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body section:has(#inCrList) .in-file[aria-pressed="false"] strong{opacity:.65}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body section:has(#inCrList) .in-bar{display:flex!important;gap:10px!important;flex-wrap:wrap!important;align-items:stretch!important;margin:12px 0!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body section:has(#inCrList) #inCrQ{flex:1 1 240px!important;width:auto!important;border-radius:12px!important;margin:0!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body section:has(#inCrList) #inCrAdd{flex:0 0 auto!important;border-radius:12px!important;padding:0 22px!important;min-height:48px!important;background:var(--ink)!important;border-color:var(--ink)!important;color:var(--surface)!important;font-weight:800!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body section:has(#inCrList) .crm-row{border:1px solid var(--line)!important;border-radius:14px!important;padding:14px 18px!important;box-shadow:0 1px 3px rgba(17,28,48,.06)!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body section:has(#inCrList) .crm-row:hover{border-color:rgba(217,119,6,.55)!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body section:has(#inCrList) .crm-t b{font-size:16px!important;letter-spacing:-.005em}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body section:has(#inCrList) .crm-q{min-width:64px;text-align:center;padding:5px 10px;border-radius:10px;background:rgba(127,140,160,.1);color:var(--ink);font-variant-numeric:tabular-nums}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body section:has(#inCrList) .crm-q.open b{color:#d97706!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body section:has(#inCrList) .crm-a{background:var(--ink)!important;color:var(--surface)!important;border-radius:2px!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body section:has(#inCrList) .crm-b button{border-radius:9px!important;min-height:38px}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body section:has(#inCrList) :focus-visible{outline:2px solid #d97706!important;outline-offset:2px}
 </style>
 </body>
 </html>
