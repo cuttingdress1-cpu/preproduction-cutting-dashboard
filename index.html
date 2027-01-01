@@ -1,4 +1,4 @@
-  <!-- ===== PENGATURAN HALAMAN: judul, ikon, pustaka luar ===== -->
+<!-- ===== PENGATURAN HALAMAN: judul, ikon, pustaka luar ===== -->
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -13588,6 +13588,7 @@ const INPUT_API_URL =
           proses: String(r.values[iP]).trim(),
           pcs: numOf(r.values[iQ]),
           d: dOf(r.values[col("TANGGAL")]),
+          asal: col("ASAL") >= 0 ? dOf(r.values[col("ASAL")]) : "",
         }));
       window.linkStatus(rows).forEach((od, i) => {
         const x = rows[i],
@@ -13883,6 +13884,7 @@ const INPUT_API_URL =
               { STYLE: o.style, LOT: o.lot, PROSES: o.p, PCS: o.v, TANGGAL: o.dt },
               iZ >= 0 && o.size ? { [sizeKey()]: o.size } : {},
               iLn >= 0 && o.line ? { [data.headers[iLn]]: o.line } : {},
+              o.asal ? { ASAL: o.asal } : {},
             ),
           });
           const v = data.headers.map(() => "");
@@ -13893,6 +13895,7 @@ const INPUT_API_URL =
           if (col("TANGGAL") >= 0) v[col("TANGGAL")] = o.dt;
           if (iZ >= 0) v[iZ] = o.size || "";
           if (iLn >= 0) v[iLn] = o.line || "";
+          if (col("ASAL") >= 0) v[col("ASAL")] = o.asal || "";
           data.rows.push({ row: j.row, values: v });
         } else if (o.t === "upd") {
           await api({
@@ -14077,8 +14080,20 @@ const INPUT_API_URL =
   async function savePast(ed) {
     const ex = lotRows(ed.style, ed.lot, ed.d),
       dt = todayStr(),
-      pcs = ex.Cutting ? numOf(ex.Cutting.values[col("PCS")]) : 0,
-      read = (n) => (ex.Cutting && col(n) >= 0 ? String(ex.Cutting.values[col(n)] ?? "").trim() : "");
+      iQ = col("PCS"),
+      sama = (x, p) =>
+        N(String(x.values[col("STYLE")])) === N(ed.style) &&
+        String(x.values[col("LOT")]).trim().toUpperCase() === String(ed.lot).trim().toUpperCase() &&
+        String(x.values[col("PROSES")]).trim().toLowerCase() === p,
+      /* baris Cutting: di tanggal ini, atau yang terakhir untuk lot ini */
+      cutRow =
+        ex.Cutting ||
+        data.rows
+          .filter((x) => sama(x, "cutting"))
+          .sort((a, b) => dOf(b.values[col("TANGGAL")]).localeCompare(dOf(a.values[col("TANGGAL")])))[0],
+      pcs = cutRow ? numOf(cutRow.values[iQ]) : 0,
+      asal = cutRow ? dOf(cutRow.values[col("TANGGAL")]) : "",
+      read = (n) => (cutRow && col(n) >= 0 ? String(cutRow.values[col(n)] ?? "").trim() : "");
     const picked = ST3.filter((p) => {
       const b = $("fp_" + p);
       return !b.disabled && +b.dataset.state === 2;
@@ -14088,7 +14103,7 @@ const INPUT_API_URL =
       return;
     }
     const ops = picked.map((p) => ({
-      t: "add", p, v: String(pcs), style: ed.style, lot: ed.lot, dt,
+      t: "add", p, v: String(pcs), style: ed.style, lot: ed.lot, dt, asal,
       size: read("SIZE"), line: read("LINE"),
     }));
     const b = $("inSave");
@@ -15006,30 +15021,42 @@ const PLAN_CSV_URL =
   /* ----- Hubungkan status (Selasa) ke tanggal Cutting (Senin) ----- */
   window.linkStatus = function (rows) {
     const id = (r) => String(r.lot).trim().toLowerCase(),
-      is = (r, p) => String(r.proses).trim().toLowerCase() === p,
+      pr = (r) => String(r.proses).trim().toLowerCase(),
       cut = new Map(),
-      used = new Set(),
+      sisa = new Map(),
       out = rows.map((r) => r.d);
     rows.forEach((r) => {
-      if (!is(r, "cutting") || !(r.pcs > 0)) return;
+      if (pr(r) !== "cutting" || !(r.pcs > 0)) return;
       const m = cut.get(id(r)) || new Map();
       m.set(r.d, (m.get(r.d) || 0) + r.pcs);
       cut.set(id(r), m);
     });
-    const st = rows
-      .map((r, i) => ({ r, i, p: String(r.proses).trim().toLowerCase() }))
-      .filter((x) => ["numbering", "repining", "gosok", "fuse", "loading"].includes(x.p) && x.r.pcs > 0)
+    const tgl = (r) => cut.get(id(r)) || new Map(),
+      left = (r, d) => {
+        const k = pr(r) + "|" + id(r) + "|" + d;
+        return sisa.has(k) ? sisa.get(k) : tgl(r).get(d) || 0;
+      },
+      pakai = (r, d) => sisa.set(pr(r) + "|" + id(r) + "|" + d, left(r, d) - (pr(r) === "loading" ? r.pcs : left(r, d)));
+    let st = rows
+      .map((r, i) => ({ r, i }))
+      .filter((x) => ["numbering", "repining", "gosok", "fuse", "loading"].includes(pr(x.r)) && x.r.pcs > 0)
       .sort((a, b) => String(a.r.d).localeCompare(String(b.r.d)));
-    const same = (x) => (cut.get(id(x.r)) || new Map()).has(x.r.d);
-    st.filter(same).forEach((x) => used.add(x.p + "|" + id(x.r) + "|" + x.r.d));
-    st.filter((x) => !same(x)).forEach(({ r, i, p }) => {
-      const open = [...(cut.get(id(r)) || new Map()).entries()]
-        .filter(([d]) => d < r.d && !used.has(p + "|" + id(r) + "|" + d))
-        .sort((a, b) => b[0].localeCompare(a[0]));
-      const hit = open.find(([, n]) => n === r.pcs) || open[0];
+    /* 1) yang tanggal asalnya tercatat, 2) Cutting di hari yang sama, 3) perkiraan */
+    [(r) => r.asal, (r) => r.d].forEach((ambil) => {
+      st = st.filter(({ r, i }) => {
+        const d = ambil(r);
+        if (!d || !tgl(r).has(d)) return true;
+        out[i] = d;
+        pakai(r, d);
+        return false;
+      });
+    });
+    st.forEach(({ r, i }) => {
+      const open = [...tgl(r).keys()].filter((d) => d < r.d && left(r, d) > 0).sort((a, b) => b.localeCompare(a));
+      const hit = open.find((d) => left(r, d) === r.pcs) || open[0];
       if (!hit) return;
-      out[i] = hit[0];
-      used.add(p + "|" + id(r) + "|" + hit[0]);
+      out[i] = hit;
+      pakai(r, hit);
     });
     return out;
   };
@@ -15049,7 +15076,7 @@ const PLAN_CSV_URL =
         m.set(k, o);
       }
       o.tot[p] += r.pcs;
-      o.lots.push({ lot: String(r.lot).trim(), proses: p, pcs: r.pcs, d: r.d, size: r.size || "", line: r.line || "" });
+      o.lots.push({ lot: String(r.lot).trim(), proses: p, pcs: r.pcs, d: r.d, asal: r.asal || "", size: r.size || "", line: r.line || "" });
     });
     window.cutTotals = m;
     const pm = new Map();
@@ -15176,6 +15203,7 @@ const PLAN_CSV_URL =
             d: nD(r[4]),
             size: String(r[5] || "").trim(),
             line: String(r[6] || "").trim(),
+            asal: nD(r[7]),
           };
           if (!x.line) x.line = oldLn.get(lnKey(x)) || "";
           if (!x.size)
@@ -15321,8 +15349,9 @@ const PLAN_CSV_URL =
         const c = procCalc(key, l),
           pd = c ? c.pd : 0,
           pb = c ? c.pb : 0,
-          has = pd > 0 || pb > 0;
-        return `<div class="pc-i lk dt" role="button" tabindex="0" data-k="${e(key)}" data-p="${l}" aria-label="Lihat detail ${l}"><span>${l}</span><b${pd ? "" : ' class="na"'}>${pd ? fmt(pd) : has ? "0" : "–"}</b>${has ? `<div class="pc-sub"><i class="ok">Selesai ${fmt(pd)}</i><i class="no${pb ? "" : " zero"}">Belum ${fmt(pb)}</i></div>` : ""}</div>`;
+          has = pd > 0 || pb > 0,
+          u = " lot";
+        return `<div class="pc-i lk dt" role="button" tabindex="0" data-k="${e(key)}" data-p="${l}" aria-label="Lihat detail ${l}"><span>${l}</span><b${pd ? "" : ' class="na"'}>${pd ? fmt(pd) : has ? "0" : "–"}</b>${has ? `<div class="pc-sub"><i class="ok">Selesai ${fmt(pd)}${u}</i><i class="no${pb ? "" : " zero"}">Belum ${fmt(pb)}${u}</i></div>` : ""}</div>`;
       }
       return `<div class="pc-i${lk ? " lk" : ""}"><span>${l}</span><b${v ? "" : ' class="na"'}>${v ? fmt(v) : "–"}</b></div>`;
     };
@@ -15337,7 +15366,19 @@ const PLAN_CSV_URL =
     if (cutState === "ok" && items.length) {
       box.innerHTML =
         `<article class="cc cc-total"><header><span class="pc-line">${D ? e(dFull(D)) : "Total"}</span><h3>${items.length} style</h3></header><div class="pc-grid">${grid(
-          tot,
+          Object.assign(
+            {},
+            tot,
+            Object.fromEntries(
+              CHKP.map((p) => [
+                p,
+                items.reduce(
+                  (a, x) => a + new Set(vOf(x.o).lots.filter((l) => l.proses === p && l.pcs > 0).map((l) => l.lot)).size,
+                  0,
+                ),
+              ]),
+            ),
+          ),
           items.reduce((a, x) => a + new Set(vOf(x.o).lots.map((l) => l.lot)).size, 0),
           undefined,
           items.flatMap((x) => vOf(x.o).lots),
@@ -15685,16 +15726,22 @@ const PLAN_CSV_URL =
     if (pr === "Numbering" || pr === "Loading") cut.forEach((x, kk) => pend.has(kk) || pend.set(kk, x));
     const sudah = [...done.values()].filter((x) => !D || x.d === D).sort(srt),
       belum = [...pend.entries()]
-        .filter(([kk, x]) => !done.has(kk) && (!D || x.d === D))
-        .map(([kk, x]) => ({ lot: x.lot, d: x.d, pcs: (cut.get(kk) || { pcs: 0 }).pcs }))
+        .filter(([kk, x]) => !D || x.d === D)
+        .map(([kk, x]) => {
+          const c = (cut.get(kk) || { pcs: 0 }).pcs,
+            sudahPcs = (done.get(kk) || { pcs: 0 }).pcs;
+          return { lot: x.lot, d: x.d, pcs: c, ada: !done.has(kk) };
+        })
+        .filter((x) => x.ada)
         .sort(srt);
     return {
       o,
       D,
       sudah,
       belum,
-      pd: sudah.reduce((a, x) => a + x.pcs, 0),
-      pb: belum.reduce((a, x) => a + x.pcs, 0),
+      /* Numbering, Repining, Gosok, Fuse, Loading dihitung per lot */
+      pd: sudah.length,
+      pb: belum.length,
     };
   }
   /* ----- Jendela daftar lot per proses ----- */
@@ -15703,9 +15750,9 @@ const PLAN_CSV_URL =
     if (!c) return;
     const { o, D, sudah, belum } = c;
     const row = (x, ok) =>
-      `<div class="pd-r${ok ? " ok" : ""}"><span class="pd-ic">${ok ? "✓" : "○"}</span><b>Lot ${e(x.lot)}</b><em>${e(dShort(x.d))}</em><i>${fmt(x.pcs)} pcs</i></div>`;
+      `<div class="pd-r${ok ? " ok" : ""}"><span class="pd-ic">${ok ? "✓" : "○"}</span><b>Lot ${e(x.lot)}</b><em>${e(dShort(x.d))}</em></div>`;
     const sec = (t, arr, ok, emp) =>
-      `<div class="pd-h ${ok ? "ok" : "no"}">${t}<u>${arr.length} lot · ${fmt(arr.reduce((a, x) => a + x.pcs, 0))} pcs</u></div>${arr.length ? arr.map((x) => row(x, ok)).join("") : `<div class="pd-e">${emp}</div>`}`;
+      `<div class="pd-h ${ok ? "ok" : "no"}">${t}<u>${arr.length} lot</u></div>${arr.length ? arr.map((x) => row(x, ok)).join("") : `<div class="pd-e">${emp}</div>`}`;
     const n = document.createElement("div");
     n.className = "dh-pop";
     n.innerHTML = `<div class="gl-b pd-b"><h3>${e(pr)}</h3><p>${e(o.style)}${D ? " · " + e(dFull(D)) : ""}</p>${sec("Sudah dikerjakan", sudah, true, "Belum ada lot yang selesai.")}${sec("Belum dikerjakan", belum, false, "Tidak ada lot yang menunggu proses ini.")}<button type="button" class="in-btn primary">Tutup</button></div>`;
@@ -16125,24 +16172,26 @@ const PLAN_CSV_URL =
         doc = X.create("l"),
         scope = downloadScopeLabel(),
         f = (v) => (typeof v === "number" ? v.toLocaleString("id-ID") : v);
-      const CP = ["Repining", "Gosok", "Fuse"];
+      const CP = ["Numbering", "Repining", "Gosok", "Fuse", "Loading"];
       const prc = (r, pr) => {
-        const cut = new Map(),
-          done = new Map(),
-          pend = new Set();
-        r.lots.forEach((l) => {
-          const kk = l.lot + "|" + (l.d || "");
-          if (l.proses === "Cutting") cut.set(kk, (cut.get(kk) || 0) + l.pcs);
-          else if (l.proses === pr) {
-            if (l.pcs > 0) done.set(kk, (done.get(kk) || 0) + l.pcs);
-            else pend.add(kk);
-          }
-        });
-        const pd = [...done.values()].reduce((a, b) => a + b, 0),
-          pb = [...pend].filter((kk) => !done.has(kk)).reduce((a, kk) => a + (cut.get(kk) || 0), 0);
-        return { pd, pb, has: pd > 0 || pb > 0 };
-      };
-      const nlot = (r) => new Set(r.lots.map((l) => l.lot)).size;
+          const cut = new Map(),
+            done = new Map(),
+            pend = new Set(),
+            od = window.linkStatus(r.lots); /* sama seperti layar */
+          r.lots.forEach((l, i) => {
+            const kk = l.lot + "|" + (od[i] || "");
+            if (l.proses === "Cutting") cut.set(kk, (cut.get(kk) || 0) + l.pcs);
+            else if (l.proses === pr) {
+              if (l.pcs > 0) done.set(kk, (done.get(kk) || 0) + l.pcs);
+              else pend.add(kk);
+            }
+          });
+          if (pr === "Numbering" || pr === "Loading") cut.forEach((v, kk) => pend.add(kk));
+          const pd = done.size,
+            pb = [...pend].filter((kk) => !done.has(kk)).length;
+          return { pd, pb, has: pd > 0 || pb > 0 };
+        };
+        const nlot = (r) => new Set(r.lots.map((l) => l.lot)).size;
       let y = X.head(doc, "LAPORAN PRODUKSI: RUN IN CUTTING", scope, [
         ["Jumlah style", String(d.length)],
       ]);
@@ -16151,7 +16200,8 @@ const PLAN_CSV_URL =
       const cellP = (r, p) => {
         if (CP.includes(p)) {
           const c = prc(r, p);
-          return c.has ? "Selesai " + f(c.pd) + "\nBelum " + f(c.pb) : "-";
+          const u = " lot";
+          return c.has ? "Selesai " + f(c.pd) + u + "\nBelum " + f(c.pb) + u : "-";
         }
         return r.tot[p] ? f(r.tot[p]) : "-";
       };
@@ -16169,7 +16219,8 @@ const PLAN_CSV_URL =
             a += c.pd;
             b += c.pb;
           });
-          return a || b ? "Selesai " + f(a) + "\nBelum " + f(b) : "-";
+          const u = " lot";
+          return a || b ? "Selesai " + f(a) + u + "\nBelum " + f(b) + u : "-";
         }
         const t = d.reduce((a, r) => a + (r.tot[p] || 0), 0);
         return t ? f(t) : "-";
@@ -17041,7 +17092,10 @@ const PLAN_CSV_URL =
     String(s || "")
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, "");
-  const balAt = (r, date) => r.qin - r.hist.reduce((t, h) => t + (h.d && h.d <= date ? h.q : 0), 0);
+  const sampai = (a, date) => a.reduce((t, h) => t + (h.d && h.d <= date ? h.q : 0), 0);
+  const inAt = (r, date) =>
+    r.histIn && r.histIn.length ? sampai(r.histIn, date) : !r.masuk || r.masuk <= date ? r.qin : 0;
+  const balAt = (r, date) => inAt(r, date) - sampai(r.hist, date);
   const carried = (r, date) => !!r.masuk && r.masuk < date && balAt(r, date) > 0;
   const isDone = (r) => (r.qin > 0 ? r.sisa <= 0 : !!r.keluar);
   const areaOf = (v) =>
@@ -17133,16 +17187,25 @@ const PLAN_CSV_URL =
     const lf = ls ? ls.value : "all";
     const qq = norm(q),
       date = window.dayFilter || "";
-    const list = rows.filter(
+    const dipilih = rows.filter(
       (r) =>
         (lf === "all" || String(r.line) === lf) &&
         (!date ||
           r.masuk === date ||
           r.keluar === date ||
           r.hist.some((h) => h.d === date) ||
+          (r.histIn || []).some((h) => h.d === date) ||
           carried(r, date)) &&
         (!qq || norm(r.style + r.buyer).includes(qq)),
     );
+    /* bila tanggal dipilih, angka dihitung sampai tanggal itu saja */
+    const list = !date
+      ? dipilih
+      : dipilih.map((r) => {
+          const qin = inAt(r, date),
+            qout = sampai(r.hist, date);
+          return Object.assign({}, r, { qin, qout, sisa: Math.max(qin - qout, 0), hist: r.hist.filter((h) => !h.d || h.d <= date), histIn: [] , pcs: qin });
+        });
     lastList = list;
     AREAS.forEach((A) => (cnt[A] = list.filter((r) => areaOf(r.area) === A).length));
     renderTabs();
@@ -17158,7 +17221,7 @@ const PLAN_CSV_URL =
           ? a
               .map(
                 (r) =>
-                  `<div class="cr-item ${isDone(r) ? "ok" : "wait"}"><div class="cr-top"><span class="pc-line">${e(r.line || "–")}</span><div class="cr-ti"><b title="${e(r.style)}">${e(r.style)}</b><small>Buyer · ${e(r.buyer || "–")}</small></div><div class="cr-qty"><b>${nf(r.sisa)}</b><small>sisa</small></div></div><div class="cr-stat"><span class="cr-pill">${isDone(r) ? "✓ Sudah dikerjakan" : "● Belum dikerjakan"}</span>${date && r.masuk && r.masuk < date && balAt(r, date) > 0 ? `<span class="cr-pill carry">↪ Sisa terbawa dari ${fd(r.masuk)}</span>` : ""}</div><div class="cr-qrow"><div><i>Qty Masuk</i><b>${nf(r.qin)}</b></div><div><i>Qty Keluar</i><b>${nf(r.qout)}</b></div><div class="${r.sisa > 0 ? "bal" : "zero"}"><i>Sisa</i><b>${nf(r.sisa)}</b></div></div><div class="cr-dates"><div><i>Date In Cutting</i><span>${fd(r.masuk)}</span></div><div><i>Date Out Cutting</i><span>${r.keluar ? fd(r.keluar) : "Not yet"}</span></div><div><i>Delivery Date</i><span>${r.dely ? fd(r.dely) : "–"}</span></div></div>${r.hist.length ? `<div class="cr-hist"><i>Riwayat Keluar</i>${r.hist.map((h) => `<div><span>${h.d ? fd(h.d) : "–"}</span><b>${nf(h.q)} pcs</b></div>`).join("")}</div>` : ""}<div class="cr-notes"><div><i>Kerusakan</i><span>${e(r.rusak || "–")}</span></div><div><i>Kesulitan</i><span>${e(r.sulit || "–")}</span></div></div></div>`,
+                  `<div class="cr-item ${isDone(r) ? "ok" : "wait"}"><div class="cr-top"><span class="pc-line">${e(r.line || "–")}</span><div class="cr-ti"><b title="${e(r.style)}">${e(r.style)}</b><small>Buyer · ${e(r.buyer || "–")}</small></div><div class="cr-qty"><b>${nf(r.sisa)}</b><small>sisa</small></div></div><div class="cr-stat"><span class="cr-pill">${isDone(r) ? "✓ Sudah dikerjakan" : "● Belum dikerjakan"}</span>${date && r.masuk && r.masuk < date && r.sisa > 0 ? `<span class="cr-pill carry">↪ Sisa terbawa dari ${fd(r.masuk)}</span>` : ""}</div><div class="cr-qrow"><div><i>Qty Masuk</i><b>${nf(r.qin)}</b></div><div><i>Qty Keluar</i><b>${nf(r.qout)}</b></div><div class="${r.sisa > 0 ? "bal" : "zero"}"><i>Sisa</i><b>${nf(r.sisa)}</b></div></div><div class="cr-dates"><div><i>Date In Cutting</i><span>${fd(r.masuk)}</span></div><div><i>Date Out Cutting</i><span>${r.keluar ? fd(r.keluar) : "Not yet"}</span></div><div><i>Delivery Date</i><span>${r.dely ? fd(r.dely) : "–"}</span></div></div>${r.hist.length ? `<div class="cr-hist"><i>Riwayat Keluar</i>${r.hist.map((h) => `<div><span>${h.d ? fd(h.d) : "–"}</span><b>${nf(h.q)} pcs</b></div>`).join("")}</div>` : ""}<div class="cr-notes"><div><i>Kerusakan</i><span>${e(r.rusak || "–")}</span></div><div><i>Kesulitan</i><span>${e(r.sulit || "–")}</span></div></div></div>`,
               )
               .join("")
           : '<div class="cr-empty">Belum ada data' + (date ? " pada tanggal ini" : "") + ".</div>";
@@ -17804,6 +17867,7 @@ const PLAN_CSV_URL =
             !rg ||
             (r.masuk && inR(r.masuk)) ||
             hp.length > 0 ||
+            (r.histIn || []).some((h) => inR(h.d)) ||
             (r.masuk && r.masuk < rg[0] && balAt(r, rg[0]) > 0),
         };
       })
