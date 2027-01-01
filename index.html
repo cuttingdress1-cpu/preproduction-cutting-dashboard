@@ -1,5 +1,3 @@
-<!doctype html>
-<html lang="id">
   <!-- ===== PENGATURAN HALAMAN: judul, ikon, pustaka luar ===== -->
   <head>
     <meta charset="UTF-8" />
@@ -34,7 +32,9 @@
 <!-- =====================================================
      [01] DETEKSI PERANGKAT
      Menentukan tampilan HP / tablet / laptop / TV saat halaman dibuka
-     ===================================================== -->
+     =====================================================
+     Untuk dipelajari: Membaca lebar layar lalu menandai halaman, agar CSS tahu ini HP atau laptop.
+     -->
 <script id="device-boot">
 (function () {
   try {
@@ -70,7 +70,9 @@
 <!-- =====================================================
      [02] CSS: REMARKS
      Teks remarks boleh turun baris
-     ===================================================== -->
+     =====================================================
+     Untuk dipelajari: Gaya khusus kolom catatan (remarks).
+     -->
 <style>
 .style-card-remarks span {
   white-space: pre-wrap;
@@ -81,7 +83,9 @@
 <!-- =====================================================
      [03] CSS: POPUP KALENDER
      Susunan tombol di popup kalender
-     ===================================================== -->
+     =====================================================
+     Untuk dipelajari: Gaya kotak kalender yang muncul saat memilih tanggal.
+     -->
 <style>
 #dhPop .cal-act {
   flex-wrap: wrap;
@@ -97,7 +101,9 @@
 <!-- =====================================================
      [04] CSS UTAMA
      Warna, ukuran, dan tata letak seluruh aplikasi
-     ===================================================== -->
+     =====================================================
+     Untuk dipelajari: Gaya utama: warna, huruf, kartu, tombol. Ubah warna di variabel seperti --ink dan --brand.
+     -->
 <style id="app-style">
 /* ===== ui-v4 ===== */
 :root {
@@ -9950,7 +9956,9 @@ body.dark-mode .crm-a.w {
 <!-- =====================================================
      [05] PENCARIAN PINTAR
      Mencari berdasarkan Line, Buyer, Style
-     ===================================================== -->
+     =====================================================
+     Untuk dipelajari: Mengartikan ketikan pencarian, misalnya nomor line atau nama buyer.
+     -->
 <script id="smart-search">
 /* Pencarian pintar: semua kata harus cocok. "line 3" = tepat Line 3 (bukan 3A atau 13). Mencakup Line, Buyer, Style. */
 window.buyerOfStyle = function (style) {
@@ -10056,7 +10064,7 @@ window.smartMatch = function (query, row) {
               >
               <div class="navdropdown">
                 <button class="navpill" onclick="toggleNavMenu('monitorMenu')">
-                  <b class="nv-ic">▦</b> <span>Monitor</span><i class="nv-caret" aria-hidden="true"></i>
+                  <b class="nv-ic">▦</b> <span class="nv-lbl">Monitor<i class="nv-caret" aria-hidden="true"></i></span>
                 </button>
                 <div class="navmenu" id="monitorMenu">
                   <a
@@ -10487,7 +10495,9 @@ window.smartMatch = function (query, row) {
 <!-- =====================================================
      [06] PROGRAM INTI DASHBOARD
      Alamat data, daftar Line, ambil dan tampilkan data
-     ===================================================== -->
+     =====================================================
+     Untuk dipelajari: Mengambil data, menghitung progres, dan menggambar halaman Overview. Pelajari setelah bagian 19.
+     -->
 <script>
 // const WORKER_URL='https://cutting-dashboard-api.cuttingdress1.workers.dev/';
 const WORKER_URL =
@@ -11455,7 +11465,9 @@ setInterval(function () {
 <!-- =====================================================
      [07] TAMPILAN TAMBAHAN DASHBOARD
      CSS tambahan dan animasi filter status line
-     ===================================================== -->
+     =====================================================
+     Untuk dipelajari: Angka ringkasan tambahan di kartu Overview.
+     -->
 <script>
 /* Executive Dashboard Premium V2 enhancements */
 (function () {
@@ -11542,7 +11554,9 @@ setInterval(function () {
 <!-- =====================================================
      [08] PANEL STATUS
      Buka/tutup panel status dan efek saat refresh
-     ===================================================== -->
+     =====================================================
+     Untuk dipelajari: Panel daftar style menurut status.
+     -->
 <script>
 (() => {
   document.querySelectorAll(".statuspanel").forEach((panel) => {
@@ -11588,7 +11602,9 @@ setInterval(function () {
 <!-- =====================================================
      [09] PERPINDAHAN HALAMAN
      Buka detail Line dan kembali ke Overview
-     ===================================================== -->
+     =====================================================
+     Untuk dipelajari: Memastikan hanya satu halaman tampil saat berpindah menu.
+     -->
 <script id="view-switch-fix">
 (function () {
   const originalOpen = window.openLine;
@@ -11624,7 +11640,9 @@ setInterval(function () {
 <!-- =====================================================
      [10] KEYBOARD KARTU STATUS
      Kartu status bisa dibuka dengan Enter/Spasi
-     ===================================================== -->
+     =====================================================
+     Untuk dipelajari: Kartu status bisa dibuka dengan keyboard (Enter atau spasi).
+     -->
 <script>
 document.querySelectorAll(".status-tile").forEach((tile) =>
   tile.addEventListener("keydown", (e) => {
@@ -11639,7 +11657,9 @@ document.querySelectorAll(".status-tile").forEach((tile) =>
 <!-- =====================================================
      [11] MENU NAVIGASI
      Buka/tutup menu dan tandai menu aktif
-     ===================================================== -->
+     =====================================================
+     Untuk dipelajari: Buka dan tutup menu di bagian atas, termasuk Monitor.
+     -->
 <script>
 function toggleNavMenu(id) {
   closeNavMenus();
@@ -11661,7 +11681,9 @@ document.addEventListener("click", function (e) {
 <!-- =====================================================
      [12] PENCARIAN SEMUA HALAMAN
      Pencarian global
-     ===================================================== -->
+     =====================================================
+     Untuk dipelajari: Satu kotak cari untuk mencari di semua halaman.
+     -->
 <script id="global-search-feature-v1-js">
 (function () {
   const input = document.getElementById("globalSearchInput");
@@ -11751,7 +11773,9 @@ document.addEventListener("click", function (e) {
 <!-- =====================================================
      [13] LAYAR PEMBUKA
      Splash screen
-     ===================================================== -->
+     =====================================================
+     Untuk dipelajari: Layar muat saat aplikasi baru dibuka.
+     -->
 <script id="app-splash-js">
 (function () {
   var el = document.getElementById("appSplash");
@@ -11781,7 +11805,9 @@ document.addEventListener("click", function (e) {
 <!-- =====================================================
      [14] PERILAKU TAMPILAN
      Interaksi tampilan dan KPI yang bisa diklik
-     ===================================================== -->
+     =====================================================
+     Untuk dipelajari: Perilaku kecil tampilan agar nyaman dipakai.
+     -->
 <script id="ui-v5-js">
 (function () {
   let filter = "ALL";
@@ -11892,7 +11918,9 @@ document.addEventListener("click", function (e) {
 <!-- =====================================================
      [15] BUKA DETAIL STATUS
      Klik item status menuju kartu style
-     ===================================================== -->
+     =====================================================
+     Untuk dipelajari: Klik item status untuk melihat rinciannya.
+     -->
 <script id="status-item-open">
 (function () {
   function go(it) {
@@ -11930,7 +11958,9 @@ document.addEventListener("click", function (e) {
 <!-- =====================================================
      [16] RUN IN SEWING
      Ambil dan tampilkan data Sewing
-     ===================================================== -->
+     =====================================================
+     Untuk dipelajari: Tabel Run in Sewing per style.
+     -->
 <script id="sewing-js">
 /* ===== LINK FILE 2 (Run in Sewing) =====
    Tempel link CSV hasil "Publikasikan ke web" dari Google Sheets di antara tanda kutip di bawah ini. */
@@ -12002,6 +12032,7 @@ window.fetchSheetTable = async function (kind) {
     }
     return String(a).localeCompare(String(b));
   };
+  /* load: Ambil data dari server lalu tampilkan. */
   async function load() {
     if (typeof INPUT_API_URL === "undefined" || !INPUT_API_URL) {
       sewState = "nolink";
@@ -12214,7 +12245,9 @@ window.fetchSheetTable = async function (kind) {
 <!-- =====================================================
      [17] DOWNLOAD RUN IN SEWING
      Unduh laporan Sewing
-     ===================================================== -->
+     =====================================================
+     Untuk dipelajari: Membuat file Excel atau PDF untuk Run in Sewing.
+     -->
 <script id="download-sewing-js">
 (function () {
   const $ = (id) => document.getElementById(id);
@@ -12467,7 +12500,9 @@ window.fetchSheetTable = async function (kind) {
 <!-- =====================================================
      [18] PEMBARUAN APLIKASI
      Nomor versi dan muat ulang otomatis
-     ===================================================== -->
+     =====================================================
+     Untuk dipelajari: Memeriksa versi baru lalu memuat ulang halaman.
+     -->
 <script id="app-update-js">
 /* ===== VERSI APLIKASI =====
    Setiap kali mengubah file ini, ganti angka versi di bawah (misal 2026.12.04-2).
@@ -12525,7 +12560,9 @@ const APP_VERSION = "2026.12.20-11";
 <!-- =====================================================
      [19] INPUT DATA
      Form Lot: tambah, ubah, simpan, hapus
-     ===================================================== -->
+     =====================================================
+     Untuk dipelajari: Login, daftar data, form tambah/edit/hapus, dan kirim ke Apps Script. Bagian terpenting untuk input.
+     -->
 <script id="input-js">
 /* ===== LINK INPUT DATA (Google Apps Script) =====
    Tempel URL Web App Apps Script (berakhiran /exec) di antara tanda kutip. */
@@ -12617,6 +12654,7 @@ const INPUT_API_URL =
     sessionStorage.removeItem("cd1pw");
   } catch (_) {}
   pws = {};
+  /* api: Kirim permintaan (POST) ke Apps Script dan kembalikan jawabannya. */
   async function api(body) {
     if (body.action !== "login" && !isOpen(body.file))
       throw new Error("Terkunci. Masukkan password lagi.");
@@ -13159,6 +13197,7 @@ const INPUT_API_URL =
         };
       });
   }
+  /* openForm: Buka form tambah atau edit data. */
   function openForm(r) {
     if (file === "2") return openCutForm(r);
     editing = r;
@@ -13310,6 +13349,7 @@ const INPUT_API_URL =
       b.textContent = "Simpan";
     }
   }
+  /* del: Hapus satu data setelah dikonfirmasi. */
   async function del(r) {
     const iS = col("STYLE"),
       iL = col("LINE");
@@ -13344,7 +13384,7 @@ const INPUT_API_URL =
   /* ----- Run in Cutting: form Proses / Style / Lot / PCS ----- */
   const PROC = ["Spreading", "Cutting", "Numbering", "Repining", "Gosok", "Fuse", "Loading"];
   const CHK = ["Repining", "Gosok", "Fuse"];
-  const ST3 = ["Numbering", ...CHK];
+  const ST3 = ["Numbering", ...CHK, "Loading"];
   const numOf = (v) => {
     const n = parseFloat(String(v ?? "").replace(",", "."));
     return isFinite(n) ? n : 0;
@@ -13445,11 +13485,13 @@ const INPUT_API_URL =
         },
       });
   }
+  /* setSt3: Ubah centang: 0 = tidak melalui, 1 = belum selesai, 2 = selesai. */
   function setSt3(b, st) {
     b.dataset.state = st;
     b.querySelector(".cl-box").textContent = ["", "…", "✓"][st];
     b.querySelector(".cl-chk-t").textContent = ["Tidak melalui", "Belum selesai", "Selesai"][st];
   }
+  /* lockPast: Kunci form bila tanggalnya sudah lewat. */
   function lockPast(on) {
     $("inSave").hidden = !!on;
     if (!on) return;
@@ -13505,6 +13547,7 @@ const INPUT_API_URL =
     const last = a.find((x) => +x.lot === max);
     return String(last && PROC.some((p) => last.p[p] === undefined) ? max : max + 1);
   }
+  /* cutModel: Kelompokkan baris spreadsheet menjadi style, lalu lot. */
   function cutModel() {
     const iS = col("STYLE"),
       iL = col("LOT"),
@@ -13703,7 +13746,7 @@ const INPUT_API_URL =
    <div class="full in-info" id="fInfo"></div>
    <div class="full cl-grid">${PROC.map((p) => {
      if (ST3.includes(p)) {
-       const waiting = p === "Numbering" && ex.Cutting && numOf(ex.Cutting.values[iQ]) > 0;
+       const waiting = (p === "Numbering" || p === "Loading") && ex.Cutting && numOf(ex.Cutting.values[iQ]) > 0;
        const st = !ex[p] ? (waiting ? 1 : 0) : numOf(ex[p].values[iQ]) > 0 ? 2 : 1;
        return `<div><label for="fp_${p}">${p}</label><button type="button" class="cl-st3" id="fp_${p}" data-p="${p}" data-state="${st}"><span class="cl-box" aria-hidden="true">${["", "…", "✓"][st]}</span><span class="cl-chk-t">${["Tidak melalui", "Belum selesai", "Selesai"][st]}</span></button></div>`;
      }
@@ -13772,15 +13815,17 @@ const INPUT_API_URL =
       .querySelectorAll(".cl-st3")
       .forEach((b) => (b.onclick = () => setSt3(b, (+b.dataset.state + 1) % 3)));
     $("fp_Cutting").addEventListener("input", (ev) => {
-      const n = $("fp_Numbering"),
-        filled = numOf(ev.target.value) > 0;
-      if (filled && +n.dataset.state === 0) {
-        setSt3(n, 1);
-        n.dataset.auto = "1";
-      } else if (!filled && n.dataset.auto) {
-        setSt3(n, 0);
-        delete n.dataset.auto;
-      }
+      const filled = numOf(ev.target.value) > 0;
+      ["Numbering", "Loading"].forEach((p) => {
+        const n = $("fp_" + p);
+        if (filled && +n.dataset.state === 0) {
+          setSt3(n, 1);
+          n.dataset.auto = "1";
+        } else if (!filled && n.dataset.auto) {
+          setSt3(n, 0);
+          delete n.dataset.auto;
+        }
+      });
     });
     if (r) $("fDelLot").onclick = delLot;
     bindDate(r);
@@ -13818,6 +13863,7 @@ const INPUT_API_URL =
       if (f) f.focus();
     }, 60);
   }
+  /* runOps: Jalankan perubahan satu per satu ke spreadsheet. */
   async function runOps(ops, onStep) {
     const iS = col("STYLE"),
       iL = col("LOT"),
@@ -13874,6 +13920,7 @@ const INPUT_API_URL =
       return { done, err: er };
     }
   }
+  /* finishOps: Setelah simpan: perbarui tampilan dan beri pesan. */
   async function finishOps(res, okMsg, b) {
     pushCut();
     renderList();
@@ -13931,7 +13978,11 @@ const INPUT_API_URL =
         const old = ed && lotRows(ed.style, ed.lot, ed.d)[b.dataset.p];
         if (!vals.Cutting && old && numOf(old.values[iQ]) > 0) vals[b.dataset.p] = String(numOf(old.values[iQ]));
         else if (!vals.Cutting || numOf(vals.Cutting) <= 0) needCut = true;
-        else vals[b.dataset.p] = vals.Cutting;
+        else {
+          const cut = ed && lotRows(ed.style, ed.lot, ed.d).Cutting;
+          const tetap = b.dataset.p === "Loading" && old && numOf(old.values[iQ]) > 0 && cut && numOf(cut.values[iQ]) === numOf(vals.Cutting);
+          vals[b.dataset.p] = tetap ? String(numOf(old.values[iQ])) : vals.Cutting;
+        }
       } else if (st === 1) vals[b.dataset.p] = "0";
       else vals[b.dataset.p] = "";
     });
@@ -14392,7 +14443,9 @@ const INPUT_API_URL =
 <!-- =====================================================
      [20] LINE PLAN
      Ambil dan tampilkan Line Plan
-     ===================================================== -->
+     =====================================================
+     Untuk dipelajari: Halaman Line Plan: baca sheet lalu tampilkan jadwal tiap line.
+     -->
 <script id="plan-js">
 /* ===== LINK FILE 3 (Line Plan) =====
    Tempel link CSV hasil "Publikasikan ke web" dari Google Sheets File 3 di antara tanda kutip. */
@@ -14486,6 +14539,7 @@ const PLAN_CSV_URL =
     }
     return String(a).localeCompare(String(b));
   };
+  /* load: Ambil data dari server lalu tampilkan. */
   async function load() {
     if (typeof INPUT_API_URL === "undefined" || !INPUT_API_URL) {
       state = "nolink";
@@ -14686,7 +14740,9 @@ const PLAN_CSV_URL =
 <!-- =====================================================
      [21] DOWNLOAD LINE PLAN
      Unduh laporan Line Plan
-     ===================================================== -->
+     =====================================================
+     Untuk dipelajari: Download Line Plan.
+     -->
 <script id="download-plan-js">
 (function () {
   const $ = (id) => document.getElementById(id);
@@ -14897,7 +14953,9 @@ const PLAN_CSV_URL =
 <!-- =====================================================
      [22] RUN IN CUTTING
      Kartu style, daftar lot, kalender, download
-     ===================================================== -->
+     =====================================================
+     Untuk dipelajari: Menjumlahkan pcs per proses dan menggambar kartu Run in Cutting, termasuk Selesai dan Belum.
+     -->
 <script id="run-js">
 (function () {
   const $ = (id) => document.getElementById(id);
@@ -14960,7 +15018,7 @@ const PLAN_CSV_URL =
     });
     const st = rows
       .map((r, i) => ({ r, i, p: String(r.proses).trim().toLowerCase() }))
-      .filter((x) => ["numbering", "repining", "gosok", "fuse"].includes(x.p) && x.r.pcs > 0)
+      .filter((x) => ["numbering", "repining", "gosok", "fuse", "loading"].includes(x.p) && x.r.pcs > 0)
       .sort((a, b) => String(a.r.d).localeCompare(String(b.r.d)));
     const same = (x) => (cut.get(id(x.r)) || new Map()).has(x.r.d);
     st.filter(same).forEach((x) => used.add(x.p + "|" + id(x.r) + "|" + x.r.d));
@@ -15076,6 +15134,7 @@ const PLAN_CSV_URL =
   window.cutEnsure = async () => {
     if (!cutRows.length) await load();
   };
+  /* load: Ambil data dari server lalu tampilkan. */
   async function load() {
     const base = (typeof INPUT_API_URL !== "undefined" && INPUT_API_URL) || "";
     if (!base) {
@@ -15255,7 +15314,7 @@ const PLAN_CSV_URL =
       const v = vOf(o);
       PROC.forEach((p) => (tot[p] += v.tot[p]));
     });
-    const CHKP = ["Numbering", "Repining", "Gosok", "Fuse"];
+    const CHKP = ["Numbering", "Repining", "Gosok", "Fuse", "Loading"];
     const cell = (l, v, lk, key) => {
       const dt = key && CHKP.includes(l);
       if (dt) {
@@ -15598,7 +15657,7 @@ const PLAN_CSV_URL =
       });
   });
 
-  /* ===== Detail Repining / Gosok / Fuse: sudah & belum dikerjakan ===== */
+  /* ===== Detail Numbering / Repining / Gosok / Fuse / Loading: sudah & belum dikerjakan ===== */
   /* ----- Hitung lot SUDAH / BELUM dikerjakan ----- */
   function procCalc(k, pr) {
     const o = window.cutTotals.get(k);
@@ -15623,7 +15682,7 @@ const PLAN_CSV_URL =
       String(b.d).localeCompare(String(a.d)) ||
       String(a.lot).localeCompare(String(b.lot), undefined, { numeric: true });
     /* Numbering terhubung otomatis: lot yang sudah Cutting tapi belum Numbering = menunggu */
-    if (pr === "Numbering") cut.forEach((x, kk) => pend.has(kk) || pend.set(kk, x));
+    if (pr === "Numbering" || pr === "Loading") cut.forEach((x, kk) => pend.has(kk) || pend.set(kk, x));
     const sudah = [...done.values()].filter((x) => !D || x.d === D).sort(srt),
       belum = [...pend.entries()]
         .filter(([kk, x]) => !done.has(kk) && (!D || x.d === D))
@@ -16225,7 +16284,9 @@ const PLAN_CSV_URL =
 <!-- =====================================================
      [23] NAVIGASI CEPAT
      Pindah menu tanpa jeda
-     ===================================================== -->
+     =====================================================
+     Untuk dipelajari: Tombol pindah halaman dengan cepat.
+     -->
 <script id="nav-instant">
 (function () {
   function showNav() {
@@ -16263,7 +16324,9 @@ const PLAN_CSV_URL =
 <!-- =====================================================
      [24] DOWNLOAD PLAN CUTTING
      Unduh laporan Plan Cutting
-     ===================================================== -->
+     =====================================================
+     Untuk dipelajari: Download Plan Cutting.
+     -->
 <script id="download-plancut-js">
 (function () {
   const $ = (id) => document.getElementById(id);
@@ -16606,7 +16669,9 @@ const PLAN_CSV_URL =
 <!-- =====================================================
      [25] PILIHAN TANGGAL DOWNLOAD
      Semua hari / satu hari / rentang
-     ===================================================== -->
+     =====================================================
+     Untuk dipelajari: Pilihan rentang tanggal sebelum download.
+     -->
 <script id="dl-date-js">
 (function () {
   const $ = (id) => document.getElementById(id);
@@ -16820,7 +16885,9 @@ const PLAN_CSV_URL =
 <!-- =====================================================
      [26] MENU RUN PRODUCTION
      Tampilan tambahan menu Run
-     ===================================================== -->
+     =====================================================
+     Untuk dipelajari: Menu pilihan di halaman Run Production.
+     -->
 <script id="run-pro-js">
 (function () {
   const $ = (id) => document.getElementById(id);
@@ -16942,7 +17009,9 @@ const PLAN_CSV_URL =
 <!-- =====================================================
      [27] CHECK & REPLACEMENT
      Form, daftar, pengeluaran, dan laporan
-     ===================================================== -->
+     =====================================================
+     Untuk dipelajari: Check & Replacement: daftar, form pemasukan dan pengeluaran, hitung sisa.
+     -->
 <script id="chk-rep-js">
 /* ===== Check & Replacement (Run Production) · kartu Sewing & Washing.
          Data: Apps Script File 6. Input lewat menu Input Data → Check & Replacement (password sama dengan file lain). ===== */
@@ -17000,6 +17069,7 @@ const PLAN_CSV_URL =
   /* dialog dipindah ke body agar tampil juga dari halaman Input Data */
   const dlg = $("crDlg");
   document.body.appendChild(dlg);
+  /* load: Ambil data dari server lalu tampilkan. */
   async function load() {
     if (typeof INPUT_API_URL === "undefined" || !INPUT_API_URL) return;
     state = state === "ok" ? "ok" : "loading";
@@ -17143,6 +17213,7 @@ const PLAN_CSV_URL =
   }
   const ICO =
     '<svg class="crx-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>';
+  /* formDlg: Form Input/Edit Check & Replacement. */
   function formDlg(area, r) {
     const A0 = r ? areaOf(r.area) || AREAS[0] : area || AREAS[0];
     const TD = isoT();
@@ -17277,6 +17348,7 @@ const PLAN_CSV_URL =
         : "";
       return { i, o, s, latest };
     };
+    /* renderEnts: Gambar baris pengeluaran di form. */
     const renderEnts = () => {
       const box = $("crEnts");
       if (!ents.length) {
@@ -17295,6 +17367,7 @@ const PLAN_CSV_URL =
     };
     const eb = $("crEnts"),
       ib = $("crIns");
+    /* renderIns: Gambar baris pemasukan di form. */
     const renderIns = () => {
       ib.innerHTML = !ins.length
         ? '<div class="crx-empty">Belum ada pemasukan.<br>Tambahkan tanggal dan qty setiap barang masuk ke cutting. Qty Masuk terisi otomatis.</div>'
@@ -17536,6 +17609,7 @@ const PLAN_CSV_URL =
       }
     };
   }
+  /* del: Hapus satu data setelah dikonfirmasi. */
   async function del(r) {
     if (
       !confirm(
@@ -18201,7 +18275,9 @@ const PLAN_CSV_URL =
 <!-- =====================================================
      [28] PEMBUATAN PDF
      Pembuat file PDF laporan
-     ===================================================== -->
+     =====================================================
+     Untuk dipelajari: Alat bersama untuk menyusun halaman PDF (judul, tabel, nomor halaman).
+     -->
 <script id="pdfx-js">
 window.numCmp = function (a, b) {
   const x = String(a == null ? "" : a).trim(),
@@ -18433,7 +18509,9 @@ window.PDFX = (function () {
 <!-- =====================================================
      [29] STATUS REALTIME
      Status koneksi / data terbaru
-     ===================================================== -->
+     =====================================================
+     Untuk dipelajari: Tanda LIVE dan waktu data terakhir diperbarui.
+     -->
 <script id="status-realtime-js">
 (function () {
   let day = new Date().toDateString(),
@@ -18491,7 +18569,9 @@ window.PDFX = (function () {
 <!-- =====================================================
      [30] TEMA WARNA
      Mode terang / gelap dan menu titik tiga
-     ===================================================== -->
+     =====================================================
+     Untuk dipelajari: Mode terang atau gelap.
+     -->
 <script id="qc-theme-js">
 (function () {
   var KEY = "cutting_theme_dark";
@@ -18535,7 +18615,9 @@ window.PDFX = (function () {
 <!-- =====================================================
      [31] URUTAN STYLE (PSD)
      PSD terdekat di atas
-     ===================================================== -->
+     =====================================================
+     Untuk dipelajari: Urutan style berdasarkan tanggal PSD.
+     -->
 <script id="psd-order-js">
 /* Urutan style di dalam satu line: PSD terdekat di atas, tanpa PSD di bawah.
    Sumber PSD: Detail Monitoring (psdDate), cadangan: Line Plan (psd). */
@@ -18601,7 +18683,9 @@ window.PDFX = (function () {
 <!-- =====================================================
      [32] SINKRON LINE PLAN
      Line, Buyer, Order Qty, PSD mengikuti Line Plan
-     ===================================================== -->
+     =====================================================
+     Untuk dipelajari: Menyamakan data halaman lain dengan Line Plan.
+     -->
 <script id="plan-follow-js">
 /* Line Plan = sumber utama untuk Line, Buyer (= kolom Order di Line Plan), Order Qty dan PSD.
    Dipakai otomatis oleh Detail Monitoring, Run in Sewing dan Run in Cutting (dicocokkan lewat nama Style). */
@@ -18752,7 +18836,9 @@ window.PDFX = (function () {
 <!-- =====================================================
      [33] PLAN CUTTING
      Status dan pengelolaan rencana cutting
-     ===================================================== -->
+     =====================================================
+     Untuk dipelajari: Rencana potong dan rencana loading dibanding realisasinya.
+     -->
 <script id="plancut-js">
 (function () {
   const FILE = "7";
@@ -18841,6 +18927,7 @@ window.PDFX = (function () {
     return p ? p.i : 1e9;
   };
 
+  /* load: Ambil data dari server lalu tampilkan. */
   async function load() {
     if (typeof INPUT_API_URL === "undefined" || !INPUT_API_URL) return;
     state = state === "ok" ? "ok" : "loading";
@@ -19229,7 +19316,9 @@ window.PDFX = (function () {
 <!-- =====================================================
      [34] PENYEMPURNAAN TAMPILAN
      Animasi dan header saat di-scroll
-     ===================================================== -->
+     =====================================================
+     Untuk dipelajari: Perbaikan tampilan tambahan. Aturan di sini menimpa bagian 04.
+     -->
 <script id="qc-polish-js">
 (function () {
   var B = document.body,
@@ -19290,7 +19379,9 @@ window.PDFX = (function () {
 <!-- =====================================================
      [35] PENYESUAIAN LAYAR
      Pemilih tampilan HP / tablet / laptop / TV
-     ===================================================== -->
+     =====================================================
+     Untuk dipelajari: Menyesuaikan ukuran dengan layar.
+     -->
 <script id="responsive-device-js">
 (function () {
   var root = document.documentElement,
@@ -19422,7 +19513,9 @@ window.PDFX = (function () {
 <!-- =====================================================
      [36] PERATAAN REMARKS
      Remarks pendek dibuat rata tengah
-     ===================================================== -->
+     =====================================================
+     Untuk dipelajari: Meratakan posisi kolom remarks.
+     -->
 <script id="cd1-patch-rem-one-js">
 /* Remarks pendek (mis. TIGHT, ON TIME) dibuat rata tengah; yang panjang tetap rata kanan-kiri */
 (function () {
@@ -19446,7 +19539,9 @@ window.PDFX = (function () {
 <!-- =====================================================
      [37] REFRESH OTOMATIS
      Saat aplikasi dibuka lagi atau internet tersambung
-     ===================================================== -->
+     =====================================================
+     Untuk dipelajari: Memuat ulang data secara berkala.
+     -->
 <script id="auto-refresh-js">
 /* Refresh data otomatis saat aplikasi HP dibuka kembali / layar menyala / internet tersambung lagi
    (timer 5 menit dibekukan Android & iOS saat aplikasi di latar belakang). */
@@ -19484,7 +19579,9 @@ window.PDFX = (function () {
 <!-- =====================================================
      [38] CSS CUTTING LIST (DASAR)
      Tampilan halaman Cutting List
-     ===================================================== -->
+     =====================================================
+     Untuk dipelajari: Gaya dasar Cutting List.
+     -->
 <style>
 #clOv {
   position: fixed;
@@ -19588,7 +19685,9 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_) body #runTabs [data-t="cl"] {
 <!-- =====================================================
      [39] CSS CUTTING LIST (GAYA KARTU)
      Judul, kartu, dan tabel
-     ===================================================== -->
+     =====================================================
+     Untuk dipelajari: Gaya kartu Cutting List.
+     -->
 <style>
 #clOv {
   background: #e2e8f0;
@@ -19905,7 +20004,9 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_) body #runTabs [data-t="cl"] {
 <!-- =====================================================
      [40] CSS CUTTING LIST (RAPI)
      Penyesuaian akhir tampilan
-     ===================================================== -->
+     =====================================================
+     Untuk dipelajari: Perapian gaya Cutting List.
+     -->
 <style id="cl-view-css">
 #clOv#clOv {
   background: #eef1f5;
@@ -20115,7 +20216,9 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_) body #runTabs [data-t="cl"] {
 <!-- =====================================================
      [41] PROGRAM CUTTING LIST
      Daftar PO, size, lot, simpan data
-     ===================================================== -->
+     =====================================================
+     Untuk dipelajari: Data dan form Cutting List per PO.
+     -->
 <script>
 (() => {
   const nama = (x) => (x.type === "PO" ? "PO " + x.po : x.type + (x.po ? " " + x.po : ""));
@@ -20600,7 +20703,9 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_) body #runTabs [data-t="cl"] {
 <!-- =====================================================
      [42] CSS DOWNLOAD CUTTING LIST
      Pilihan Style dan PO pada dialog unduh
-     ===================================================== -->
+     =====================================================
+     Untuk dipelajari: Gaya tombol download Cutting List.
+     -->
 <style id="download-cutlist-css">
 #downloadChoice.is-cl label[for="downloadScope"],
 #downloadChoice.is-cl #downloadScope {
@@ -20621,7 +20726,9 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_) body #runTabs [data-t="cl"] {
 <!-- =====================================================
      [43] DOWNLOAD CUTTING LIST
      Unduh laporan PDF
-     ===================================================== -->
+     =====================================================
+     Untuk dipelajari: Membuat file download Cutting List.
+     -->
 <script id="download-cutlist-js">
 (() => {
   const $ = (i) => document.getElementById(i);
@@ -20669,6 +20776,7 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_) body #runTabs [data-t="cl"] {
       ? picked().length + " PO akan diunduh."
       : "Belum ada data Cutting List.";
   }
+  /* load: Ambil data dari server lalu tampilkan. */
   function load() {
     $("dlClHint").textContent = "Memuat Cutting List…";
     loading = fetch(window.__clCfg().url + "?data=cutlist&t=" + Date.now())
@@ -20870,7 +20978,9 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_) body #runTabs [data-t="cl"] {
 <!-- =====================================================
      [44] CSS CUTTING LIST LAYAR KECIL
      Susunan per perangkat
-     ===================================================== -->
+     =====================================================
+     Untuk dipelajari: Cutting List di layar kecil.
+     -->
 <style id="cl-device-css">
 /* tulisan "Memuat Cutting List" di tengah layar */
 :is(#clOv, #inBody #clB) .cl-load {
@@ -20942,6 +21052,7 @@ html[data-device="tv"] #clOv #clB {
   zoom: var(--tv-zoom, 1);
 }
 </style>
+<!-- [45] CSS: CHECK & REPLACEMENT DAN PANAH DROPDOWN -->
 <style>
 /* ===== Premium: Check & Replacement + panah dropdown di dalam kotak ===== */
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .nv-caret{display:inline-grid;place-items:center;width:20px;height:20px;margin-left:8px;border-radius:6px;background:rgba(127,140,160,.14);vertical-align:middle;flex:none}
@@ -20963,6 +21074,13 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) bod
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body section:has(#inCrList) .crm-a{background:var(--ink)!important;color:var(--surface)!important;border-radius:2px!important}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body section:has(#inCrList) .crm-b button{border-radius:9px!important;min-height:38px}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body section:has(#inCrList) :focus-visible{outline:2px solid #d97706!important;outline-offset:2px}
+</style>
+<!-- [46] CSS: SEGITIGA MENU MONITOR -->
+<style>
+/* Segitiga Monitor sebaris dengan tulisannya */
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .nv-lbl{display:inline-flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:4px!important;white-space:nowrap!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .nv-lbl .nv-caret{width:14px!important;height:14px!important;margin:0!important;padding:0!important;border-radius:4px!important;font-size:0!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body .nv-lbl .nv-caret::before{width:4px;height:4px;margin-top:-2px;border-width:0 1.5px 1.5px 0}
 </style>
 </body>
 </html>
